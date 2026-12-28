@@ -1,1 +1,3 @@
-fn main() { kit_build::assets(); }
+fn main() {
+    kit_build::assets();
+}

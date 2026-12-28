@@ -5,7 +5,10 @@ assets!();
 scenes!(Cube);
 
 #[derive(Default)]
-struct Cube { turn: f32, tilt: f32 }
+struct Cube {
+    turn: f32,
+    tilt: f32,
+}
 
 impl Scene for Cube {
     fn update(&mut self) {

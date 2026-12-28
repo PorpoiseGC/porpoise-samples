@@ -1,7 +1,11 @@
 use super::*;
 use kit::testing::*;
 
-fn a_game_with(change: impl Fn(&mut Play)) { let mut play = Play::default(); change(&mut play); start(play); }
+fn a_game_with(change: impl Fn(&mut Play)) {
+    let mut play = Play::default();
+    change(&mut play);
+    start(play);
+}
 
 it!("starts on the title and plays when A is pressed", {
     start(Title);
@@ -40,7 +44,11 @@ it!("flies where the stick points, and never off the screen", {
 });
 
 it!("ends without lives and keeps the best score", {
-    a_game_with(|play| { play.score = 12; play.lives = 1; play.rocks = vec![play.ship]; });
+    a_game_with(|play| {
+        play.score = 12;
+        play.lives = 1;
+        play.rocks = vec![play.ship];
+    });
 
     wait(1);
     see("You caught 12 stars");
@@ -53,7 +61,11 @@ it!("ends without lives and keeps the best score", {
 });
 
 it!("tells the player when nothing can be kept", {
-    a_game_with(|play| { play.score = 12; play.lives = 1; play.rocks = vec![play.ship]; });
+    a_game_with(|play| {
+        play.score = 12;
+        play.lives = 1;
+        play.rocks = vec![play.ship];
+    });
     with_card(Card::Missing);
 
     wait(5);

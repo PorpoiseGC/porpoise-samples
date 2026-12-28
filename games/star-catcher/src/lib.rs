@@ -4,15 +4,17 @@ use kit::prelude::*;
 #[cfg(test)]
 mod tests;
 
-assets!();                                      // everything in assets/, by name
-scenes!(Title, Play, GameOver);                 // the game starts with the first one
+assets!(); // everything in assets/, by name
+scenes!(Title, Play, GameOver); // the game starts with the first one
 
 #[derive(Default)]
 struct Title;
 
 impl Scene for Title {
     fn update(&mut self) {
-        if pressed(A) { go(Play::default()); }
+        if pressed(A) {
+            go(Play::default());
+        }
     }
 
     fn draw(&self) {
@@ -41,10 +43,18 @@ impl Scene for Play {
         self.ship += stick() * 5;
         self.ship.keep_on_screen();
 
-        if every(30) { self.stars.push(point(random(20, 620), -20)); }
-        if every(50) { self.rocks.push(point(random(20, 620), -20)); }
-        for star in &mut self.stars { star.y += 3.0; }
-        for rock in &mut self.rocks { rock.y += 4.0; }
+        if every(30) {
+            self.stars.push(point(random(20, 620), -20));
+        }
+        if every(50) {
+            self.rocks.push(point(random(20, 620), -20));
+        }
+        for star in &mut self.stars {
+            star.y += 3.0;
+        }
+        for rock in &mut self.rocks {
+            rock.y += 4.0;
+        }
 
         let caught = self.stars.remove_if(|star| star.near(self.ship, 28));
         if caught > 0 {
@@ -63,27 +73,39 @@ impl Scene for Play {
         self.rocks.remove_if(|rock| rock.is_below_screen());
 
         if self.lives <= 0 {
-            if self.score > load("best", 0) { save("best", self.score); }
+            if self.score > load("best", 0) {
+                save("best", self.score);
+            }
             go(GameOver { score: self.score });
         }
     }
 
     fn draw(&self) {
-        for star in &self.stars { draw(STAR, star); }
-        for rock in &self.rocks { draw(ROCK, rock); }
+        for star in &self.stars {
+            draw(STAR, star);
+        }
+        for rock in &self.rocks {
+            draw(ROCK, rock);
+        }
         draw(SHIP, self.ship);
 
         text!(40, 30, "Stars {}", self.score);
-        for i in 0..self.lives { draw(HEART, point(600 - i * 30, 40)); }
+        for i in 0..self.lives {
+            draw(HEART, point(600 - i * 30, 40));
+        }
     }
 }
 
 #[derive(Default)]
-struct GameOver { score: i32 }
+struct GameOver {
+    score: i32,
+}
 
 impl Scene for GameOver {
     fn update(&mut self) {
-        if pressed(A) { go(Title); }
+        if pressed(A) {
+            go(Title);
+        }
     }
 
     fn draw(&self) {

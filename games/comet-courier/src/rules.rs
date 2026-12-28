@@ -2,77 +2,167 @@
 use kit::prelude::*;
 
 pub const CRYSTALS: i32 = 10;
-const FIELD: f32 = 20.0;                         // from the middle to the edge
-const SHIP: f32 = 0.8;                           // how large things are, from their middle
+const FIELD: f32 = 20.0; // from the middle to the edge
+const SHIP: f32 = 0.8; // how large things are, from their middle
 const CRYSTAL: f32 = 0.9;
 const ROCK: f32 = 1.0;
 const TOP_SPEED: f32 = 12.0 / 60.0;
 const SPEED_UP: f32 = 40.0 / 3600.0;
 const SLOW_DOWN: f32 = 24.0 / 3600.0;
 
-pub struct Rock { pub at: Place, speed: Place, pub placed: bool }
+pub struct Rock {
+    pub at: Place,
+    speed: Place,
+    pub placed: bool,
+}
 #[derive(Clone, Copy, PartialEq, Debug)]
-pub enum Event { Collected(Place), Hit, Won, Lost }
+pub enum Event {
+    Collected(Place),
+    Hit,
+    Won,
+    Lost,
+}
 #[derive(Default)]
-pub struct Controls { pub steer: Point, pub safe: bool, pub take_crystal: bool, pub drop_rock: bool }
+pub struct Controls {
+    pub steer: Point,
+    pub safe: bool,
+    pub take_crystal: bool,
+    pub drop_rock: bool,
+}
 
-pub struct Game { pub ship: Place, speed: Place, pub heading: f32, pub crystal: Place, pub rocks: Vec<Rock>, pub crystals: i32, pub score: i32, pub lives: i32, pub blink: u32, time: u32 }
+pub struct Game {
+    pub ship: Place,
+    speed: Place,
+    pub heading: f32,
+    pub crystal: Place,
+    pub rocks: Vec<Rock>,
+    pub crystals: i32,
+    pub score: i32,
+    pub lives: i32,
+    pub blink: u32,
+    time: u32,
+}
 
-fn touches(a: Place, b: Place, reach: f32) -> bool { a.near(b, reach) }
+fn touches(a: Place, b: Place, reach: f32) -> bool {
+    a.near(b, reach)
+}
 fn somewhere(size: f32, away_from: Place, gap: f32) -> Place {
     let reach = FIELD - size;
-    loop { let at = place(random(-reach, reach), 0, random(-reach, reach)); if !at.near(away_from, gap) { return at; } }
+    loop {
+        let at = place(random(-reach, reach), 0, random(-reach, reach));
+        if !at.near(away_from, gap) {
+            return at;
+        }
+    }
 }
 
 impl Game {
     pub fn new(difficulty: usize) -> Game {
         random_seed(0x2F6E2B1);
-        let middle = Place::default(); let pace = [2.0, 3.0, 4.0][difficulty] / 60.0;
-        let rocks = (0..[24, 32, 40][difficulty]).map(|_| { let way: f32 = random(0.0, 360.0); Rock { at: somewhere(ROCK, middle, 6.0), speed: place(way.cosine(), 0, way.sine()) * pace, placed: false } }).collect();
-        Game { ship: middle, speed: middle, heading: 0.0, crystal: somewhere(CRYSTAL, middle, 4.0), rocks, crystals: 0, score: 0, lives: 3, blink: 0, time: 60 * 60 }
+        let middle = Place::default();
+        let pace = [2.0, 3.0, 4.0][difficulty] / 60.0;
+        let rocks = (0..[24, 32, 40][difficulty])
+            .map(|_| {
+                let way: f32 = random(0.0, 360.0);
+                Rock {
+                    at: somewhere(ROCK, middle, 6.0),
+                    speed: place(way.cosine(), 0, way.sine()) * pace,
+                    placed: false,
+                }
+            })
+            .collect();
+        Game {
+            ship: middle,
+            speed: middle,
+            heading: 0.0,
+            crystal: somewhere(CRYSTAL, middle, 4.0),
+            rocks,
+            crystals: 0,
+            score: 0,
+            lives: 3,
+            blink: 0,
+            time: 60 * 60,
+        }
     }
-    pub fn seconds_left(&self) -> u32 { self.time.div_ceil(60) }
-    pub fn ship_is_visible(&self) -> bool { self.blink / 4 % 2 == 0 }
+    pub fn seconds_left(&self) -> u32 {
+        self.time.div_ceil(60)
+    }
+    pub fn ship_is_visible(&self) -> bool {
+        self.blink / 4 % 2 == 0
+    }
 
     /// One sixtieth of a second.
     pub fn step(&mut self, controls: Controls) -> Option<Event> {
         self.blink = self.blink.saturating_sub(1);
         self.time -= 1;
-        if self.time == 0 { return Some(Event::Lost); }
+        if self.time == 0 {
+            return Some(Event::Lost);
+        }
         self.fly(controls.steer);
-        for rock in &mut self.rocks { rock.drift(); }
-        if controls.take_crystal { self.ship = self.crystal; }
-        if controls.drop_rock { self.rocks[0].at = self.ship; self.rocks[0].placed = true; }
+        for rock in &mut self.rocks {
+            rock.drift();
+        }
+        if controls.take_crystal {
+            self.ship = self.crystal;
+        }
+        if controls.drop_rock {
+            self.rocks[0].at = self.ship;
+            self.rocks[0].placed = true;
+        }
         self.collect().or_else(|| self.crash(controls.safe))
     }
 
     fn fly(&mut self, steer: Point) {
-        let wish = place(steer.x, 0, steer.y); let steering = wish.length() > 0.0;
+        let wish = place(steer.x, 0, steer.y);
+        let steering = wish.length() > 0.0;
         self.speed = self.speed.towards(wish * TOP_SPEED, if steering { SPEED_UP } else { SLOW_DOWN });
         self.ship += self.speed;
-        let reach = FIELD - SHIP; self.ship.x = self.ship.x.clamp(-reach, reach); self.ship.z = self.ship.z.clamp(-reach, reach);
-        if steering { self.heading = wish.heading(); }
+        let reach = FIELD - SHIP;
+        self.ship.x = self.ship.x.clamp(-reach, reach);
+        self.ship.z = self.ship.z.clamp(-reach, reach);
+        if steering {
+            self.heading = wish.heading();
+        }
     }
     fn collect(&mut self) -> Option<Event> {
-        if !touches(self.ship, self.crystal, SHIP + CRYSTAL) { return None; }
-        self.crystals += 1; self.score += 100;
-        if self.crystals == CRYSTALS { self.score += self.time as i32 / 60 * 10; return Some(Event::Won); }
-        let taken = self.crystal; self.crystal = somewhere(CRYSTAL, self.ship, 4.0);
+        if !touches(self.ship, self.crystal, SHIP + CRYSTAL) {
+            return None;
+        }
+        self.crystals += 1;
+        self.score += 100;
+        if self.crystals == CRYSTALS {
+            self.score += self.time as i32 / 60 * 10;
+            return Some(Event::Won);
+        }
+        let taken = self.crystal;
+        self.crystal = somewhere(CRYSTAL, self.ship, 4.0);
         Some(Event::Collected(taken))
     }
     /// `safe` is for tests: then only a rock that a test placed can hurt.
     fn crash(&mut self, safe: bool) -> Option<Event> {
-        if self.blink > 0 { return None; }
-        let rock = self.rocks.iter_mut().find(|rock| (rock.placed || !safe) && touches(self.ship, rock.at, SHIP + ROCK))?;
-        rock.placed = false; self.lives -= 1; self.blink = 90;
+        if self.blink > 0 {
+            return None;
+        }
+        let rock =
+            self.rocks.iter_mut().find(|rock| (rock.placed || !safe) && touches(self.ship, rock.at, SHIP + ROCK))?;
+        rock.placed = false;
+        self.lives -= 1;
+        self.blink = 90;
         Some(if self.lives == 0 { Event::Lost } else { Event::Hit })
     }
 }
 impl Rock {
     fn drift(&mut self) {
-        if self.placed { return; }
-        self.at += self.speed; let reach = FIELD - ROCK;
-        if self.at.x.abs() > reach && self.at.x * self.speed.x > 0.0 { self.speed.x = -self.speed.x; }
-        if self.at.z.abs() > reach && self.at.z * self.speed.z > 0.0 { self.speed.z = -self.speed.z; }
+        if self.placed {
+            return;
+        }
+        self.at += self.speed;
+        let reach = FIELD - ROCK;
+        if self.at.x.abs() > reach && self.at.x * self.speed.x > 0.0 {
+            self.speed.x = -self.speed.x;
+        }
+        if self.at.z.abs() > reach && self.at.z * self.speed.z > 0.0 {
+            self.speed.z = -self.speed.z;
+        }
     }
 }

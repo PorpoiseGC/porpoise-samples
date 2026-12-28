@@ -2,7 +2,9 @@ use super::*;
 use crate::rules::*;
 use kit::testing::*;
 
-fn quiet() -> Controls { Controls { safe: true, ..Controls::default() } }
+fn quiet() -> Controls {
+    Controls { safe: true, ..Controls::default() }
+}
 
 it!("gives 100 for a crystal", {
     let mut game = Game::new(0);
@@ -13,8 +15,12 @@ it!("gives 100 for a crystal", {
 
 it!("gives 10 for each second left after the tenth crystal", {
     let mut game = Game::new(0);
-    for _ in 0..60 { game.step(quiet()); }
-    for _ in 0..10 { game.step(Controls { take_crystal: true, ..quiet() }); }
+    for _ in 0..60 {
+        game.step(quiet());
+    }
+    for _ in 0..10 {
+        game.step(Controls { take_crystal: true, ..quiet() });
+    }
     expect(game.score).to_be(1000 + 58 * 10);
 });
 
@@ -33,15 +39,19 @@ it!("is lost when the time is over", {
 });
 
 it!("starts no rock near the ship", {
-    for rock in &Game::new(2).rocks { expect(rock.at.length()).to_be_above(5.99); }
+    for rock in &Game::new(2).rocks {
+        expect(rock.at.length()).to_be_above(5.99);
+    }
 });
 
 it!("keeps the options when the console is off", {
     start(Options::default());
     see("Normal");
-    press(UP); press(A);
+    press(UP);
+    press(A);
     see("Hard");
-    press(B); wait(40);
+    press(B);
+    wait(40);
     expect(scene()).to_be("Title");
 
     restart(Options::default());
