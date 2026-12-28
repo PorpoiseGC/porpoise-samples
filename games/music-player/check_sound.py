@@ -1,4 +1,4 @@
-"""Checks what really comes out of the sound chip in Dolphin: python3 check_sound.py, after make_card.py.
+"""Checks what really comes out of the sound chip in Dolphin: python3 check_sound.py.
 
 Dolphin can write the sound of a run to a WAV file. This plays a short song to its end, then a part of a long one with a pause and a jump. Then it lays what was heard over the samples of the songs. A missing, doubled or damaged piece shows as a difference."""
 import array
@@ -16,7 +16,8 @@ sys.path.insert(0, str(KIT / 'tool'))
 import workspace  # noqa: F401, first because it tells Python where gcdev is
 from builder import build
 from game_session import GameDolphin
-from make_card import IMAGE, songs
+from card import files as songs
+from sd_card import card_image, make_card
 
 from gcdev import session
 from gcdev.project import Project
@@ -131,12 +132,11 @@ def compare(name, song, sound, rate, part, low, high):
 
 
 def main():
-    if not IMAGE.exists():
-        sys.exit('Run make_card.py first')
     build('music-player')
+    make_card('music-player')
     os.chdir(HERE)
     project = Project()
-    run = Recorder(project, project.elf, 'sound', sd=IMAGE, video=False)
+    run = Recorder(project, project.elf, 'sound', sd=card_image('music-player'), video=False)
     result = run.run(flow)
     if not result['pass']:
         sys.exit(result['error'])

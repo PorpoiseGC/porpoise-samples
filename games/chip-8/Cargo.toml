@@ -1,5 +1,6 @@
 [package]
 name = "chip-8"
+description = "Runs programs for a small imaginary computer from the 1970s."
 version.workspace = true
 edition.workspace = true
 
@@ -11,3 +12,6 @@ kit-build.workspace = true
 
 [lints]
 workspace = true
+
+[package.metadata]
+title = "CHIP-8"

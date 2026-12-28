@@ -1,5 +1,6 @@
 [package]
 name = "comet-courier"
+description = "Collect ten crystals in time, and mind the rocks."
 version.workspace = true
 edition.workspace = true
 

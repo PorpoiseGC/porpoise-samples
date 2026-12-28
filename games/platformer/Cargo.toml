@@ -1,5 +1,6 @@
 [package]
 name = "platformer"
+description = "Run, jump, take coins and reach the golden flag."
 version.workspace = true
 edition.workspace = true
 

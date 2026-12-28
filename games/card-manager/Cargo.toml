@@ -1,5 +1,6 @@
 [package]
 name = "card-manager"
+description = "Look at both memory cards, and copy or delete saves. It asks first."
 version.workspace = true
 edition.workspace = true
 

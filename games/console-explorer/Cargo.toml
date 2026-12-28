@@ -1,5 +1,6 @@
 [package]
 name = "console-explorer"
+description = "Turn a GameCube, open its lid, see through it and take it apart."
 version.workspace = true
 edition.workspace = true
 

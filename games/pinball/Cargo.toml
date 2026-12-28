@@ -1,5 +1,6 @@
 [package]
 name = "pinball"
+description = "One table. L and R move the flippers."
 version.workspace = true
 edition.workspace = true
 

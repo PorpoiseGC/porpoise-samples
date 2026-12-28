@@ -1,5 +1,6 @@
 [package]
 name = "spinning-cube"
+description = "The smallest 3D program. Turn the cube with the stick."
 version.workspace = true
 edition.workspace = true
 

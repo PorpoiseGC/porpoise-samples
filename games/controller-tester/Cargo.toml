@@ -1,5 +1,6 @@
 [package]
 name = "controller-tester"
+description = "Shows every button, stick and trigger of four controllers."
 version.workspace = true
 edition.workspace = true
 

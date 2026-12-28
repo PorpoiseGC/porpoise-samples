@@ -1,4 +1,4 @@
-"""Looks through the card and plays some songs. Run make_card.py first."""
+"""Looks through the card and plays some songs."""
 LIMIT = 150
 
 

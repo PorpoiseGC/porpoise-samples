@@ -12,9 +12,9 @@ fn file(game: &str, name: &str, blocks: u32) -> CardFile {
 
 /// Two cards: Ferry and Kites in slot A, Ferry in slot B.
 fn start_with_two_cards() {
-    start(Browse::default());
     with_card_files(Slot::A, 59, 55, &[FERRY, KITES]);
     with_card_files(Slot::B, 59, 56, &[FERRY]);
+    start(Browse::default());
     wait(LONG_WAIT);
 }
 
@@ -56,8 +56,8 @@ it!("says that it is reading, and when there is no card", {
 });
 
 it!("says when a card is empty", {
-    start(Browse::default());
     with_card_files(Slot::A, 59, 59, &[]);
+    start(Browse::default());
     wait(LONG_WAIT);
     see("This card is empty");
 });
@@ -158,8 +158,8 @@ it!("scrolls a long list, and stops at both ends", {
 it!("goes from the first file to the last one", {
     let names: Vec<String> = (1..=20).map(|number| format!("file{number:02}")).collect();
     let files: Vec<_> = names.iter().map(|name| ("DEMOHB", name.as_str(), 1, name.as_str())).collect();
-    start(Browse::default());
     with_card_files(Slot::A, 59, 39, &files);
+    start(Browse::default());
     wait(LONG_WAIT);
     dont_see("file20");
     press(UP);

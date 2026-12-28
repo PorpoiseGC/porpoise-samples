@@ -1,5 +1,6 @@
 [package]
 name = "picross"
+description = "Six number puzzles. Every board is kept while you are away."
 version.workspace = true
 edition.workspace = true
 

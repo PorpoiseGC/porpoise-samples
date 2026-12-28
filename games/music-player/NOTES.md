@@ -3,10 +3,8 @@
 Looks through the folders of an SD card and plays WAV files with 16 bits a sample. Pause, jump ten seconds, next and last song, a progress bar, and bars that show how loud it is. The next song starts by itself.
 
 - **Size:** about 660 lines without tests, 263 lines of tests. Release: 661 KB, 83 memory card blocks.
-- **Files:** `wav.rs` finds the samples in a file, `song.rs` reads ahead and fills the stream, `loudness.rs` measures, `folder.rs` and `player.rs` are the two screens. `make_card.py` makes an SD card image with our own songs, and `check_sound.py` proves the sound.
+- **Files:** `wav.rs` finds the samples in a file, `song.rs` reads ahead and fills the stream, `loudness.rs` measures, `folder.rs` and `player.rs` are the two screens. `card.py` says which songs are on the SD card, and `check_sound.py` proves the sound.
 - **Costs:** at most 3 draws and 636 vertices in a picture, and 0.13 screens of overdraw.
-
-Before `./kit.sh flow` or `perf`, run `python3 games/music-player/make_card.py` once.
 
 ## What is proven about the sound
 
@@ -35,7 +33,6 @@ This is Dolphin's sound chip, not a real one, and its SD card answers at once. N
 - **A new scene is drawn once before `enter` runs.** The folder flashed "There are no WAV files here" for one picture. It now asks for the names when it is made.
 - **`start` throws the SD card away**, so a test must first start, then add files, and then make the program look again. Wish: `with_file` before `start`.
 - **A row with a picture and words costs two draws**, because they come from different textures. Drawing all pictures first and then all words went from 23 draws to 3. The docs could say it.
-- **There is no tool that makes a card with folders and long names.** `make_card.py` writes FAT32 by itself. `chip-8` borrows it. Wish: `./kit.sh card music-player FOLDER`
 - **Dolphin's sound dump has no switch.** `check_sound.py` changes the command that gcdev starts. Wish: a flow with `SOUND = True` and `gc.heard()`
 
 ## What the docs did not say

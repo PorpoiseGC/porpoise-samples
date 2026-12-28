@@ -1,4 +1,4 @@
-"""Draws the small pictures of the music player: python3 art.py. The songs come from make_card.py."""
+"""Draws the small pictures of the music player: python3 art.py. The songs come from card.py."""
 import sys
 from pathlib import Path
 

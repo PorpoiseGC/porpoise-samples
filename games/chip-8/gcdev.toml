@@ -1,7 +1,7 @@
 name = "chip-8"
 elf = "../../out/chip-8/chip-8.elf"
 build = "true"
-sd = "../../out/chip-8/sd.img" # python3 make_card.py makes it; each run gets a copy
+sd = "../../out/chip-8/sd.img" # made from card.py; each run gets a copy
 
 # What one picture may cost. `./kit.sh perf chip-8` fails above it.
 [budget.default]

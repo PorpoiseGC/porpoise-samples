@@ -1,5 +1,6 @@
 [package]
 name = "maze-shooter"
+description = "Find the key in a dark cellar full of slimes, and get out."
 version.workspace = true
 edition.workspace = true
 

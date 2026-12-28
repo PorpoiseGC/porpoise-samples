@@ -1,4 +1,4 @@
-"""Plays the two programs that are built in, and three from the card. Run make_card.py first."""
+"""Plays the two programs that are built in, and three from the card."""
 LIMIT = 150
 
 

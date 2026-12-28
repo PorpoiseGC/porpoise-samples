@@ -1,7 +1,7 @@
 name = "music-player"
 elf = "../../out/music-player/music-player.elf"
 build = "true"
-sd = "../../out/music-player/sd.img" # python3 make_card.py makes it; each run gets a copy
+sd = "../../out/music-player/sd.img" # made from card.py; each run gets a copy
 
 # What one picture may cost. `./kit.sh perf music-player` fails above it.
 [budget.default]

@@ -1,5 +1,6 @@
 [package]
 name = "star-catcher"
+description = "The first game from the guide: catch stars, avoid rocks."
 version.workspace = true
 edition.workspace = true
 
