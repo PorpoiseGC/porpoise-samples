@@ -1,4 +1,4 @@
-"""A full list, for `kit perf`."""
+"""A full list, for `porpoise perf`."""
 import sys
 from pathlib import Path
 

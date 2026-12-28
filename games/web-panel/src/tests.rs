@@ -1,5 +1,5 @@
 use super::*;
-use kit::testing::*;
+use porpoise::testing::*;
 
 fn fill_in(path: &str, form: &str) {
     send_form(path, form);

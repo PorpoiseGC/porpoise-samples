@@ -1,9 +1,0 @@
-name = "picross"
-elf = "../../out/picross/picross.elf"
-build = "true"
-
-# What one picture may cost. `kit perf` fails above it.
-[budget.default]
-draws = 6
-vertices = 1800
-overdraw = 1.0

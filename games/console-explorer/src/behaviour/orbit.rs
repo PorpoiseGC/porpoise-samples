@@ -1,6 +1,6 @@
 //! The camera goes round what it looks at.
 use crate::{PARTS, explorer::*, machine::Machine, parts::is_on};
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 const ANGLE: f32 = 30.0; // how much can be seen, from the top to the bottom
 const BEFORE_SPIN: f32 = 30.0; // seconds until it turns by itself

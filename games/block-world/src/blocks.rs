@@ -1,6 +1,6 @@
 //! The kinds of blocks, and what they look like.
 use crate::{BRICKS, DIRT, GRASS_SIDE, GRASS_TOP, LEAVES, PLANKS, SAND, STONE, WOOD_SIDE, WOOD_TOP};
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 #[derive(Clone, Copy, PartialEq, Debug)]
 #[repr(u8)]

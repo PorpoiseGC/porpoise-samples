@@ -6,7 +6,7 @@ use crate::{
     screens::BEST,
     table::{BALL_RADIUS, Part, Table, WALL_HALF},
 };
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 const GLOW: u32 = 12; // updates that something stays lit after a touch
 const RAIL: Colour = rgb(150, 178, 196);

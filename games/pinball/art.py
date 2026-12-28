@@ -1,11 +1,9 @@
-"""Draws the pictures and makes the sounds of Storm Harbour: python3 art.py"""
+"""Draws the pictures and makes the sounds of Storm Harbour: porpoise run art.py"""
 import math
-import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
-sys.path.insert(0, str(HERE.parents[1] / 'tool'))
-from art import Canvas, mix, notes, sound, tone  # noqa: E402
+from art import Canvas, mix, notes, sound, tone
 
 ASSETS = HERE / 'assets'
 

@@ -1,5 +1,5 @@
 //! Elements: everything that can stand in a view, to look at and to copy from. The screens are in `views`.
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 #[cfg(test)]
 mod tests;

@@ -16,13 +16,13 @@ Walk through a cellar in first person, shoot slimes and bats, find the key, open
 
 ## Awkward, with the line I wish for
 
-In the kit since: `level.first_hit(…)` for looks and shots, `push_c_stick`, `Point::dot`, `gc.see` and `gc.wait_scene` in flows, and a test that never ends is stopped after two minutes.
+In Porpoise since: `level.first_hit(…)` for looks and shots, `push_c_stick`, `Point::dot`, `gc.see` and `gc.wait_scene` in flows, and a test that never ends is stopped after two minutes.
 
 - **`slide` changes two things through `&mut`.** `level.walk(&mut self.at, self.step(), …)` does not compile when the step also reads `self.at`. Wish: `let (at, touch) = level.slide(at, step, half, SQUARE, solid)`.
 
 ## Good to know
 
-- The camera sees nothing nearer than 0.5. With squares one wide, you would look through walls. Standing pictures are placed in steps of 1/64 (`engine/gfx.c:292`), so in a small world they should visibly jump. I read that in the code and did not try it. Squares are 4 wide here for both reasons.
+- The camera sees nothing nearer than 0.5. With squares one wide, you would look through walls. Standing pictures are placed in steps of 1/64 (`crates/porpoise/engine/gfx.c:292`), so in a small world they should visibly jump. I read that in the code and did not try it. Squares are 4 wide here for both reasons.
 - A picture on a wall cannot repeat, so each square has its own face.
 - `vertices` in the budget does not count what is in a display list. The walls are invisible to it. `display_list_bytes` works as a budget, but no page says so.
 

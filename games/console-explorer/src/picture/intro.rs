@@ -4,7 +4,7 @@ use crate::{
     behaviour::intro::{ROLL, ROLLS},
     explorer::*,
 };
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 const CUBE: f32 = 54.0;
 const WAYS: [(f32, f32); ROLLS] =

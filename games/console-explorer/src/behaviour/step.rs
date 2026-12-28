@@ -9,7 +9,7 @@ use crate::{
     parts::COARSE,
     sound::{Effect, Signals},
 };
-use kit::{camera::Ray, prelude::*};
+use porpoise::{camera::Ray, prelude::*};
 
 const NOTCHES: f32 = 28.0; // clicks while the console comes apart
 

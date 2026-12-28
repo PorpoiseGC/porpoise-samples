@@ -1,7 +1,7 @@
 use super::*;
 use board::{Line, Mark};
-use kit::testing::*;
 use play::words_for;
+use porpoise::testing::*;
 use puzzle::{Clue, can_still_fit, pieces};
 
 const HEART: [&str; 5] = [".#.#.", "#####", "#####", ".###.", "..#.."];
@@ -147,7 +147,7 @@ it!("puts every kind of clue into words", {
 
 it!("starts on the list and opens the chosen puzzle", {
     start_on_list();
-    see("PICROSS");
+    see("NUMBER PUZZLES");
     see("1.  5 x 5   new");
     dont_see("Heart");
     press(DOWN);

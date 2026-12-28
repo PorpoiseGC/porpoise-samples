@@ -1,6 +1,6 @@
 //! Slimes and bats: they wait until they see you, and then come closer.
 use crate::{BAT, SLIME, level::Level};
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 const CLOSE: f32 = 1.9; // near enough to bite
 const HALF: f32 = 0.9; // half as wide as it is for walls

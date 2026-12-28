@@ -1,6 +1,6 @@
 //! The cellar: its squares, the walls made from them, and how far you can see.
 use crate::{BRICKS, CEILING, FLOOR, GATE, MOSS};
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 pub const SQUARE: f32 = 4.0; // how wide a square of the text is in the world
 const HIGH: f32 = 4.0;

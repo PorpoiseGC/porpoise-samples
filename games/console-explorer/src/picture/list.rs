@@ -4,7 +4,7 @@ use crate::{
     behaviour::tree::{Line, ROWS},
     explorer::*,
 };
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 const STEP: f32 = 35.0;
 const TOP: f32 = 34.0;

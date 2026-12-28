@@ -1,6 +1,6 @@
 //! The controller, with this program's own feel: slow near the middle of the sticks, and fast at their edges.
 use crate::STEP;
-use kit::{input::player, prelude::*};
+use porpoise::{input::player, prelude::*};
 
 const DEAD: f32 = 14.0; // the rubber of a stick never rests exactly in the middle
 const REACH: f32 = 62.0; // and few sticks go all the way

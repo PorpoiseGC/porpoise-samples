@@ -1,6 +1,6 @@
 //! The intro: a cube rolls around a square and lights the tiles it lands on, then a big one grows out of the middle.
 use crate::{STEP, explorer::*, sound::Effect};
-use kit::{input::player, prelude::*};
+use porpoise::{input::player, prelude::*};
 
 /// How often the cube rolls over, once around the square, and how many seconds that takes each time.
 pub const ROLLS: usize = 8;

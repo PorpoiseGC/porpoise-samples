@@ -1,6 +1,6 @@
 //! What is not in the model: the floor, soft shadows, and the picture on the disc.
 use crate::{LABEL, SOFT, STUDIO_DULL, TILE};
-use kit::{
+use porpoise::{
     mesh::Solid,
     model::{Model, Room},
     prelude::*,

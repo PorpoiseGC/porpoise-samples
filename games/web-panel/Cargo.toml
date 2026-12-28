@@ -5,10 +5,10 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
-kit.workspace = true
+porpoise.workspace = true
 
 [build-dependencies]
-kit-build.workspace = true
+porpoise-build.workspace = true
 
 [package.metadata]
 visitors = 8080 # Dolphin lets others on the network in at this port; it is PORT in src/lib.rs

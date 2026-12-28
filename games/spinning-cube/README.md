@@ -7,7 +7,7 @@ A cube that you turn with the stick. This is the smallest 3D program here: 40 li
 **Source code:** [all of it, with its test](src/lib.rs), [the scripts that play it](flows)
 
 ```bash
-./kit.sh play spinning-cube
+porpoise dev spinning-cube
 ```
 
 ## Controls
@@ -39,7 +39,7 @@ fn draw(&self) {
 }
 ```
 
-`CUBE` comes with the kit. A model of your own is a file in the folder `assets`: `boulder.obj` becomes `BOULDER`. [Worlds with depth](../../docs/worlds.md) goes on from here.
+`CUBE` comes with Porpoise. A model of your own is a file in the folder `assets`: `boulder.obj` becomes `BOULDER`. [Worlds with depth](../../docs/worlds.md) goes on from here.
 
 ## How it is tested
 

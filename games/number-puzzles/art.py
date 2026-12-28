@@ -1,10 +1,8 @@
-"""Draws the memory card icon and makes the sounds of Picross. Run it again after a change: python3 art.py"""
-import sys
+"""Draws the memory card icon and makes the sounds of Number Puzzles. Run it again after a change: porpoise run art.py"""
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1] / 'tool'))
-from art import Canvas, tone  # noqa: E402
+from art import Canvas, tone
 
 ASSETS = HERE / 'assets'
 HEART = ('.#.#.', '#####', '#####', '.###.', '..#..')

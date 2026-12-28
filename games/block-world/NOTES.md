@@ -34,7 +34,7 @@ Making a world takes one row of ground or trees, or one chunk, in each update: 2
 
 ## Awkward, with the line I wish for
 
-This program asked for eight things that the kit has since: meshes that meet without gaps, `tint` on a mesh with a picture, `memory_left()`, `face_shaded`, `floor` and `round`, saving maps with any key, `pull_triggers` in tests, and `PLAIN` for pure white. The changes are still packed into numbers and the corners have no soft shadows, because it works as it is.
+This program asked for eight things that Porpoise has since: meshes that meet without gaps, `tint` on a mesh with a picture, `memory_left()`, `face_shaded`, `floor` and `round`, saving maps with any key, `pull_triggers` in tests, and `PLAIN` for pure white. The changes are still packed into numbers and the corners have no soft shadows, because it works as it is.
 
 - **Every scene needs `Default`.** A world that takes 264 updates has no sensible default, so `Play` is both the loading screen and the game.
 

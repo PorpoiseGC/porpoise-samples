@@ -2,9 +2,9 @@
 use crate::{
     CROSS, DISC, NAMES, ROUND_LOW_LEFT, ROUND_LOW_RIGHT, ROUND_TOP_LEFT, ROUND_TOP_RIGHT, STICK, TRIGGER, WORDS,
 };
-use kit::{image::Image, prelude::*};
+use porpoise::{image::Image, prelude::*};
 
-pub use kit::prelude::draw as draw_at;
+pub use porpoise::prelude::draw as draw_at;
 
 pub const LIGHT: Colour = rgb(244, 245, 250);
 pub const QUIET: Colour = rgb(182, 187, 206);

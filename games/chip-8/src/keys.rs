@@ -1,5 +1,5 @@
 //! Sixteen keys on a controller. Most programs steer with 2, 4, 6 and 8, and fire with 5.
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 const KEYS: [(Button, u8); 10] =
     [(UP, 0x2), (LEFT, 0x4), (RIGHT, 0x6), (DOWN, 0x8), (A, 0x5), (B, 0x0), (X, 0x7), (Y, 0x9), (L, 0x1), (R, 0x3)];

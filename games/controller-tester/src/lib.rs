@@ -1,5 +1,5 @@
 //! Controller tester: shows what all four controllers do, and remembers what already worked.
-use kit::{
+use porpoise::{
     input::{controller_trouble_is_mine, player, rumble_player},
     prelude::*,
 };

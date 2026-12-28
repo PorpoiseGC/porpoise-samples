@@ -5,7 +5,7 @@ use crate::{
     parts::{FIRST_CARD, PLUGS},
     sound::Effect,
 };
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Deed {

@@ -1,5 +1,5 @@
 //! Plays WAV files from an SD card.
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 mod folder;
 mod loudness;

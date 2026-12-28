@@ -1,6 +1,6 @@
 //! What happens besides the picture: sounds, and the controller that shakes.
 use crate::{BUSY, CALM, EFFECTS, FAN, explorer::*};
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Effect {

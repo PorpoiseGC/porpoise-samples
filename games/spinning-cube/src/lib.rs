@@ -1,5 +1,5 @@
 //! The smallest program with depth: a cube that spins, and that the stick turns.
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 assets!();
 scenes!(Cube);
@@ -26,7 +26,7 @@ impl Scene for Cube {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use kit::testing::*;
+    use porpoise::testing::*;
 
     it!("turns by itself, and faster with the stick", {
         start(Cube::default());

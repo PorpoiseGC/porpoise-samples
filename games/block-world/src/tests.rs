@@ -7,7 +7,7 @@ use crate::{
     walker::Walker,
     world::{Spot, World, spot},
 };
-use kit::testing::*;
+use porpoise::testing::*;
 
 /// A floor of stone at height 0, and air above it.
 fn flat_world() -> World {

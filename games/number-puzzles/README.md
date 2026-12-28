@@ -7,7 +7,7 @@ Numbers say how many squares in each line are filled. Find out which, and a pict
 **Source code:** [the game](src), [its tests](src/tests.rs), [pictures and sounds](assets), [the scripts that play it](flows)
 
 ```bash
-./kit.sh play picross
+porpoise dev number-puzzles
 ```
 
 ## Controls

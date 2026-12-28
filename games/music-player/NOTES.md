@@ -25,7 +25,7 @@ This is Dolphin's sound chip, not a real one, and its SD card answers at once. N
 
 ## Awkward, with the line we wished for
 
-In the kit since: `stream.heard()`, `stream.finish()` and `stream.is_over()`, left and right apart with `push_stereo`, menus that scroll (this list keeps its own, for its little pictures), `cut` for long names, and files before `start` in tests.
+In Porpoise since: `stream.heard()`, `stream.finish()` and `stream.is_over()`, left and right apart with `push_stereo`, menus that scroll (this list keeps its own, for its little pictures), `cut` for long names, and files before `start` in tests.
 
 - **A new scene is drawn once before `enter` runs.** The folder flashed "There are no WAV files here" for one picture. It now asks for the names when it is made.
 - **A row with a picture and words costs two draws**, because they come from different textures. Drawing all pictures first and then all words went from 23 draws to 3. The docs could say it.

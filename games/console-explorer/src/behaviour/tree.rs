@@ -1,6 +1,6 @@
 //! The list of all parts, which opens and closes like folders: groups, sets of screws, and parts that are fixed to other parts.
 use crate::{GROUPS, PARTS, explorer::*, machine::Machine, sound::Effect};
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 /// How many lines fit in the panel.
 pub const ROWS: usize = 10;

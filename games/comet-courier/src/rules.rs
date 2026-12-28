@@ -1,5 +1,5 @@
 //! The rules of the game. They know nothing of pictures or sounds: `step` says what happened.
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 pub const CRYSTALS: i32 = 10;
 const FIELD: f32 = 20.0; // from the middle to the edge

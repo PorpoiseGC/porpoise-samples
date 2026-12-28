@@ -1,5 +1,5 @@
 use super::*;
-use kit::testing::*;
+use porpoise::testing::*;
 
 it!("shows what was pressed, and moves in every direction", {
     start(Elements::default());

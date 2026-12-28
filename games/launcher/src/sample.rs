@@ -1,5 +1,5 @@
 //! One program on the disc: its words, and its picture when that has arrived.
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 const WIDTH: u16 = 288;
 const HEIGHT: u16 = 216;

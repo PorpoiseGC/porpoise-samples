@@ -1,5 +1,5 @@
-//! Console Explorer: turn a GameCube, open it, see through it and take it apart. The first explorer was written in C, in the folder `console-explorer` beside the kit's. This one looks and behaves the same.
-use kit::prelude::*;
+//! Console Explorer: turn a GameCube, open it, see through it and take it apart. The first explorer was written in C, in the folder `console-explorer` beside Porpoise's. This one looks and behaves the same.
+use porpoise::prelude::*;
 
 mod behaviour;
 mod explorer;

@@ -3,7 +3,7 @@ use crate::{
     level::{Level, is_wall, square_of},
     player::Player,
 };
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 const SIZE: i32 = 6; // of a square, in pixels
 const LEFT: i32 = 468;

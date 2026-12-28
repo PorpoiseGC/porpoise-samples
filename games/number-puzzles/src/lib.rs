@@ -1,5 +1,5 @@
-//! Picross: numbers say how many squares in a row are filled, and together the squares make a picture.
-use kit::prelude::*;
+//! Number Puzzles: numbers say how many squares in a row are filled, and together the squares make a picture.
+use porpoise::prelude::*;
 
 mod board;
 mod lesson;
@@ -56,7 +56,7 @@ impl Scene for Title {
     }
 
     fn draw(&self) {
-        title!(40, "PICROSS");
+        title!(40, "NUMBER PUZZLES");
         ink(GREY);
         center!(112, "Fill the squares that the numbers ask for");
         center!(410, "Up and down to choose, A to play");

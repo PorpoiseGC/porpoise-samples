@@ -1,4 +1,4 @@
-"""For `kit perf block-world --flow view`: walks over the hills, looks around, digs and builds."""
+"""For `porpoise perf block-world --flow view`: walks over the hills, looks around, digs and builds."""
 ARGS = {'seed': 3}
 
 

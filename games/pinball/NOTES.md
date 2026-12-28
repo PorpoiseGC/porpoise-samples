@@ -35,9 +35,9 @@ The Mac numbers are `instructions retired` from `/usr/bin/time -l` over 20,000 u
 
 ## Awkward, with the line I wish for
 
-In the kit since: `center_at!`, `circle` and `polygon`, `pull_triggers` in tests, and `perf` shows readable names. The felt and the kickers are still painted by `art.py`.
+In Porpoise since: `center_at!`, `circle` and `polygon`, `pull_triggers` in tests, and `perf` shows readable names. The felt and the kickers are still painted by `art.py`.
 
-- **Names meet.** `kit::prelude` has START, LEFT and RIGHT as buttons, and `assets!` makes BALL and TARGET. My table had the same names, and the compiler only says that they are ambiguous.
+- **Names meet.** `porpoise::prelude` has START, LEFT and RIGHT as buttons, and `assets!` makes BALL and TARGET. My table had the same names, and the compiler only says that they are ambiguous.
 
 ## Not checked
 

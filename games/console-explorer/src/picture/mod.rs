@@ -10,7 +10,7 @@ pub mod scenery;
 mod words;
 
 use crate::explorer::*;
-use kit::prelude::*;
+use porpoise::prelude::*;
 use words::*;
 
 pub fn draw(explorer: &Explorer) {

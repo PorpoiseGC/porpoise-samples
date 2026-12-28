@@ -1,7 +1,7 @@
-//! Reads the file with sounds of the first explorer. They are packed already, in the way that the kit does it too.
+//! Reads the file with sounds of the first explorer. They are packed already, in the way that Porpoise does it too.
 //!
 //! "GCS1", how many tracks, how many sounds, 0. Then 48 bytes for each track. The first two sounds are music, with two tracks each: left and right.
-use kit_build::{Packed, Sound};
+use porpoise_build::{Packed, Sound};
 
 const HEAD: usize = 16;
 const TRACK_HEAD: usize = 48;

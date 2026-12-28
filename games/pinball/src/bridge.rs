@@ -1,5 +1,5 @@
 //! The bridge goes over the table, so a ball on it touches nothing and only rolls along its line.
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 const STEEP: f32 = 0.08; // how much slower the ball gets in one update on the way up, and faster on the way down
 const TOP: f32 = 0.45; // where the way down begins, as a share of the whole

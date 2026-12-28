@@ -1,5 +1,5 @@
 name = "elements"
-elf = "../../out/elements/elements.elf"
+elf = "out/elements.elf"
 build = "true"
 
 [budget.default]

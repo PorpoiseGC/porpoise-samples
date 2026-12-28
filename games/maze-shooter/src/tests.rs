@@ -4,7 +4,7 @@ use crate::{
     level::{Level, middle},
     play::Thing,
 };
-use kit::testing::*;
+use porpoise::testing::*;
 
 /// A long hall: a start at the left end, and whatever a test puts in it.
 fn hall(middle: &str) -> Play {

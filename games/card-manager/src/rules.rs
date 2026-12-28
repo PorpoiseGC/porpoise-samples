@@ -11,7 +11,7 @@ pub fn other(slot: Slot) -> Slot {
     }
 }
 
-/// Why this file cannot go to the other card, or nothing when it can. The kit only says that a copy failed, so the reasons are looked for before.
+/// Why this file cannot go to the other card, or nothing when it can. Porpoise only says that a copy failed, so the reasons are looked for before.
 pub fn copy_trouble(file: &CardFile, target: Option<&Answer>) -> Option<&'static str> {
     let card = match target {
         None => return Some("the other card is still being read"),

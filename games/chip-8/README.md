@@ -7,7 +7,7 @@ Runs programs for CHIP-8, a small imaginary computer from the 1970s. Two program
 **Source code:** [the program](src), [its tests](src/tests.rs), [its programs and the beep](assets), [the scripts that play it](flows)
 
 ```bash
-./kit.sh play chip-8
+porpoise dev chip-8
 ```
 
 ## Controls

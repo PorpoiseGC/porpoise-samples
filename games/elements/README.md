@@ -7,7 +7,7 @@ Everything that a screen made of tags can have, on four pages: buttons, values, 
 **Source code:** [the program](src), [its tests](src/tests.rs), [its screens](views), [the scripts that play it](flows)
 
 ```bash
-./kit.sh play elements
+porpoise dev elements
 ```
 
 ## Controls
@@ -57,7 +57,7 @@ let place = area("own drawing");
 
 ## How it is tested
 
-Tests press the buttons and read the words on the screen. This program found four faults in the kit that no other test had: for example, A pressed the wrong button after a new row came in above it.
+Tests press the buttons and read the words on the screen. This program found four faults in Porpoise that no other test had: for example, A pressed the wrong button after a new row came in above it.
 
 ## Try this
 

@@ -7,7 +7,7 @@ use crate::{
     table::{Part, Table},
     view::Lights,
 };
-use kit::{prelude::*, sound::play_with};
+use porpoise::{prelude::*, sound::play_with};
 
 pub const BALLS: i32 = 3;
 const PULLED: f32 = 0.3; // how far a shoulder button must go to lift a flipper

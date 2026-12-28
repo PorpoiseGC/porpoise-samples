@@ -6,7 +6,7 @@ use crate::{
     explorer::*,
     parts::{CLOSE, COARSE, FAR, NEAR, OUTSIDE},
 };
-use kit::{
+use porpoise::{
     model::{Colours, Model},
     prelude::*,
 };

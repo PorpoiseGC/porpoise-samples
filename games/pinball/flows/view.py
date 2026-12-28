@@ -1,4 +1,4 @@
-"""For `kit perf pinball --flow view`: the ball among the bumpers, with the flippers moving."""
+"""For `porpoise perf pinball --flow view`: the ball among the bumpers, with the flippers moving."""
 ARGS = {'seed': 5}
 
 

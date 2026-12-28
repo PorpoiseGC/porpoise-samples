@@ -1,3 +1,3 @@
 fn main() {
-    kit_build::assets();
+    porpoise_build::assets();
 }

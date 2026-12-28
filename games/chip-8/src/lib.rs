@@ -1,5 +1,5 @@
 //! Runs programs for CHIP-8, a small imaginary computer from the 1970s.
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 mod chip;
 mod keys;

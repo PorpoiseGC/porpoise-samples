@@ -1,6 +1,6 @@
 //! The background: a glow in the colour of the case, and a floor of tiles like those of the intro. It is drawn after the console, so what is covered costs nothing.
 use crate::explorer::*;
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 const FLOOR_DROP: f32 = 60.0;
 const ACROSS: usize = 12;

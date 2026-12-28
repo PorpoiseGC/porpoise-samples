@@ -7,7 +7,7 @@ use crate::{
     player::{MOST_LIVES, Player},
     screens::{Lost, Won},
 };
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 const DARK: Colour = rgb(20, 16, 28);
 const RELOAD: u32 = 16; // updates between two shots

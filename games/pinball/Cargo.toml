@@ -5,11 +5,11 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
-kit.workspace = true
+porpoise.workspace = true
 rapier2d = { version = "0.36", default-features = false, features = ["dim2", "f32", "alloc"] } # the physics; Apache-2.0
 
 [build-dependencies]
-kit-build.workspace = true
+porpoise-build.workspace = true
 
 [package.metadata]
 title = "Storm Harbour"

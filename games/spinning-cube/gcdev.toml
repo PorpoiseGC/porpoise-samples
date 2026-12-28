@@ -1,5 +1,5 @@
 name = "spinning-cube"
-elf = "../../out/spinning-cube/spinning-cube.elf"
+elf = "out/spinning-cube.elf"
 build = "true"
 
 [budget.default]

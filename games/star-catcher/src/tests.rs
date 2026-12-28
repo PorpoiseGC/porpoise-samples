@@ -1,5 +1,5 @@
 use super::*;
-use kit::testing::*;
+use porpoise::testing::*;
 
 fn a_game_with(change: impl Fn(&mut Play)) {
     let mut play = Play::default();

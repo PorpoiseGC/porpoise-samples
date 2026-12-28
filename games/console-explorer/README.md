@@ -7,7 +7,7 @@ Turn a GameCube, open its lid, look through its case and take it apart, on a Gam
 **Source code:** [the program](src), [its tests](src/tests.rs), [the scripts that play it](flows)
 
 ```bash
-./kit.sh play console-explorer
+porpoise dev console-explorer
 ```
 
 ## Controls
@@ -25,7 +25,7 @@ Turn a GameCube, open its lid, look through its case and take it apart, on a Gam
 | B | let go |
 | START | menu: colours, what is plugged in, settings |
 
-This one builds only where the first Cubeaway lies beside the kit, in a folder `console-explorer`. The shapes of all parts, the music and the letters come from there.
+This one builds only where the first Cubeaway lies beside Porpoise, in a folder `console-explorer`. The shapes of all parts, the music and the letters come from there.
 
 ## How it works
 

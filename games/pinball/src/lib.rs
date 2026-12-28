@@ -1,5 +1,5 @@
 //! Storm Harbour: a pinball table with a lighthouse. Six ships want to come home, and each has a task for the player. The balls move with the physics package rapier2d.
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 mod bridge;
 mod physics;

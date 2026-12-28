@@ -1,6 +1,6 @@
 //! Everything around the game: the title, the pause menu and how it ends.
 use crate::{BAT, KEY, Play, SLIME};
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 const NO_TIME: u32 = 0; // nobody got out yet
 const BEST: Saved<u32> = Saved::new("best", NO_TIME); // in seconds

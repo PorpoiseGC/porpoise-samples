@@ -1,6 +1,6 @@
 //! The screen of the CHIP-8 as a picture. Programs take things away and draw them again to move them, which flickers. So a dot fades out slowly, as on an old TV.
 use crate::chip::{Chip, HEIGHT, WIDTH};
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 const DOT: f32 = 9.0; // pixels on the TV
 const FADE: u8 = 40; // of 255, in each update

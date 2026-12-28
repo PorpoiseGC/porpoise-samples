@@ -1,9 +1,9 @@
 name = "music-player"
-elf = "../../out/music-player/music-player.elf"
+elf = "out/music-player.elf"
 build = "true"
-sd = "../../out/music-player/sd.img" # made from card.py; each run gets a copy
+sd = "out/sd.img" # made from card.py; each run gets a copy
 
-# What one picture may cost. `./kit.sh perf music-player` fails above it.
+# What one picture may cost. `porpoise perf music-player` fails above it.
 [budget.default]
 draws = 6
 vertices = 900

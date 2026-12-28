@@ -1,5 +1,5 @@
 //! How loud the song is, piece by piece, for the picture in the player.
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 /// Moments of sound in one bar of the picture.
 const BAR: u32 = 1024;

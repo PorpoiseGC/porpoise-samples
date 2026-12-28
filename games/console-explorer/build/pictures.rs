@@ -1,5 +1,5 @@
 //! The pictures that the first explorer paints when it starts: the studio that shines on everything, the floor and the shadow. And its letters and the picture on the disc, from its files.
-use kit_build::{Assets, Format, Letter, Texture};
+use porpoise_build::{Assets, Format, Letter, Texture};
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 type Rgb = [f32; 3];
@@ -8,7 +8,7 @@ pub fn write_all(assets: &mut Assets, font: &[u8], disc: &[u8]) -> Result<()> {
     assets.texture("STUDIO_SHARP", Texture::new(128, 128, Format::Rgb565, colours(128, sharp)))?;
     assets.texture("STUDIO_DULL", Texture::new(32, 32, Format::Rgb565, colours(32, dull)))?;
     assets
-        .code("pub static STUDIO: kit::model::Room = kit::model::Room { sharp: &STUDIO_SHARP, dull: &STUDIO_DULL };\n");
+        .code("pub static STUDIO: porpoise::model::Room = porpoise::model::Room { sharp: &STUDIO_SHARP, dull: &STUDIO_DULL };\n");
     assets.texture("SOFT_TEXTURE", Texture::new(64, 64, Format::I8, shades(64, soft)))?;
     assets.image("SOFT", "SOFT_TEXTURE", (64, 64), [0, 0, 64, 64])?;
 

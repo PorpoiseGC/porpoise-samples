@@ -5,7 +5,7 @@ use crate::{
     runner::refuse,
     screen::next_light,
 };
-use kit::testing::*;
+use porpoise::testing::*;
 
 const CHANCE: u8 = 0b1010_1010;
 

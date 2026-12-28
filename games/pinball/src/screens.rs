@@ -1,6 +1,6 @@
 //! The title, the pause menu and the end of a game.
 use crate::{BALL, Play, SHIP, rules::SHIPS, table::Table};
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 pub const BEST: Saved<i32> = Saved::new("best", 0);
 

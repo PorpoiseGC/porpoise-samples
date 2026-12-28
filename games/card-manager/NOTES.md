@@ -4,14 +4,14 @@ Lists the saves on both memory cards, and copies and deletes them. Each copy and
 
 **Size.** 387 lines without tests. The release program is 567 KB, 71 memory card blocks.
 
-**A fault it found.** The kit once copied only the first block of a larger save and said it had worked, because libogc2 counts the length in an open file down while it reads. The kit is repaired, and `flows/two_cards.py` compares all 8 blocks of a copy.
+**A fault it found.** Porpoise once copied only the first block of a larger save and said it had worked, because libogc2 counts the length in an open file down while it reads. Porpoise is repaired, and `flows/two_cards.py` compares all 8 blocks of a copy.
 
 **Pleasant.** `Reading` in a scene is easy. `menu.button_if` suits a copy that is not possible. `go` with a new list after the work makes "read again" one line.
 
-**In the kit since.** The reason why a copy failed, menus that scroll, `fn back(&mut self)`, pretend cards that change and can fail, `gc.see('Paper Kites')` in flows, and the docs say that not every scene must be in `scenes!`.
+**In Porpoise since.** The reason why a copy failed, menus that scroll, `fn back(&mut self)`, pretend cards that change and can fail, `gc.see('Paper Kites')` in flows, and the docs say that not every scene must be in `scenes!`.
 
 **Awkward.**
 
-- `kit perf` fails when the flow is longer than the recording.
+- `porpoise perf` fails when the flow is longer than the recording.
 
-**Not checked.** Real cards, pulling a card out during the work, a full card in Dolphin, titles in Japanese (the letters are not in the kit's font), saves that forbid copying (the kit does not say so), and the sounds by ear.
+**Not checked.** Real cards, pulling a card out during the work, a full card in Dolphin, titles in Japanese (the letters are not in Porpoise's font), saves that forbid copying (Porpoise does not say so), and the sounds by ear.

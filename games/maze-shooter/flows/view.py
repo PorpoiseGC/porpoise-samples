@@ -1,4 +1,4 @@
-"""For `kit perf --flow view`: the start of the game, with a creature and a shot in the picture."""
+"""For `porpoise perf --flow view`: the start of the game, with a creature and a shot in the picture."""
 
 
 def flow(gc):

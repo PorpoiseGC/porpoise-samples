@@ -1,5 +1,5 @@
 //! Star Catcher: catch the stars, dodge the rocks.
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 #[cfg(test)]
 mod tests;

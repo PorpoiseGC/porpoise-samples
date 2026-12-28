@@ -1,4 +1,4 @@
-"""Checks what really comes out of the sound chip in Dolphin: python3 check_sound.py.
+"""Checks what really comes out of the sound chip in Dolphin: porpoise run check_sound.py.
 
 Dolphin can write the sound of a run to a WAV file. This plays a short song to its end, then a part of a long one with a pause and a jump. Then it lays what was heard over the samples of the songs. A missing, doubled or damaged piece shows as a difference."""
 import array
@@ -11,8 +11,6 @@ import wave
 from pathlib import Path
 
 HERE = Path(__file__).parent
-KIT = HERE.parents[1]
-sys.path.insert(0, str(KIT / 'tool'))
 import workspace  # noqa: F401, first because it tells Python where gcdev is
 from builder import build
 from game_session import GameDolphin

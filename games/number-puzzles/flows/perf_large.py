@@ -1,4 +1,4 @@
-"""The largest board with a few crosses, for `kit perf`. It is short, because the recording has to end after it."""
+"""The largest board with a few crosses, for `porpoise perf`. It is short, because the recording has to end after it."""
 
 
 def flow(gc):

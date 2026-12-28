@@ -1,7 +1,7 @@
 //! What the chosen part is, at the bottom, and what the buttons do now.
 use super::words::*;
 use crate::{GROUPS, PARTS, behaviour::tree::Node, explorer::*};
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 pub fn draw(explorer: &Explorer) {
     let up = explorer.panel;

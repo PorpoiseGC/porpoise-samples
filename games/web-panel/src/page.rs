@@ -1,6 +1,6 @@
 //! The pages that the console sends.
 use crate::*;
-use kit::net::html_words;
+use porpoise::net::html_words;
 
 pub fn main_page(panel: &Panel) -> String {
     // The message comes last, so that nothing in it is taken for a place to fill in.

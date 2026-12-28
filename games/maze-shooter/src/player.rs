@@ -1,6 +1,6 @@
 //! The one who walks: where they are, where they look, and what they carry.
 use crate::level::Level;
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 const EYE: f32 = 2.1; // how high the eyes are
 const SHOULDERS: f32 = 1.1; // how close to a wall the middle can get

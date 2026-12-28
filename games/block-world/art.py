@@ -1,11 +1,9 @@
-"""Draws the blocks and makes the sounds of Block World: python3 art.py"""
+"""Draws the blocks and makes the sounds of Block World: porpoise run art.py"""
 import random
-import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
-sys.path.insert(0, str(HERE.parents[1] / 'tool'))
-from art import Canvas, notes, png, sound, tone  # noqa: E402
+from art import Canvas, notes, png, sound, tone
 
 ASSETS = HERE / 'assets'
 SMALL = 16      # squares along one side of a block

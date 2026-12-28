@@ -5,7 +5,7 @@ use crate::{
     screens::BEST,
     table::{BALL_RADIUS, DRAIN, Part},
 };
-use kit::testing::*;
+use porpoise::testing::*;
 
 const LONG_AFTER_LAUNCH: u32 = 60 * 20;
 

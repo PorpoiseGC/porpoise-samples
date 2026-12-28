@@ -193,7 +193,7 @@ impl Results {
         log!("TRIAL result {} {score}", if won { "won" } else { "lost" });
         let best = BEST.load();
         BEST.save(best.max(score));
-        kit::save::save_again();
+        porpoise::save::save_again();
         Results { won, score, best, ..Results::default() }
     }
 }

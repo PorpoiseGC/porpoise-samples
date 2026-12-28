@@ -1,6 +1,6 @@
 use super::*;
 use crate::rules::*;
-use kit::testing::*;
+use porpoise::testing::*;
 
 fn quiet() -> Controls {
     Controls { safe: true, ..Controls::default() }

@@ -1,6 +1,6 @@
 //! The title and the pause menu.
 use crate::{LOGO, Play};
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 const NO_SEED: u32 = 0;
 

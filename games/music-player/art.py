@@ -1,9 +1,7 @@
-"""Draws the small pictures of the music player: python3 art.py. The songs come from card.py."""
-import sys
+"""Draws the small pictures of the music player: porpoise run art.py. The songs come from card.py."""
 from pathlib import Path
 
 HERE = Path(__file__).parent
-sys.path.insert(0, str(HERE.parents[1] / 'tool'))
 from art import Canvas
 
 ASSETS = HERE / 'assets'

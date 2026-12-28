@@ -1,6 +1,6 @@
 //! The one who walks: gravity, jumping, and bumping into blocks.
 use crate::world::{Spot, World, spot, whole};
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 const HALF: f32 = 0.3; // half as wide as the walker is
 const TALL: f32 = 1.75;

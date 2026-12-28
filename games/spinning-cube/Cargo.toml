@@ -5,10 +5,10 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
-kit.workspace = true
+porpoise.workspace = true
 
 [build-dependencies]
-kit-build.workspace = true
+porpoise-build.workspace = true
 
 [lints]
 workspace = true

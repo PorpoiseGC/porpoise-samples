@@ -1,5 +1,5 @@
 //! Block World: a world made of blocks, to walk through, dig in and build on.
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 mod blocks;
 mod chunks;

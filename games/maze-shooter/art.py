@@ -1,12 +1,10 @@
-"""Draws the pictures and makes the sounds of Maze Shooter: python3 art.py"""
+"""Draws the pictures and makes the sounds of Maze Shooter: porpoise run art.py"""
 import math
 import random
-import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
-sys.path.insert(0, str(HERE.parents[1] / 'tool'))
-from art import Canvas, notes, sound, tone  # noqa: E402
+from art import Canvas, notes, sound, tone
 
 ASSETS = HERE / 'assets'
 SIDE = 64       # dots along one side of a wall

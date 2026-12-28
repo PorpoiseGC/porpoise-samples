@@ -1,7 +1,7 @@
 //! The CHIP-8 itself. Nothing here knows about the console: bytes go in, and dots, a beep and new numbers come out.
 //!
 //! It has 4096 bytes of memory, sixteen numbers called V0 to VF, one address called I, a screen of 64 by 32 dots, sixteen keys, and two timers that count down 60 times a second. An instruction is two bytes. In the names below, `x` and `y` say which of the sixteen numbers, `n` is the last digit, `nn` the last two and `nnn` the last three.
-use kit::prelude::{Vec, vec};
+use porpoise::prelude::{Vec, vec};
 
 pub const WIDTH: usize = 64;
 pub const HEIGHT: usize = 32;

@@ -5,7 +5,7 @@ use crate::{
     parts::*,
     sound::{Effect, Signals},
 };
-use kit::{bend::Bend, math::Matrix, model::Colours, prelude::*};
+use porpoise::{bend::Bend, math::Matrix, model::Colours, prelude::*};
 
 const LID_OPENS: f32 = 50.2; // degrees
 const DAMPER_GEAR: f32 = 24.0 / 4.2;

@@ -7,7 +7,7 @@ Walk through a world of blocks, dig and build. There are 294,912 places for bloc
 **Source code:** [the game](src), [its tests](src/tests.rs), [pictures and sounds](assets), [the scripts that play it](flows)
 
 ```bash
-./kit.sh play block-world
+porpoise dev block-world
 ```
 
 ## Controls

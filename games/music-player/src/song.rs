@@ -3,7 +3,7 @@ use crate::{
     loudness::Loudness,
     wav::{Answer, HeadReader, Wav, both_sides},
 };
-use kit::{files::read_part, prelude::*, stream::Stream};
+use porpoise::{files::read_part, prelude::*, stream::Stream};
 
 pub const BARS: u32 = 48; // of loudness on the screen
 

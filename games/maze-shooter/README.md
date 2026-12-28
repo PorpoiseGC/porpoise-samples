@@ -7,7 +7,7 @@ Find the key in a dark cellar full of slimes and bats, open the gate and get out
 **Source code:** [the game](src), [its tests](src/tests.rs), [pictures and sounds](assets), [the scripts that play it](flows)
 
 ```bash
-./kit.sh play maze-shooter
+porpoise dev maze-shooter
 ```
 
 ## Controls

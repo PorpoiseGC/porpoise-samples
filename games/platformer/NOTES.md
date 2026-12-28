@@ -14,11 +14,11 @@ One level, 120 squares wide and 15 high, drawn as text in `assets/level.txt`. Ru
 
 ## Awkward, with the line we wished for
 
-In the kit since: `level.touching(…)`, and `hear_music(TUNE)` in tests.
+In Porpoise since: `level.touching(…)`, and `hear_music(TUNE)` in tests.
 
 - **A script cannot see the hero.** The game prints its place 30 times a second so that `flows/play.py` can jump in time. Wish: `gc.scene('hero.at.x')` in a flow. The script allows one press that comes too late.
 - **`perf --flow` needs more pictures than the script takes.** With fewer, it waits until it times out, and then fails although the numbers are fine. Use `--frames 2700`.
-- **One name, two things.** The letter `COIN` and the picture `COIN` want the same name, and `play` is a kit function while `play.rs` is a natural file name. The pictures here are called `COIN_DISC` and `FLAG_DOWN` for that reason.
+- **One name, two things.** The letter `COIN` and the picture `COIN` want the same name, and `play` is a function of Porpoise while `play.rs` is a natural file name. The pictures here are called `COIN_DISC` and `FLAG_DOWN` for that reason.
 
 ## Good to know
 

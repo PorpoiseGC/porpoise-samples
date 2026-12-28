@@ -1,5 +1,5 @@
 //! Comet Courier: collect ten crystals before the time runs out, and mind the rocks.
-use kit::{
+use porpoise::{
     prelude::*,
     save::{Card, card, card_is_busy, read_again, save_again},
 };

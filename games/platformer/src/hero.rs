@@ -1,6 +1,6 @@
 //! The hero: running, jumping and falling. Nothing here draws, so a test can call all of it.
 use crate::level::Level;
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 /// Half as wide and half as high as the box that touches walls. The picture is a little larger.
 pub const HALF: Point = Point { x: 9.0, y: 18.0 };

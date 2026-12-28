@@ -1,8 +1,8 @@
 name = "console-explorer"
-elf = "../../out/console-explorer/console-explorer.elf"
+elf = "out/console-explorer.elf"
 build = "true"
 
-# What one picture may cost in each view, the same as in the first explorer. `./kit.sh perf console-explorer --budget xray` measures one.
+# What one picture may cost in each view, the same as in the first explorer. `porpoise perf console-explorer --budget xray` measures one.
 # corners: what the graphics chip moves and lights, the real cost of the model. vertices: words and buttons.
 # overdraw: smooth edges add one screenful while anything moves, and the floor about two thirds of one.
 

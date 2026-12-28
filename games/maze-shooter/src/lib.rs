@@ -1,5 +1,5 @@
 //! Maze Shooter: find the key in a cellar full of slimes and bats, and get out.
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 mod creature;
 mod level;

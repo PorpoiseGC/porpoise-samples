@@ -1,5 +1,5 @@
 //! What worked so far on one controller.
-use kit::{input::Port, prelude::*};
+use porpoise::{input::Port, prelude::*};
 
 pub const BUTTONS: [Button; 12] = [A, B, X, Y, START, Z, L, R, UP, DOWN, LEFT, RIGHT];
 

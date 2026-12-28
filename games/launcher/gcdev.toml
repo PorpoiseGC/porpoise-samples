@@ -1,8 +1,8 @@
 name = "launcher"
-elf = "../../out/launcher/launcher.elf"
+elf = "out/launcher.elf"
 build = "true"
 
-# What one picture may cost. `kit perf` fails above it.
+# What one picture may cost. `porpoise perf` fails above it.
 [budget.default]
 draws = 30
 corners = 10000

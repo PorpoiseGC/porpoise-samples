@@ -1,6 +1,6 @@
 //! The menu, on two pages: what is on the table, and how the program behaves.
 use crate::{SCHEMES, behaviour::controls::Controls, explorer::*, parts::*, sound::Effect};
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Row {
@@ -200,7 +200,7 @@ impl Explorer {
                 self.mode = Mode::Help;
                 self.play(Effect::Open);
             }
-            Row::Exit => kit::scene::quit(),
+            Row::Exit => porpoise::scene::quit(),
         }
     }
 }

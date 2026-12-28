@@ -1,6 +1,6 @@
 //! The parts of the console as the file describes them. `build.rs` writes the list. Everything is in millimetres.
 use crate::PARTS;
-use kit::{
+use porpoise::{
     bend::Poses,
     model::{Colours, Model},
     prelude::*,

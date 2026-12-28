@@ -8,7 +8,7 @@ use crate::{
     walker::Walker,
     world::{HIGH, WIDE, World},
 };
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 const SKY_COLOUR: Colour = rgb(150, 200, 240);
 const FOG: (f32, f32) = (26.0, 46.0); // from here on things fade, and there they are gone

@@ -1,5 +1,5 @@
 name = "star-catcher"
-elf = "../../out/star-catcher/star-catcher.elf"
+elf = "out/star-catcher.elf"
 build = "true"
 
 [budget.default]

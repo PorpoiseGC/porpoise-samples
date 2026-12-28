@@ -1,9 +1,7 @@
-"""Draws the pictures and makes the sounds of the platformer: python3 art.py"""
-import sys
+"""Draws the pictures and makes the sounds of the platformer: porpoise run art.py"""
 from pathlib import Path
 
 HERE = Path(__file__).parent
-sys.path.insert(0, str(HERE.parents[1] / 'tool'))
 from art import Canvas, mix, notes, sound, tone
 
 ASSETS = HERE / 'assets'

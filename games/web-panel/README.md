@@ -7,7 +7,7 @@ The console has a web page. Open it on your phone, switch a lamp on the TV and s
 **Source code:** [the program](src), [its tests](src/tests.rs), [pictures and sounds](assets), [the scripts that play it](flows)
 
 ```bash
-./kit.sh play web-panel
+porpoise dev web-panel
 ```
 
 ## Controls

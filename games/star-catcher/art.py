@@ -1,5 +1,8 @@
-import sys; from pathlib import Path
-here = Path(__file__).parent; sys.path.insert(0, str(here.parents[1] / 'tool')); from art import *
+from pathlib import Path
+
+from art import *
+
+here = Path(__file__).parent
 a = here / 'assets'
 Canvas(48).polygon([(24, 2), (44, 44), (24, 35), (4, 44)], '#7fe3ff').polygon([(24, 2), (24, 35), (4, 44)], '#4aa8d8').circle(24, 24, 4.5, '#10203a').save(a / 'ship.png')
 Canvas(32).star(16, 17, 15, 6.5, 5, '#ffe066').star(16, 17, 8, 3.5, 5, '#fff6c9').save(a / 'star.png')

@@ -1,5 +1,5 @@
 //! Web panel: a page from the console, with a lamp to switch and words to send to the TV. The player can answer.
-use kit::{
+use porpoise::{
     net::{Site, Visit},
     prelude::*,
 };

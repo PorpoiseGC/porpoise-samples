@@ -3,14 +3,14 @@ use crate::{
     blocks::Block,
     world::{HIGH, Spot, WIDE, World, spot},
 };
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 pub const SIZE: i32 = 16; // blocks along each side of a chunk
 const ACROSS: i32 = WIDE / SIZE;
 const UP: i32 = HIGH / SIZE;
 pub const COUNT: usize = (ACROSS * UP * ACROSS) as usize;
 
-/// The kit stores corners as whole numbers, and fits their size to the furthest corner of each mesh. Then the same corner lands in slightly different places in two chunks, and the sky shines through between them. A face without any size, this far out, makes the kit use steps of exactly 1/2048 of a block in every chunk.
+/// Porpoise stores corners as whole numbers, and fits their size to the furthest corner of each mesh. Then the same corner lands in slightly different places in two chunks, and the sky shines through between them. A face without any size, this far out, makes Porpoise use steps of exactly 1/2048 of a block in every chunk.
 const ROUND_SIZE: f32 = 8.0 * 1.9999;
 
 /// One of the six sides of a block: which way it looks, how bright it is, and its corners from the bottom left, counter-clockwise.
@@ -117,7 +117,7 @@ fn first_of(chunk: usize) -> Spot {
     spot(chunk % ACROSS, chunk / ACROSS / ACROSS, chunk / ACROSS % ACROSS).times(SIZE)
 }
 
-/// Shapes are built around their middle, because the kit asks how far a shape reaches from there to see whether it is in the picture.
+/// Shapes are built around their middle, because Porpoise asks how far a shape reaches from there to see whether it is in the picture.
 fn middle() -> Place {
     place(SIZE, SIZE, SIZE) / 2
 }

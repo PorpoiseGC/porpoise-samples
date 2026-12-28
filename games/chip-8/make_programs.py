@@ -1,12 +1,10 @@
-"""Writes our own CHIP-8 programs and the beep: python3 make_programs.py
+"""Writes our own CHIP-8 programs and the beep: porpoise run make_programs.py
 
 It is a very small assembler: each function below makes one instruction of two bytes. The numbers are in the CHIP-8 instruction table that src/chip.rs also follows."""
 import struct
-import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
-sys.path.insert(0, str(HERE.parents[1] / 'tool'))
 from art import sound
 
 ASSETS = HERE / 'assets'

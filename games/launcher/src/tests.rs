@@ -1,5 +1,5 @@
 use super::*;
-use kit::testing::*;
+use porpoise::testing::*;
 
 const LIST: &str = "cube\tSpinning Cube\tTurn it\npinball\tPinball\tOne table\n";
 

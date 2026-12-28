@@ -1,5 +1,5 @@
 use super::*;
-use kit::testing::*;
+use porpoise::testing::*;
 use rules::{copy_trouble, in_order};
 
 const FERRY: (&str, &str, u32, &str) = ("DFERHB", "ferry", 3, "Night Ferry");

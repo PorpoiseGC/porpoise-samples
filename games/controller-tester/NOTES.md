@@ -6,6 +6,6 @@ Shows every button, stick and trigger of four controllers at once, and remembers
 
 **Pleasant.** `player(number)` gives everything about one controller. Tinting one white disc makes every button. Three passes (boxes, round things, words) cost only three draws.
 
-**In the kit since.** `controller(2).hold(A)` in tests, `gc.player(2)` in flows, `center_at!`, a third size of letters, and `connected()` says no until a controller has answered. Small letters under each stick show the raw numbers, to find a worn one.
+**In Porpoise since.** `controller(2).hold(A)` in tests, `gc.player(2)` in flows, `center_at!`, a third size of letters, and `connected()` says no until a controller has answered. Small letters under each stick show the raw numbers, to find a worn one.
 
-**Not checked.** Real controllers, real rumble, and the sounds by ear. A real trigger may not rest at 0, and the kit has no dead zone for triggers; that is a guess from the code. The flow uses three controllers and leaves port 4 empty.
+**Not checked.** Real controllers, real rumble, and the sounds by ear. A real trigger may not rest at 0, and Porpoise has no dead zone for triggers; that is a guess from the code. The flow uses three controllers and leaves port 4 empty.

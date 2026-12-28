@@ -4,7 +4,7 @@ use crate::{
     behaviour::menu::{PAGES, Row},
     explorer::*,
 };
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 const WIDE: f32 = 380.0;
 const TOP: f32 = 40.0;

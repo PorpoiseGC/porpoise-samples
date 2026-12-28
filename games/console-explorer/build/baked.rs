@@ -1,5 +1,5 @@
 //! Reads the baked file. Everything in it is big-endian, and offsets count from its start. The first explorer describes it in `source/model.h`.
-use kit_build::Triangle;
+use porpoise_build::Triangle;
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 

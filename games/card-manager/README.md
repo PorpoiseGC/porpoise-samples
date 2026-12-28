@@ -7,7 +7,7 @@ Shows what is on both memory cards, and copies or deletes saves. It always asks 
 **Source code:** [the program](src), [its tests](src/tests.rs), [its screens](views), [sounds](assets), [the scripts that play it](flows)
 
 ```bash
-./kit.sh play card-manager
+porpoise dev card-manager
 ```
 
 ## Controls
@@ -60,7 +60,7 @@ if card.files.iter().any(|there| is_same_file(there, file)) {
 
 ## How it is tested
 
-Tests have pretend memory cards: empty, missing, or failing during a copy. A script in Dolphin copies a save of eight blocks and compares every block. It once found a fault in the kit, which had copied only the first block and said that all was well.
+Tests have pretend memory cards: empty, missing, or failing during a copy. A script in Dolphin copies a save of eight blocks and compares every block. It once found a fault in Porpoise, which had copied only the first block and said that all was well.
 
 ## Try this
 

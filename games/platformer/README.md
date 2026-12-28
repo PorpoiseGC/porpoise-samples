@@ -7,7 +7,7 @@ Run, jump, take coins, keep away from spikes, and reach the golden flag. One lev
 **Source code:** [the game](src), [its tests](src/tests.rs), [pictures and sounds](assets), [the scripts that play it](flows)
 
 ```bash
-./kit.sh play platformer
+porpoise dev platformer
 ```
 
 ## Controls

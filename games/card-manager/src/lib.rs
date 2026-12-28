@@ -1,5 +1,5 @@
 //! Card manager: shows what is on both memory cards, and copies and deletes saves.
-use kit::{
+use porpoise::{
     cards::{CardFile, CardList, Slot, copy_to_other_slot, delete, read_card},
     prelude::*,
 };

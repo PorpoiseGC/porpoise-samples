@@ -1,8 +1,8 @@
 name = "block-world"
-elf = "../../out/block-world/block-world.elf"
+elf = "out/block-world.elf"
 build = "true"
 
-# What one picture may cost, measured with `kit perf block-world --flow view`. The world is in display lists, and `vertices` does not count what is in them: 14 bytes there are one corner.
+# What one picture may cost, measured with `porpoise perf block-world --flow view`. The world is in display lists, and `vertices` does not count what is in them: 14 bytes there are one corner.
 [budget.default]
 draws = 4
 vertices = 100

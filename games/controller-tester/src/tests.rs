@@ -1,5 +1,5 @@
 use super::*;
-use kit::testing::*;
+use porpoise::testing::*;
 use seen::{BUTTONS, PARTS};
 
 fn count_of(number: usize) -> usize {

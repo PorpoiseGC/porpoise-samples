@@ -23,7 +23,7 @@ impl Default for Folder {
 }
 
 impl Folder {
-    /// Asks for the names at once and not in `enter`, because the kit shows a new scene before it calls that.
+    /// Asks for the names at once and not in `enter`, because Porpoise shows a new scene before it calls that.
     pub fn at(path: String) -> Folder {
         let reading = read_folder(&path);
         Folder { path, reading, names: Vec::new(), chosen: 0, problem: None }

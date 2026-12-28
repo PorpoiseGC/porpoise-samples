@@ -15,7 +15,7 @@ use crate::{
     scenes,
     sound::{Background, Effect, Signals},
 };
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Mode {
@@ -132,8 +132,8 @@ impl Default for Explorer {
 
 impl Scene for Explorer {
     fn enter(&mut self) {
-        kit::input::controller_trouble_is_mine();
-        match kit::sys::argument("scene").as_str() {
+        porpoise::input::controller_trouble_is_mine();
+        match porpoise::sys::argument("scene").as_str() {
             "" => self.start_intro(),
             name => scenes::set(self, name),
         }

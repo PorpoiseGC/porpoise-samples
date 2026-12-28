@@ -22,7 +22,7 @@ A dot that goes off fades in a tenth of a second. CHIP-8 programs move things by
 
 ## Awkward, with the line we wished for
 
-In the kit since: menus that scroll, a choice that stays near its place when rows go away, and `hear_music(BEEP)`. A sound that can be stopped exists too: `Voice::start(BEEP, 1.0)` plays until it is dropped. This program still uses `music`.
+In Porpoise since: menus that scroll, a choice that stays near its place when rows go away, and `hear_music(BEEP)`. A sound that can be stopped exists too: `Voice::start(BEEP, 1.0)` plays until it is dropped. This program still uses `music`.
 
 - **Every changed `Picture` waits for the graphics chip** before it is drawn, also when the chip has not used it in this picture. It did not matter here.
 - **Our `START` hid the button `START`** in the tests. The prelude has many short names in capitals.

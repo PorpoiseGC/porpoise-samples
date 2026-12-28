@@ -7,7 +7,7 @@ Shows every button, stick and trigger of four controllers at once, and remembers
 **Source code:** [the program](src), [its tests](src/tests.rs), [pictures and sounds](assets), [the scripts that play it](flows)
 
 ```bash
-./kit.sh play controller-tester
+porpoise dev controller-tester
 ```
 
 ## Controls
@@ -47,7 +47,7 @@ draw(DISC.scale(width / DISC_SIZE).tint(colour), at + point(x, y));
 
 **The order of drawing matters for speed.** All boxes come first, then all round things, then all words. The graphics chip then gets three large pieces and not dozens of small ones.
 
-**It works without a controller.** The kit usually shows a message when the controller is pulled out. This program says that it takes care of that itself, because an empty port is nothing special here.
+**It works without a controller.** Porpoise usually shows a message when the controller is pulled out. This program says that it takes care of that itself, because an empty port is nothing special here.
 
 ## How it is tested
 

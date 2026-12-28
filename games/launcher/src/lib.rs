@@ -1,5 +1,5 @@
 //! The launcher: shows the programs on the disc, starts one, and is there again when that one ends.
-use kit::{
+use porpoise::{
     prelude::*,
     programs::{last_program, start_program},
 };
@@ -17,7 +17,7 @@ const TOP: i32 = 104;
 const RIGHT: i32 = 318;
 const ROWS: usize = 9;
 const UNTIL_BRIGHT: u32 = 20; // updates that the new screen needs to fade in
-const NO_PROGRAMS: &str = "There are no programs on this disc. ./kit.sh samples makes one that has them.";
+const NO_PROGRAMS: &str = "There are no programs on this disc. porpoise samples makes one that has them.";
 
 struct Launcher {
     list: Reading,
@@ -70,7 +70,8 @@ impl Scene for Launcher {
     }
 
     fn draw(&self) {
-        title!(24, "Made with gckit");
+        title!(24, "Made with Porpoise");
+        draw(PORPOISE, point(70, 54));
         let Some(sample) = self.samples.get(self.chosen) else {
             paragraph(140, 200, 360, self.note);
             return;

@@ -1,0 +1,9 @@
+name = "number-puzzles"
+elf = "out/number-puzzles.elf"
+build = "true"
+
+# What one picture may cost. `porpoise perf` fails above it.
+[budget.default]
+draws = 6
+vertices = 1800
+overdraw = 1.0

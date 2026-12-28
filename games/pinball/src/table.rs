@@ -1,5 +1,5 @@
 //! Reads where everything on the table is from `assets/layout.txt`. The physics and the drawing both ask here.
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 pub const DRAIN: f32 = 474.0; // a ball below this is lost
 pub const BALL_RADIUS: f32 = 8.0; // half as wide as it is

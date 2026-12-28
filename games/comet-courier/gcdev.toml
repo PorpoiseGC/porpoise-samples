@@ -1,7 +1,6 @@
 name = "comet-courier"
-elf = "../../out/comet-courier/comet-courier.elf"
+elf = "out/comet-courier.elf"
 build = "true"
-sd = "../../../framework-trials/shared/sd.img"
 
 [budget.default]
 draws = 20

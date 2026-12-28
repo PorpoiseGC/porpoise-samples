@@ -7,7 +7,7 @@ use crate::{
     explorer::*,
     parts::*,
 };
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 pub fn set(explorer: &mut Explorer, name: &str) {
     let e = explorer;

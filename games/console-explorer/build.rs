@@ -7,7 +7,7 @@ mod pictures;
 mod sounds;
 
 use baked::{Baked, Batch, Detail, Mesh};
-use kit_build::{Assets, Geometry};
+use porpoise_build::{Assets, Geometry};
 use std::{
     fmt::Write,
     fs,
@@ -20,7 +20,7 @@ const FOLDER: &str = "console-explorer/data";
 
 fn main() {
     println!("cargo::rerun-if-changed=build");
-    kit_build::assets_and(|assets| {
+    porpoise_build::assets_and(|assets| {
         let folder = find_folder()?;
         let read = |name: &str| {
             let file = folder.join(name);
@@ -38,7 +38,7 @@ fn find_folder() -> Result<PathBuf> {
     let here = std::env::current_dir()?;
     let mut folders = here.ancestors().skip(1).map(|folder| folder.join(FOLDER));
     let found = folders.find(|folder| Path::is_file(&folder.join("model.bin")));
-    found.ok_or_else(|| format!("{FOLDER} is not beside the kit's folder. It has the shapes of all parts").into())
+    found.ok_or_else(|| format!("{FOLDER} is not beside Porpoise's folder. It has the shapes of all parts").into())
 }
 
 /// Both pieces of music, then the effects in the order of `Effect`, and at last the fan.
@@ -51,7 +51,7 @@ fn write_sounds(file: &[u8], assets: &mut Assets) -> Result<()> {
         assets.sound(&name, sound)?;
     }
     let all: Vec<String> = (0..effects).map(|number| format!("&{}", effect(number))).collect();
-    assets.code(&format!("pub static EFFECTS: &[&::kit::sound::Sound] = &[{}];\n", all.join(", ")));
+    assets.code(&format!("pub static EFFECTS: &[&::porpoise::sound::Sound] = &[{}];\n", all.join(", ")));
     Ok(())
 }
 

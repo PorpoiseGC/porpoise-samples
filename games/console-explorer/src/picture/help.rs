@@ -1,6 +1,6 @@
 //! What every button does.
 use super::words::*;
-use kit::prelude::*;
+use porpoise::prelude::*;
 
 const CONTROLS: [(&str, &str); 10] = [
     ("C", "Turn the console"),

@@ -1,6 +1,6 @@
 """Opens the page from this Mac, as a phone would, and sends both forms.
 
-gcdev has a private network of two, the Mac and the emulated console. It is an ordinary program with a socket, so it needs no admin rights, and nothing leaves this Mac. `kit flow` cannot switch it on, so this script does."""
+gcdev has a private network of two, the Mac and the emulated console. It is an ordinary program with a socket, so it needs no admin rights, and nothing leaves this Mac. `porpoise flow` cannot switch it on, so this script does."""
 import urllib.error
 import urllib.request
 from pathlib import Path

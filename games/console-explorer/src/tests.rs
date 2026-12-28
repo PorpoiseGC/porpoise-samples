@@ -10,7 +10,7 @@ use crate::{
     parts::*,
     sound::Effect,
 };
-use kit::{camera::Ray, prelude::*, testing::*};
+use porpoise::{camera::Ray, prelude::*, testing::*};
 
 fn explorer() -> &'static Explorer {
     the::<Explorer>()

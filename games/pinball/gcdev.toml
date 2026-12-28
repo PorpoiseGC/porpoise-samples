@@ -1,8 +1,8 @@
 name = "pinball"
-elf = "../../out/pinball/pinball.elf"
+elf = "out/pinball.elf"
 build = "true"
 
-# What one picture may cost, measured with `kit perf pinball --flow view`.
+# What one picture may cost, measured with `porpoise perf pinball --flow view`.
 [budget.default]
 draws = 12
 vertices = 900 # 700 with one ball, and the storm has three

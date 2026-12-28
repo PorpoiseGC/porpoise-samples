@@ -5,7 +5,7 @@ use crate::{
     player::minutes,
     wav::{Answer, HeadReader, Wav, both_sides},
 };
-use kit::testing::*;
+use porpoise::testing::*;
 
 const RATE: u32 = 8000;
 

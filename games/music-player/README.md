@@ -7,7 +7,7 @@ Plays WAV files from the folders of an SD card. The songs can be larger than the
 **Source code:** [the program](src), [its tests](src/tests.rs), [its pictures](assets), [the scripts that play it](flows)
 
 ```bash
-./kit.sh play music-player
+porpoise dev music-player
 ```
 
 ## Controls

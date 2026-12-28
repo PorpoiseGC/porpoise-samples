@@ -4,7 +4,7 @@ use crate::{
     level::{Level, SIDE},
     screens::clock,
 };
-use kit::testing::*;
+use porpoise::testing::*;
 
 const RUN: Wish = Wish { run: 1.0, jump_now: false, jump_held: false };
 const JUMP_NOW: Wish = Wish { run: 0.0, jump_now: true, jump_held: true };

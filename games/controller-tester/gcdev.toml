@@ -1,5 +1,5 @@
 name = "controller-tester"
-elf = "../../out/controller-tester/controller-tester.elf"
+elf = "out/controller-tester.elf"
 build = "true"
 
 [budget.default]

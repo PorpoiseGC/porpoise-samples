@@ -5,7 +5,7 @@ use crate::{
     DISC, PLAYERS, RING,
     seen::{PARTS, Seen, Sides},
 };
-use kit::{
+use porpoise::{
     input::{Port, player},
     prelude::*,
 };
@@ -133,7 +133,7 @@ fn draw_words(at: Point, pad: &Port, seen: &Seen) {
     ink(GREY);
     text!(at.x + 14.0, at.y + 134.0, "{} {}", percent(pad.stick.x), percent(-pad.stick.y));
     font(&TINY);
-    text!(at.x + 14.0, at.y + 156.0, "raw {} {}", pad.raw.x, pad.raw.y); // before the kit evens it out, to find a worn stick
+    text!(at.x + 14.0, at.y + 156.0, "raw {} {}", pad.raw.x, pad.raw.y); // before Porpoise evens it out, to find a worn stick
 }
 
 /// The name of a button with its middle at this place, dark while it lies on gold.
