@@ -4,6 +4,8 @@ Run, jump, take coins, keep away from spikes, and reach the golden flag. One lev
 
 ![A small figure walks through green hills, below a row of coins](flows/approved/looks/walked.png)
 
+**Source code:** [the game](src), [its tests](src/tests.rs), [pictures and sounds](assets), [the scripts that play it](flows)
+
 ```bash
 ./kit.sh play platformer
 ```

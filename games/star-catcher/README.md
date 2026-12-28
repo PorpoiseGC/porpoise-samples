@@ -4,6 +4,8 @@ Catch the stars, dodge the rocks. This is the smallest whole game here: a title,
 
 ![A blue ship among falling stars and rocks, with two stars caught and two lives left](flows/approved/looks/later.png)
 
+**Source code:** [the game](src), [its tests](src/tests.rs), [pictures and sounds](assets), [the scripts that play it](flows)
+
 ```bash
 ./kit.sh play star-catcher
 ```
