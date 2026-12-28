@@ -14,7 +14,7 @@ const SIZE: Point = Point { x: 290.0, y: 178.0 };
 const PANEL: Colour = rgb(24, 28, 48);
 const UNUSED: Colour = rgb(58, 64, 92); // a part that nobody has tried yet
 const WORKED: Colour = rgb(52, 124, 82); // a part that worked before
-const ACTIVE: Colour = GOLD; // a part that is used right now
+const ACTIVE: Colour = ACCENT; // a part that is used right now
 
 const DISC_SIZE: f32 = 36.0;
 const RING_SIZE: f32 = 64.0;
@@ -93,7 +93,7 @@ fn draw_boxes(at: Point, pad: &Port, seen: &Seen) {
     rectangle(at.x + 248.0, at.y + 58.0, 28, 20, z);
 }
 
-/// A bar that fills up. It is gold once the button at the end clicks.
+/// A bar that fills up. It gets the accent colour once the button at the end clicks.
 fn draw_trigger(at: Point, pull: f32, clicks: bool, worked: bool) {
     rectangle(at.x, at.y, TRIGGER_WIDTH, 12, colour_of(false, worked));
     rectangle(at.x, at.y, TRIGGER_WIDTH * pull, 12, if clicks { ACTIVE } else { SKY });
@@ -101,7 +101,7 @@ fn draw_trigger(at: Point, pull: f32, clicks: bool, worked: bool) {
 
 fn draw_round_parts(at: Point, pad: &Port, seen: &Seen) {
     draw_stick(at + STICK, 64.0, pad.stick, &seen.stick, WHITE);
-    draw_stick(at + C_STICK, 44.0, pad.c_stick, &seen.c_stick, GOLD);
+    draw_stick(at + C_STICK, 44.0, pad.c_stick, &seen.c_stick, ACCENT);
     for (button, _, x, y, width) in ROUND {
         let colour = colour_of(pad.held(button), seen.button(button));
         draw(DISC.scale(width / DISC_SIZE).tint(colour), at + point(x, y));
@@ -136,7 +136,7 @@ fn draw_words(at: Point, pad: &Port, seen: &Seen) {
     text!(at.x + 14.0, at.y + 156.0, "raw {} {}", pad.raw.x, pad.raw.y); // before Porpoise evens it out, to find a worn stick
 }
 
-/// The name of a button with its middle at this place, dark while it lies on gold.
+/// The name of a button with its middle at this place, dark while it lies on the accent colour.
 fn write_name(at: Point, words: &str, active: bool) {
     ink(if active { NIGHT } else { WHITE });
     center_at!(at.x, at.y - SMALL.height as f32 * 0.5, "{words}");

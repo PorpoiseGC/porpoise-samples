@@ -47,6 +47,10 @@ impl Elements {
 }
 
 impl Scene for Elements {
+    fn enter(&mut self) {
+        accent(PURPLE);
+    }
+
     fn update(&mut self) {
         if pressed(L) {
             self.turn_page(-1);
@@ -81,7 +85,7 @@ struct Tab {
 }
 impl Tab {
     fn view(self, ui: &mut Ui) {
-        view!(ui, <text class="pb-1 text-grey border-gold" @class(["text-gold border-b-3" => self.shown])>
+        view!(ui, <text class="pb-1 text-grey border-accent" @class(["text-accent border-b-3" => self.shown])>
             "{self.page:?}"
         </text>);
     }

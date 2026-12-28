@@ -24,6 +24,7 @@ struct Tester {
 
 impl Scene for Tester {
     fn enter(&mut self) {
+        accent(ORANGE);
         controller_trouble_is_mine();
     }
 

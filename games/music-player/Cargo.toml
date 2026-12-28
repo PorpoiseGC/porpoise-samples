@@ -3,6 +3,8 @@ name = "music-player"
 description = "Plays WAV files from folders. The songs here are on the disc."
 version.workspace = true
 edition.workspace = true
+license.workspace = true
+publish = false
 
 [dependencies]
 porpoise.workspace = true

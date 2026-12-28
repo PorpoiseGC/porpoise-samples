@@ -37,6 +37,10 @@ impl Default for Panel {
 }
 
 impl Scene for Panel {
+    fn enter(&mut self) {
+        accent(GREEN);
+    }
+
     fn update(&mut self) {
         if let Some(visit) = self.site.visit() {
             self.answer(visit);
@@ -133,7 +137,7 @@ impl Panel {
     fn draw_replies(&self) {
         ink(GREY);
         center!(334, "Your answer: left and right to choose, A to send");
-        ink(GOLD);
+        ink(ACCENT);
         center!(366, "<  {}  >", REPLIES[self.chosen]);
         ink(GREY);
         center!(410, "The page shows: {}", REPLIES[self.reply]);

@@ -84,6 +84,7 @@ impl Browse {
 
 impl Scene for Browse {
     fn enter(&mut self) {
+        accent(SKY);
         self.read_both_cards();
         match &self.notice {
             Notice::Nothing => {}

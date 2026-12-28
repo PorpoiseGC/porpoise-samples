@@ -4,7 +4,7 @@ PATIENCE = 12        # seconds to wait for one line
 
 
 def flow(gc):
-    said = lambda text: gc.wait_log(r'TRIAL ' + text, PATIENCE)
+    said = lambda text: gc.wait_log(r'COMET ' + text, PATIENCE)
 
     def tap(button, line):
         """Holds the button until the game answers, so that a slow run loses no press."""

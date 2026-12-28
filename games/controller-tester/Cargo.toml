@@ -3,6 +3,8 @@ name = "controller-tester"
 description = "Shows every button, stick and trigger of four controllers."
 version.workspace = true
 edition.workspace = true
+license.workspace = true
+publish = false
 
 [dependencies]
 porpoise.workspace = true

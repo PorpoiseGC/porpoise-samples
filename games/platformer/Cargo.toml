@@ -3,6 +3,8 @@ name = "platformer"
 description = "Run, jump, take coins and reach the golden flag."
 version.workspace = true
 edition.workspace = true
+license.workspace = true
+publish = false
 
 [dependencies]
 porpoise.workspace = true

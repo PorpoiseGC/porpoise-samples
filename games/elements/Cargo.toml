@@ -3,6 +3,8 @@ name = "elements"
 description = "Every element that a view can have, on four pages."
 version.workspace = true
 edition.workspace = true
+license.workspace = true
+publish = false
 
 [dependencies]
 porpoise.workspace = true

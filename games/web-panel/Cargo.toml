@@ -3,6 +3,8 @@ name = "web-panel"
 description = "A web page on the console. Open it on your phone or Mac."
 version.workspace = true
 edition.workspace = true
+license.workspace = true
+publish = false
 
 [dependencies]
 porpoise.workspace = true

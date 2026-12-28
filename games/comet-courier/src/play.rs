@@ -12,7 +12,7 @@ pub struct Loading {
 
 impl Scene for Loading {
     fn enter(&mut self) {
-        log!("TRIAL scene loading");
+        log!("COMET scene loading");
         self.file = Some(read_file("backdrop.bin"));
     }
     fn update(&mut self) {
@@ -20,9 +20,9 @@ impl Scene for Loading {
         let Some(answer) = self.file.as_mut().and_then(|file| file.take()) else { return };
         let sky = answer.ok().and_then(|bytes| Picture::from_blocks(512, 512, &bytes));
         if sky.is_some() {
-            log!("TRIAL backdrop ok {} {}", self.shown * 1000 / 60, self.shown);
+            log!("COMET backdrop ok {} {}", self.shown * 1000 / 60, self.shown);
         } else {
-            log!("TRIAL backdrop none");
+            log!("COMET backdrop none");
         }
         fade_to(Play::new(sky));
     }
@@ -52,7 +52,7 @@ impl Play {
         match event {
             Event::Collected(at) => {
                 play(COLLECT);
-                log!("TRIAL crystal {} {}", self.game.crystals, self.game.score);
+                log!("COMET crystal {} {}", self.game.crystals, self.game.score);
                 if let Some(at) = on_screen(at) {
                     self.sparks.burst(24, at, SKY);
                 }
@@ -63,12 +63,12 @@ impl Play {
                     rumble(1.0, 20);
                 }
                 if self.game.seconds_left() > 0 {
-                    log!("TRIAL hit {}", self.game.lives);
+                    log!("COMET hit {}", self.game.lives);
                 }
             }
             Event::Won => {
                 play(COLLECT);
-                log!("TRIAL crystal {} {}", self.game.crystals, self.game.score);
+                log!("COMET crystal {} {}", self.game.crystals, self.game.score);
             }
         }
         if event == Event::Won || event == Event::Lost {
@@ -84,7 +84,7 @@ impl Default for Play {
 
 impl Scene for Play {
     fn enter(&mut self) {
-        log!("TRIAL scene play");
+        log!("COMET scene play");
     }
 
     fn update(&mut self) {
@@ -102,7 +102,7 @@ impl Scene for Play {
         self.eye = self.eye.mix(self.game.ship, 0.08);
         self.sparks.update();
         if every(30) {
-            log!("TRIAL pos {:.2} {:.2}", self.game.ship.x, self.game.ship.z);
+            log!("COMET pos {:.2} {:.2}", self.game.ship.x, self.game.ship.z);
         }
         if let Some(event) = event {
             self.react(event);
@@ -147,7 +147,7 @@ impl Scene for Pause {
         true
     }
     fn enter(&mut self) {
-        log!("TRIAL scene pause\nTRIAL paused");
+        log!("COMET scene pause\nCOMET paused");
     }
     fn update(&mut self) {
         if pressed(START) || pressed(B) {
@@ -174,7 +174,7 @@ impl Scene for Pause {
 }
 impl Pause {
     fn resume(&self) {
-        log!("TRIAL resumed");
+        log!("COMET resumed");
         close();
     }
 }
@@ -190,7 +190,7 @@ pub struct Results {
 
 impl Results {
     fn new(won: bool, score: i32) -> Results {
-        log!("TRIAL result {} {score}", if won { "won" } else { "lost" });
+        log!("COMET result {} {score}", if won { "won" } else { "lost" });
         let best = BEST.load();
         BEST.save(best.max(score));
         porpoise::save::save_again();
@@ -203,7 +203,7 @@ impl Scene for Results {
         if !self.ready && !card_is_busy() {
             self.ready = true;
             say_card();
-            log!("TRIAL scene results");
+            log!("COMET scene results");
         }
         if self.ready && pressed(A) {
             fade_to(Title::default());

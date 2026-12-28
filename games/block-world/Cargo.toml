@@ -3,6 +3,8 @@ name = "block-world"
 description = "Walk through a world of blocks, dig and build. Your changes are saved."
 version.workspace = true
 edition.workspace = true
+license.workspace = true
+publish = false
 
 [dependencies]
 porpoise.workspace = true

@@ -3,6 +3,8 @@ name = "console-explorer"
 description = "Turn a GameCube, open its lid, see through it and take it apart."
 version.workspace = true
 edition.workspace = true
+license = "GPL-2.0-only" # because of the shapes it is built with
+publish = false
 
 [dependencies]
 porpoise.workspace = true

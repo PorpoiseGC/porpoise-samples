@@ -72,7 +72,7 @@ impl Player {
 
     fn draw_progress(&self, area: Area) {
         let done = self.song.share() * area.width;
-        rectangle(area.x, area.y, done, area.height, GOLD);
+        rectangle(area.x, area.y, done, area.height, ACCENT);
         draw(KNOB, point(area.x + done, area.y + area.height / 2.0));
     }
 

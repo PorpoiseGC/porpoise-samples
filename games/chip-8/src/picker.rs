@@ -55,6 +55,7 @@ impl Picker {
 
 impl Scene for Picker {
     fn enter(&mut self) {
+        accent(GREEN);
         stop_music();
     }
 

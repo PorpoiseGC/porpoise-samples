@@ -3,6 +3,8 @@ name = "number-puzzles"
 description = "Six number puzzles. Every board is kept while you are away."
 version.workspace = true
 edition.workspace = true
+license.workspace = true
+publish = false
 
 [dependencies]
 porpoise.workspace = true

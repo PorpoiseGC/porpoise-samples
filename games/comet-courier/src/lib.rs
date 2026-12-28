@@ -27,7 +27,7 @@ const LEVELS: [&str; 3] = ["Easy", "Normal", "Hard"];
 /// The shared test waits for these lines.
 fn say_card() {
     log!(
-        "TRIAL save {}",
+        "COMET save {}",
         match card() {
             Card::Fine => "ok",
             Card::Missing | Card::NotACard => "none",
@@ -41,7 +41,7 @@ fn say_card() {
 fn say_row(menu: &Menu, last: &mut usize) {
     if menu.chosen() != *last {
         *last = menu.chosen();
-        log!("TRIAL menu {last}");
+        log!("COMET menu {last}");
     }
 }
 fn set_volumes() {
@@ -61,9 +61,9 @@ struct Boot {
 
 impl Scene for Boot {
     fn enter(&mut self) {
-        log!("TRIAL scene boot");
+        log!("COMET scene boot");
         say_card();
-        log!("TRIAL best {}", BEST.load());
+        log!("COMET best {}", BEST.load());
         set_volumes();
         music(MUSIC);
     }
@@ -86,14 +86,14 @@ struct Title {
 
 impl Scene for Title {
     fn enter(&mut self) {
-        log!("TRIAL scene title");
+        log!("COMET scene title");
     }
 
     fn update(&mut self) {
         if self.reading && !card_is_busy() {
             self.reading = false;
             say_card();
-            log!("TRIAL best {}", BEST.load());
+            log!("COMET best {}", BEST.load());
             set_volumes();
         }
     }
@@ -130,7 +130,7 @@ struct Options {
 
 impl Scene for Options {
     fn enter(&mut self) {
-        log!("TRIAL scene options");
+        log!("COMET scene options");
     }
 
     fn update(&mut self) {
@@ -148,17 +148,17 @@ impl Scene for Options {
         menu.sounds(SELECT, SELECT);
         if menu.toggle("Music", MUSIC_ON) {
             set_volumes();
-            log!("TRIAL option music {}", MUSIC_ON.load() as i32);
+            log!("COMET option music {}", MUSIC_ON.load() as i32);
         }
         if menu.toggle("Sound", SOUND_ON) {
             set_volumes();
-            log!("TRIAL option sound {}", SOUND_ON.load() as i32);
+            log!("COMET option sound {}", SOUND_ON.load() as i32);
         }
         if menu.toggle("Rumble", RUMBLE_ON) {
-            log!("TRIAL option rumble {}", RUMBLE_ON.load() as i32);
+            log!("COMET option rumble {}", RUMBLE_ON.load() as i32);
         }
         if menu.pick("Difficulty", LEVEL, &LEVELS) {
-            log!("TRIAL option difficulty {}", LEVEL.load());
+            log!("COMET option difficulty {}", LEVEL.load());
         }
         say_row(menu, &mut self.row);
     }

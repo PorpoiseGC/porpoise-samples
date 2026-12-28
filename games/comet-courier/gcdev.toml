@@ -1,6 +1,7 @@
 name = "comet-courier"
 elf = "out/comet-courier.elf"
 build = "true"
+sd = "out/sd.img" # made from card.py; each run gets a copy
 
 [budget.default]
 draws = 20

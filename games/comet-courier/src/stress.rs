@@ -13,12 +13,12 @@ impl Default for Stress {
 
 impl Stress {
     fn say(&self) {
-        log!("TRIAL stress {} {}", self.models, self.sprites);
+        log!("COMET stress {} {}", self.models, self.sprites);
     }
 }
 impl Scene for Stress {
     fn enter(&mut self) {
-        log!("TRIAL scene stress");
+        log!("COMET scene stress");
         self.say();
     }
     fn update(&mut self) {

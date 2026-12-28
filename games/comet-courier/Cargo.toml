@@ -3,6 +3,8 @@ name = "comet-courier"
 description = "Collect ten crystals in time, and mind the rocks."
 version.workspace = true
 edition.workspace = true
+license.workspace = true
+publish = false
 
 [dependencies]
 porpoise.workspace = true

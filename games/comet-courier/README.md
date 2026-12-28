@@ -50,7 +50,7 @@ if let Some(at) = on_screen(at) {
 
 ```rust
 if menu.toggle("Rumble", RUMBLE_ON) {
-    log!("TRIAL option rumble {}", RUMBLE_ON.load() as i32);
+    log!("COMET option rumble {}", RUMBLE_ON.load() as i32);
 }
 ```
 

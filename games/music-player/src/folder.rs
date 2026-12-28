@@ -76,7 +76,7 @@ impl Folder {
         }
         self.draw_more_marks(first);
         for (y, name) in rows() {
-            ink(if y == chosen_y { GOLD } else { WHITE });
+            ink(if y == chosen_y { ACCENT } else { WHITE });
             text!(82, y, "{}", cut(name.trim_end_matches('/'), 500));
         }
     }
@@ -93,6 +93,10 @@ impl Folder {
 }
 
 impl Scene for Folder {
+    fn enter(&mut self) {
+        accent(PINK);
+    }
+
     fn update(&mut self) {
         match self.reading.take() {
             Some(Ok(names)) => self.receive(names),

@@ -6,7 +6,7 @@
         @case (Action::Delete)
             Delete this from slot {{ slot:? }}?
     @endmatch
-    <text class="pt-2 text-gold">{{ title_of(file) }}</text>
+    <text class="pt-2 text-accent">{{ title_of(file) }}</text>
 
     <column class="w-[400] pt-8">
         <button @press="close()">{{ no }}</button>

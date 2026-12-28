@@ -13,6 +13,7 @@ use sample::{Sample, read_list};
 assets!();
 scenes!(Launcher, Leaving);
 
+const VIOLET: Colour = rgb(179, 169, 255); // Porpoise's own colour
 const TOP: i32 = 104;
 const RIGHT: i32 = 318;
 const ROWS: usize = 9;
@@ -44,6 +45,10 @@ impl Launcher {
 }
 
 impl Scene for Launcher {
+    fn enter(&mut self) {
+        accent(VIOLET);
+    }
+
     fn update(&mut self) {
         match self.list.take() {
             Some(Ok(list)) => self.receive_list(&list),
@@ -70,8 +75,11 @@ impl Scene for Launcher {
     }
 
     fn draw(&self) {
-        title!(24, "Made with Porpoise");
-        draw(PORPOISE, point(70, 54));
+        draw(PORPOISE, point(70, 60));
+        font(&BIG);
+        ink(ACCENT);
+        center_at!(348, 24, "Made with Porpoise");
+        font(&SMALL);
         let Some(sample) = self.samples.get(self.chosen) else {
             paragraph(140, 200, 360, self.note);
             return;

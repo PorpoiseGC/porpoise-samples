@@ -92,13 +92,13 @@ impl Explorer {
             self.pointer.x = (self.pointer.x + stick.x * SPEED).clamp(-0.92, 0.92);
             self.pointer.y = (self.pointer.y + stick.y * SPEED * shape).clamp(-0.92, 0.92);
         } else {
-            // Pulling the stick down brings it closer: Luke's choice.
+            // Pulling the stick down brings it closer.
             self.zoom = (self.zoom * (stick.y * STEP * 1.6).growth()).clamp(0.3, 1.8);
         }
         if held(Z) {
             self.slide_view(controls.c_stick);
         } else {
-            // The eye goes round the way you push. Luke chose these directions in Dolphin, where SDL read the C-stick backwards on an old Mayflash adapter: try them on a console before turning them round.
+            // The eye goes round the way you push. These directions were chosen in Dolphin, where SDL read the C-stick backwards on an old Mayflash adapter: try them on a console before turning them round.
             self.goal.yaw += controls.c_stick.x * STEP * 160.43;
             self.goal.pitch = (self.goal.pitch + controls.c_stick.y * STEP * 126.05).clamp(-83.08, 83.08);
         }

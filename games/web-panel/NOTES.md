@@ -14,7 +14,7 @@ The console is a small web server. Its page switches a lamp on the TV and sends 
 
 - `Visit` does not say whether it was GET or POST.
 
-**Visitors in Dolphin.** The first version showed an address that nobody could open, because Dolphin's own network lets no one in. `visitors = 8080` in `Cargo.toml` now makes Porpoise take visitors on this Mac's own address. Checked from the Mac at that address, in the ordinary Dolphin app, and Luke opened it with a phone on 2026-12-28.
+**Visitors in Dolphin.** The first version showed an address that nobody could open, because Dolphin's own network lets no one in. `visitors = 8080` in `Cargo.toml` now makes Porpoise take visitors on this Mac's own address. Checked from the Mac at that address, in the ordinary Dolphin app, and with a phone on 2026-12-28.
 
 **A phone that goes on calling.** After the web panel had closed, the phone's calls still reached the network adapter, and the launcher stood still with a black picture. The network is now told to be quiet before the next program starts. `tool/check_visitors.py` keeps it so.
 
