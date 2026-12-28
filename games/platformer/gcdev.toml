@@ -1,0 +1,9 @@
+name = "platformer"
+elf = "../../out/platformer/platformer.elf"
+build = "true"
+
+# What one picture may cost. `./kit.sh perf platformer` fails above it.
+[budget.default]
+draws = 8
+vertices = 900
+overdraw = 1.2
