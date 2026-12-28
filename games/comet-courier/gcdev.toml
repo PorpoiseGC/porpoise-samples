@@ -1,0 +1,9 @@
+name = "comet-courier"
+elf = "../../out/comet-courier/comet-courier.elf"
+build = "true"
+sd = "../../../framework-trials/shared/sd.img"
+
+[budget.default]
+draws = 20
+display_lists = 60
+overdraw = 3.0
