@@ -27,7 +27,7 @@ fn read(name: &str, picture: &str) -> Puzzle {
     let rows: Vec<Clue> = (0..height).map(|y| pieces((0..width).map(|x| filled(x, y)))).collect();
     Puzzle {
         name: name.to_string(),
-        row_words: rows.iter().map(|clue| words_of(clue)).collect(),
+        row_words: rows.iter().map(words_of).collect(),
         rows,
         columns: (0..width).map(|x| pieces((0..height).map(|y| filled(x, y)))).collect(),
     }
