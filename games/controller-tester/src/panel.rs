@@ -131,7 +131,9 @@ fn draw_words(at: Point, pad: &Port, seen: &Seen) {
     write_name(at + point(164, 44), "R", false);
 
     ink(GREY);
-    text!(at.x + 14.0, at.y + 142.0, "{} {}", percent(pad.stick.x), percent(-pad.stick.y));
+    text!(at.x + 14.0, at.y + 134.0, "{} {}", percent(pad.stick.x), percent(-pad.stick.y));
+    font(&TINY);
+    text!(at.x + 14.0, at.y + 156.0, "raw {} {}", pad.raw.x, pad.raw.y); // before the kit evens it out, to find a worn stick
 }
 
 /// The name of a button with its middle at this place, dark while it lies on gold.

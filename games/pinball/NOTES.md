@@ -33,15 +33,10 @@ The Mac numbers are `instructions retired` from `/usr/bin/time -l` over 20,000 u
 
 ## Awkward, with the line I wish for
 
-- **Words in the middle of something else than the screen.** The table is not in the middle. `center!` only knows 320. Wish: `center_at!(305, 256, "Ball lost")`.
-- **No round or filled shapes.** The kit has rectangles and lines. The felt and the kickers are painted by `art.py`, which reads the numbers from `src/table.rs` so that both fit. Wish: `circle(at, 20, RED)` and `polygon(&corners, PURPLE)`.
-- **No word for the shoulder buttons in tests**, as in Block World.
+In the kit since: `center_at!`, `circle` and `polygon`, and `pull_triggers` in tests. The felt and the kickers are still painted by `art.py`.
+
 - **Names meet.** `kit::prelude` has START, LEFT and RIGHT as buttons, and `assets!` makes BALL and TARGET. My table had the same names, and the compiler only says that they are ambiguous.
 - **`perf` names are hard to read.** Rust names come out as `_RNvMNtNtNtCs61CpI9syP0H_8rapier2d…`.
-
-## What the docs did not say
-
-I looked into `kit/src` for: `play_with` and that it is not in the prelude, `Sparks`, and `Font::width`. In `how-do-i.md`, the part about packages could say that a large one costs more than a megabyte, and how to see that.
 
 ## Not checked
 

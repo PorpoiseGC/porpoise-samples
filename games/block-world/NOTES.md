@@ -34,19 +34,9 @@ Making a world takes one row of ground or trees, or one chunk, in each update: 2
 
 ## Awkward, with the line I wish for
 
-- **Chunks do not quite meet.** `Mesh::build` fits its number steps to the furthest corner of each mesh, and cuts instead of rounding (`kit/src/graphics/mesh.rs:106` and `:129`). The same corner then lands in two places, and single dots shine through at the borders. I saw two such dots in one picture, on a tree trunk. They went away with an invisible face at 15.9992, which forces steps of exactly 1/2048. Wish: the kit rounds the scale up to a power of two, and nobody has to know.
-- **Tint and fade do nothing on a mesh with a picture.** `draw(shape.model().tint(RED), at)` looks the same as without. The chip takes the colour from the corners there, and `engine/gfx.c:269` puts the tint in the register that is used when there are none.
-- **No word for memory.** Wish: `log!("{} KB left", memory_left() / 1024)`. I had to call C from `src/memory.rs`.
-- **One colour for a whole face.** Soft shadows in corners need four. Wish: `mesh.face_shaded(corners, [a, b, c, d])`.
-- **`floor` is missing.** `x.floor()` works in tests on the Mac and does not compile for the console. Wish: `floor` and `round` on kit numbers.
+This program asked for eight things that the kit has since: meshes that meet without gaps, `tint` on a mesh with a picture, `memory_left()`, `face_shaded`, `floor` and `round`, saving maps with any key, `pull_triggers` in tests, and `PLAIN` for pure white. The changes are still packed into numbers and the corners have no soft shadows, because it works as it is.
+
 - **Every scene needs `Default`.** A world that takes 264 updates has no sensible default, so `Play` is both the loading screen and the game.
-- **`save` takes a map only when its keys are words.** `BTreeMap<u32, u8>` is refused, so changes are packed into numbers.
-- **No word for the shoulder buttons in tests.** I reach into `kit::sys::console`. Wish: `pull(L, 1.0)`.
-- **White is not white.** `WHITE` is (242, 244, 255), so a face with it is a little darker than its picture. The real one, `PLAIN`, is private.
-
-## What the docs did not say
-
-I looked into `kit/src` for: faces with pictures, `unlit`, that `reach` is measured from a mesh's own middle (so build around it), that corners go counter-clockwise from the bottom left, and what `save` accepts. `face_with` takes a picture from any sheet but always draws with the mesh's own sheet. With more art than fits on one, faces would show the wrong picture without a word.
 
 ## Not checked
 

@@ -310,16 +310,16 @@ it!("keeps the eye out of the console", {
 });
 
 it!("keeps every chosen part clear of the panel", {
-    for part in 0..PARTS.len() {
+    for (number, part) in PARTS.iter().enumerate() {
         start(Explorer::default());
         let mut program = Explorer { still: true, ..Explorer::default() };
         program.machine.configure(PICOLOADER | ADAPTERS);
-        if !PARTS[part].belongs_in(program.machine.config) {
+        if !part.belongs_in(program.machine.config) {
             continue;
         }
-        program.choose(Some(part));
+        program.choose(Some(number));
         (0..3).for_each(|_| program.step(&Controls::default()));
-        let at = program.camera().on_screen(program.machine.middle(part)).expect("it is behind the eye");
+        let at = program.camera().on_screen(program.machine.middle(number)).expect("it is behind the eye");
         expect(at.x).to_be_above(16);
         expect(at.x).to_be_below(624);
         expect(at.y).to_be_above(7);

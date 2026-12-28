@@ -26,6 +26,7 @@ DUMP_SOUND = ['-C', 'Dolphin.DSP.DumpAudio=True', '-C', 'Dolphin.DSP.DumpAudioSi
 WAV_HEAD = 44
 MIXER_RATE = 48000      # what the sound library believes its own speed is; the real chip is a little faster
 PROBE = 300             # samples that are compared to find a place
+WAVES = 600             # samples on both sides: a few waves of the lowest tone
 PIECE = 256             # samples that are judged together: 5 ms
 TRUSTED = .1            # of the loudest value: what rounding to the nearest sample may do to a high tone
 
@@ -95,13 +96,14 @@ class Song:
         return sum(abs(sound[start + i] - self.at(place + i * self.step)) for i in looks) / len(looks)
 
     def find(self, sound, start, count, low, high):
-        """The place between two others where the sound fits best. A tone looks the same in many places, so the best of each quarter of a second is judged again with much more sound."""
+        """The place between two others where the sound fits best. A tone looks the same in many places, so the best of each quarter of a second is judged again with much more sound, and then the places a few waves beside it."""
         def fits(place):
             return self.difference(sound, start, place, PROBE, 6)
 
         slices = range(max(0, int(low)), int(high), self.rate // 4)
         best = [min(range(first, min(first + self.rate // 4, int(high))), key=fits) for first in slices]
-        return min(best, key=lambda place: self.difference(sound, start, place, count, 7))
+        near = min(best, key=lambda place: self.difference(sound, start, place, count, 7))
+        return min(range(near - WAVES, near + WAVES), key=lambda place: self.difference(sound, start, place, count, 101))
 
 
 def stretches(sound, rate):

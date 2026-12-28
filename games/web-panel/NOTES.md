@@ -8,18 +8,10 @@ The console is a small web server. Its page switches a lamp on the TV and sends 
 
 **Pleasant.** `site.visit()` once in each update is all there is to it. `visit("/")` and `page()` make tests short. The words for a missing network are ready to show.
 
-**Awkward, with the line I wanted.**
+**In the kit since.** `visit.field("words")`, `visit.go_to("/")`, `visit.show(page)`, `html_words`, `paragraph` that also breaks long words, `.html` files as text, letters such as é, and `send_form` and `without_network` in tests. A cable that is plugged in later is noticed too, by the code; nobody has tried it.
 
-- Forms have to be taken apart by hand, `+` and `%21` included. Wanted: `visit.field("words")`.
-- `visit` in tests cannot send a form. I wrote a request into the pretend console. Wanted: `send_form("/message", "words=Hello")`.
-- The kit can only answer 200 and 404. After a form a page should send the browser on, or loading it again sends the form again. Wanted: `visit.go_to("/")`. I send a page that moves on by itself.
+**Awkward.**
+
 - `Visit` does not say whether it was GET or POST.
-- Text from a stranger must be made safe for a page by hand. Wanted: `html_words(&message)`.
-- Long text does not break into lines. Wanted: `text_in!(200, 228, 380, "{message}")`.
-- An `.html` file in `assets` becomes bytes. Mine is called `page.txt` so that it becomes text.
-- Tests always have a network. Wanted: `without_network()`.
-- Letters outside plain English show as `?` on the TV.
 
-**What the docs did not say, or said wrongly.** `address()` already starts with `http://`, but the example in how-do-i.md, line 210, writes `Open http://{address}`. `Site::open(80)` and its port are not in the example.
-
-**Not checked.** A real network adapter, a phone, more than one browser at the same time, plugging the cable in later (from the code in engine/net.c, the network is only tried once), and the sounds by ear.
+**Not checked.** A real network adapter, a phone, more than one browser at the same time, plugging the cable in later, and the sounds by ear.

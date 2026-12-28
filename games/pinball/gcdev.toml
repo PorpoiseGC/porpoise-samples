@@ -2,7 +2,7 @@ name = "pinball"
 elf = "../../out/pinball/pinball.elf"
 build = "true"
 
-# What one picture may cost, measured with `kit perf pinball --flow view --frames 800`.
+# What one picture may cost, measured with `kit perf pinball --flow view`.
 [budget.default]
 draws = 12
 vertices = 700

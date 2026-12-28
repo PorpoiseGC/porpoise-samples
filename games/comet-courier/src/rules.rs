@@ -43,9 +43,6 @@ pub struct Game {
     time: u32,
 }
 
-fn touches(a: Place, b: Place, reach: f32) -> bool {
-    a.near(b, reach)
-}
 fn somewhere(size: f32, away_from: Place, gap: f32) -> Place {
     let reach = FIELD - size;
     loop {
@@ -125,7 +122,7 @@ impl Game {
         }
     }
     fn collect(&mut self) -> Option<Event> {
-        if !touches(self.ship, self.crystal, SHIP + CRYSTAL) {
+        if !self.ship.near(self.crystal, SHIP + CRYSTAL) {
             return None;
         }
         self.crystals += 1;
@@ -143,8 +140,7 @@ impl Game {
         if self.blink > 0 {
             return None;
         }
-        let rock =
-            self.rocks.iter_mut().find(|rock| (rock.placed || !safe) && touches(self.ship, rock.at, SHIP + ROCK))?;
+        let rock = self.rocks.iter_mut().find(|rock| (rock.placed || !safe) && self.ship.near(rock.at, SHIP + ROCK))?;
         rock.placed = false;
         self.lives -= 1;
         self.blink = 90;

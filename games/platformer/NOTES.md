@@ -14,15 +14,15 @@ One level, 120 squares wide and 15 high, drawn as text in `assets/level.txt`. Ru
 
 ## Awkward, with the line we wished for
 
-- **Which squares does the hero touch?** `slide` only stops at walls. Coins, spikes and flags needed our own loop over squares, with the rounding that `slide` has inside. Wish: `for (x, y, square) in level.touching(self.at, HALF, SIDE) { … }`
+In the kit since: `level.touching(…)`, and `hear_music(TUNE)` in tests.
+
 - **A script cannot see the hero.** The game prints its place 30 times a second so that `flows/play.py` can jump in time. Wish: `gc.scene('hero.at.x')` in a flow. The script allows one press that comes too late.
 - **`perf --flow` needs more pictures than the script takes.** With fewer, it waits until it times out, and then fails although the numbers are fine. Use `--frames 2700`.
 - **One name, two things.** The letter `COIN` and the picture `COIN` want the same name, and `play` is a kit function while `play.rs` is a natural file name. The pictures here are called `COIN_DISC` and `FLAG_DOWN` for that reason.
-- **The music goes round, and the test cannot hear it.** `hear(TUNE)` fails, because only `play` is written down in tests. Wish: `hear_music(TUNE)`
 
-## What the docs did not say
+## Good to know
 
-These were found in `kit/src`: `Grid::slide` and `Touch`, `mirror`, `corner` and `size` of a picture, `towards`, `scroll`, `fade_to`, and for tests `push_stick`, `hold`, `release`, `count` and `restart`. That `background` stays when the scene changes, while `ink` and `scroll` start again, is also only in the code.
+`background` stays when the scene changes, while `ink`, `font` and `scroll` start again.
 
 ## Not checked
 

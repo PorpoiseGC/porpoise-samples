@@ -67,6 +67,7 @@ it!("shows where the stick is", {
     push_stick(1, 0);
     wait(1);
     see("100 0");
+    see("raw 100 0");
     push_stick(0, -1);
     wait(1);
     see("0 100");

@@ -2,7 +2,7 @@ name = "maze-shooter"
 elf = "../../out/maze-shooter/maze-shooter.elf"
 build = "true"
 
-# What one picture may cost, measured with `kit perf maze-shooter --flow view --frames 900`. The walls are one display list, and `vertices` does not count what is in it.
+# What one picture may cost, measured with `kit perf maze-shooter --flow view`. The walls are one display list, and `vertices` does not count what is in it.
 [budget.default]
 draws = 20
 vertices = 900

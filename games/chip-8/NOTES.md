@@ -22,15 +22,10 @@ A dot that goes off fades in a tenth of a second. CHIP-8 programs move things by
 
 ## Awkward, with the line we wished for
 
-- **A sound that can be stopped.** `play` cannot be stopped, and `music` is one for the whole game, so an emulator with a beep could not also have music. Wish: `let beep = hold_sound(BEEP); beep.stop();`
-- **Tests cannot hear `music`.** The tests look at the timer of the chip instead. Wish: `hear_music(BEEP)`
-- **Long lists.** `Menu` has no scrolling, so there are pages. When a page has fewer rows, the choice goes back to the first row, and `start_at` only works when the menu opens. Wish: `menu.list(&files, 8)` and `menu.choose(3)`
+In the kit since: menus that scroll, a choice that stays near its place when rows go away, and `hear_music(BEEP)`. A sound that can be stopped exists too: `Voice::start(BEEP, 1.0)` plays until it is dropped. This program still uses `music`.
+
 - **Every changed `Picture` waits for the graphics chip** before it is drawn, also when the chip has not used it in this picture. It did not matter here.
 - **Our `START` hid the button `START`** in the tests. The prelude has many short names in capitals.
-
-## What the docs did not say
-
-`Picture` is not in "How do I…?" at all. Nor are `menu.note`, `menu.top`, that rows may change while the menu is open, and that other files in `assets` become bytes.
 
 ## Not checked
 

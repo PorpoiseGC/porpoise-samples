@@ -25,22 +25,14 @@ This is Dolphin's sound chip, not a real one, and its SD card answers at once. N
 
 ## Awkward, with the line we wished for
 
-- **The stream does not say what was heard.** The progress bar needs it. `song.rs` works it out from `room()` and numbers copied from `engine/stream.c`. Wish: `stream.heard()`
-- **The end of a song is lost.** The stream only plays whole pieces of 1024 samples, so the last part stays inside for ever. We push silence behind it, and count silence to know when the song is over. Wish: `stream.finish()` and `stream.is_silent()`
-- **One channel only.** Songs with two channels are mixed to one. Wish: `Stream::open_stereo(rate)`
-- **A list longer than the screen** is not possible with `Menu`. Wish: `menu.list(&names, 10)`
-- **Names that are too long.** Wish: `text_in!(82, y, 500, "{name}")`, which cuts off with dots.
+In the kit since: `stream.heard()`, `stream.finish()` and `stream.is_over()`, left and right apart with `push_stereo`, menus that scroll (this list keeps its own, for its little pictures), `cut` for long names, and files before `start` in tests.
+
 - **A new scene is drawn once before `enter` runs.** The folder flashed "There are no WAV files here" for one picture. It now asks for the names when it is made.
-- **`start` throws the SD card away**, so a test must first start, then add files, and then make the program look again. Wish: `with_file` before `start`.
 - **A row with a picture and words costs two draws**, because they come from different textures. Drawing all pictures first and then all words went from 23 draws to 3. The docs could say it.
 - **Dolphin's sound dump has no switch.** `check_sound.py` changes the command that gcdev starts. Wish: a flow with `SOUND = True` and `gc.heard()`
-
-## What the docs did not say
-
-`read_part`, `read_folder`, `menu_y`, `Font::width` and `with_file` are not in "How do I…?", nor is the shape of the names: folders end in `/`, and the order is that of the card. A stream example is there, but not what `room` means, that only one may be open, or how late the sound is.
 
 ## Not checked
 
 - A real card. Each `read_part` opens the file again and walks to its place, which may be slow far into a large file.
 - Files above 2 GB. The engine keeps places in a signed 32 bit number, so they should fail.
-- Names with letters outside ASCII. They are shown as `?`.
+- Names with letters that are not in the font. Those of western Europe are; others show as `?`.
