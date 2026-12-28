@@ -71,3 +71,22 @@ it!("tells the player when nothing can be kept", {
     wait(5);
     see("No memory card");
 });
+
+it!("keeps the best score on a real memory card", in_dolphin, {
+    a_game_with(|play| {
+        play.score = 12;
+        play.lives = 1;
+    });
+    looks_like("one life left");
+
+    step("A rock hits the ship");
+    the_mut::<Play>().rocks = vec![the::<Play>().ship];
+    wait(1);
+    see("You caught 12 stars");
+    hear(CRASH);
+
+    step("The console is switched off and on");
+    restart(|| Title);
+    see("Best score 12");
+    looks_like("title with a best score");
+});
