@@ -33,7 +33,7 @@ New here? Read [Star Catcher](games/star-catcher) first. It is a whole game in a
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="games/console-explorer"><img src="games/console-explorer/picture.png" width="100%" alt="Cubeaway"></a><br><b><a href="games/console-explorer">Cubeaway</a></b><br>Turn a GameCube, open its lid, see through it and take it apart.</td>
+<td width="33%" valign="top"><a href="https://github.com/PorpoiseGC/cubeaway/tree/main/console-rust"><img src="https://raw.githubusercontent.com/PorpoiseGC/cubeaway/main/console-rust/picture.png" width="100%" alt="Cubeaway"></a><br><b><a href="https://github.com/PorpoiseGC/cubeaway/tree/main/console-rust">Cubeaway</a></b><br>Turn a GameCube, open its lid, see through it and take it apart. It lives in its own repo.</td>
 <td width="33%" valign="top"><a href="games/music-player"><img src="games/music-player/picture.png" width="100%" alt="Music Player"></a><br><b><a href="games/music-player">Music Player</a></b><br>Plays WAV files from the folders of an SD card.</td>
 <td width="33%" valign="top"><a href="games/card-manager"><img src="games/card-manager/picture.png" width="100%" alt="Card Manager"></a><br><b><a href="games/card-manager">Card Manager</a></b><br>Look at both memory cards, and copy or delete saves. It asks first.</td>
 </tr>
@@ -72,7 +72,7 @@ There are [films of them all, with sound](https://gamecube.guide/porpoise/docs/s
 | `porpoise flow star-catcher` | plays it from a script in Dolphin, and compares the pictures |
 | `porpoise release star-catcher` | makes the program for the console |
 
-`Cargo.toml` names the version of Porpoise that they are built with. [Cubeaway](games/console-explorer) needs one more folder, so it is not in these lists: its page says how to play it.
+`Cargo.toml` names the version of Porpoise that they are built with. [Cubeaway](https://github.com/PorpoiseGC/cubeaway/tree/main/console-rust) is not in these lists, because its code is in the Cubeaway repo: its page there says how to play it.
 
 ## Where the art comes from
 
@@ -84,6 +84,6 @@ Claude, an AI model, wrote most of the code and the art scripts. Luke Towers dir
 
 Fix something, make a level, or add a sample of your own. [CONTRIBUTING.md](https://github.com/PorpoiseGC/.github/blob/main/CONTRIBUTING.md) says how.
 
-The samples are under the [MIT licence](LICENSE), so you may use their code and art in your own game. Cubeaway is the exception: it is under the GPL, version 2 only. A finished program also contains work by others, and Porpoise's [notices](https://github.com/PorpoiseGC/framework/blob/main/NOTICES.md) say what to put beside it.
+The samples are under the [MIT licence](LICENSE), so you may use their code and art in your own game. Cubeaway, in its own repo, is under the GPL, version 2 only. A finished program also contains work by others, and Porpoise's [notices](https://github.com/PorpoiseGC/framework/blob/main/NOTICES.md) say what to put beside it.
 
 Not connected with Nintendo.

@@ -1,7 +1,6 @@
 # Every sample builds with exactly this version of Porpoise. To try another, change both lines and run `porpoise test`.
 [workspace]
 members = ["games/*"]
-exclude = ["games/console-explorer"] # it needs Cubeaway beside this folder, so it is a project of its own
 resolver = "3"
 
 [workspace.package]
