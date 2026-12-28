@@ -1,4 +1,4 @@
-//! Makes the shapes, pictures and letters from the files of the first explorer. They are in another folder and are only read.
+//! Makes the shapes, pictures and letters from the files of the first Cubeaway. They are in another repository and are only read.
 #[path = "build/baked.rs"]
 mod baked;
 #[path = "build/pictures.rs"]
@@ -16,7 +16,7 @@ use std::{
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
-const FOLDER: &str = "console-explorer/data";
+const FOLDER: &str = "cubeaway/console/data";
 
 fn main() {
     println!("cargo::rerun-if-changed=build");
@@ -38,7 +38,7 @@ fn find_folder() -> Result<PathBuf> {
     let here = std::env::current_dir()?;
     let mut folders = here.ancestors().skip(1).map(|folder| folder.join(FOLDER));
     let found = folders.find(|folder| Path::is_file(&folder.join("model.bin")));
-    found.ok_or_else(|| format!("{FOLDER} is not beside Porpoise's folder. It has the shapes of all parts").into())
+    found.ok_or_else(|| format!("{FOLDER} is not beside this repository. It has the shapes of all parts. Get it with: git clone https://github.com/PorpoiseGC/cubeaway").into())
 }
 
 /// Both pieces of music, then the effects in the order of `Effect`, and at last the fan.

@@ -1,0 +1,6 @@
+target/
+out/
+.gcdev/
+*.dol
+*.elf
+__pycache__/

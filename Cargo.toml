@@ -1,0 +1,18 @@
+# Every sample builds with exactly this version of Porpoise. To try another, change both lines and run `porpoise test`.
+[workspace]
+members = ["games/*"]
+exclude = ["games/console-explorer"] # it needs Cubeaway beside this folder, so it is a project of its own
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/PorpoiseGC/porpoise-samples"
+
+[workspace.dependencies]
+porpoise = { git = "https://github.com/PorpoiseGC/framework", rev = "db8174b2c738ad6f3f22b602a430837a24eae3d3" }
+porpoise-build = { git = "https://github.com/PorpoiseGC/framework", rev = "db8174b2c738ad6f3f22b602a430837a24eae3d3" }
+
+[workspace.lints.clippy]
+chunks_exact_to_as_chunks = "allow" # newer, and no easier to read

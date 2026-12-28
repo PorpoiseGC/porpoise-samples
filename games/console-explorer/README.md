@@ -6,8 +6,18 @@ Turn a GameCube, open its lid, look through its case and take it apart, on a Gam
 
 **Source code:** [the program](src), [its tests](src/tests.rs), [the scripts that play it](flows)
 
+It needs the first [Cubeaway](https://github.com/PorpoiseGC/cubeaway) beside this repository, because the shapes of all parts, the music and the letters come from there:
+
 ```bash
-porpoise dev console-explorer
+git clone https://github.com/PorpoiseGC/cubeaway ../cubeaway
+```
+
+```bash
+cd games/console-explorer
+```
+
+```bash
+porpoise dev
 ```
 
 ## Controls
@@ -24,8 +34,6 @@ porpoise dev console-explorer
 | Z | hold it to point with the stick |
 | B | let go |
 | START | menu: colours, what is plugged in, settings |
-
-This one builds only where the first Cubeaway lies beside Porpoise, in a folder `console-explorer`. The shapes of all parts, the music and the letters come from there.
 
 ## How it works
 
@@ -66,6 +74,10 @@ The first version of this program was written in C, and its pictures are the one
 - Change how far the lid opens: `LID_OPENS` in `src/machine.rs`.
 - Make parts fly apart faster: `0.75` in `src/behaviour/step.rs`.
 - Hold Z and point at something, then press Y.
+
+## Licence
+
+Unlike the other samples, this one is under the [GPL, version 2](https://github.com/PorpoiseGC/cubeaway/blob/main/LICENSE) only, because some of its shapes are.
 
 ## What is not checked
 

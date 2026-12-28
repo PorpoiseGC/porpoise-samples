@@ -1,16 +1,18 @@
 [package]
 name = "console-explorer"
 description = "Turn a GameCube, open its lid, see through it and take it apart."
-version.workspace = true
-edition.workspace = true
+version = "0.1.0"
+edition = "2024"
 license = "GPL-2.0-only" # because of the shapes it is built with
 publish = false
 
 [dependencies]
-porpoise.workspace = true
+porpoise = { git = "https://github.com/PorpoiseGC/framework", rev = "db8174b2c738ad6f3f22b602a430837a24eae3d3" }
 
 [build-dependencies]
-porpoise-build.workspace = true
+porpoise-build = { git = "https://github.com/PorpoiseGC/framework", rev = "db8174b2c738ad6f3f22b602a430837a24eae3d3" }
 
-[lints]
-workspace = true
+[lints.clippy]
+chunks_exact_to_as_chunks = "allow" # newer, and no easier to read
+
+[workspace]
