@@ -46,27 +46,9 @@ impl Scene for FileMenu {
         }
     }
 
-    fn menu(&mut self, menu: &mut Menu) {
-        menu.sounds(STEP, CHOOSE);
-        if menu.button_if(self.copy_trouble.is_none(), format!("Copy to slot {:?}", other(self.slot))) {
-            self.ask(Action::Copy);
-        }
-        if menu.button("Delete") {
-            self.ask(Action::Delete);
-        }
-        if menu.button("Back") {
-            close();
-        }
-    }
-
-    fn draw(&self) {
-        ink(GOLD);
-        center!(130, "{}", title_of(&self.file));
-        ink(GREY);
-        center!(162, "{} in slot {:?}", blocks(self.file.blocks), self.slot);
-        if let Some(trouble) = self.copy_trouble {
-            center!(350, "No copy: {trouble}");
-        }
+    fn view(&mut self, ui: &mut Ui) {
+        ui.sounds(STEP, CHOOSE);
+        view_file!(ui, "file-menu");
     }
 }
 
@@ -82,32 +64,33 @@ impl Scene for Question {
         }
     }
 
-    fn menu(&mut self, menu: &mut Menu) {
-        menu.sounds(STEP, CHOOSE);
-        let (no, yes) = match self.work.action {
+    fn view(&mut self, ui: &mut Ui) {
+        ui.sounds(STEP, CHOOSE);
+        let Work { action, slot, file, .. } = &self.work;
+        let (no, yes) = match action {
             Action::Copy => ("No, go back", "Yes, copy it"),
             Action::Delete => ("No, keep it", "Yes, delete it for good"),
         };
-        if menu.button(no) {
-            close();
-        }
-        if menu.button(yes) {
-            go(Working { work: self.work.clone(), answer: Reading::default() });
-        }
+        view!(ui, <column class="items-center pt-24">
+            match action {
+                Action::Copy => "Copy this to slot {other(*slot):?}?",
+                Action::Delete => "Delete this from slot {slot:?}?",
+            }
+            <text class="pt-2 text-gold">"{title_of(file)}"</text>
+            <column class="w-[400] pt-8">
+                <button @press={close()}>"{no}"</button>
+                <button @press={self.work()}>"{yes}"</button>
+            </column>
+            if *action == Action::Delete {
+                <text class="pt-6 text-orange">"It cannot be brought back."</text>
+            }
+        </column>);
     }
+}
 
-    fn draw(&self) {
-        let Work { action, slot, file, .. } = &self.work;
-        match action {
-            Action::Copy => center!(100, "Copy this to slot {:?}?", other(*slot)),
-            Action::Delete => center!(100, "Delete this from slot {slot:?}?"),
-        }
-        ink(GOLD);
-        center!(140, "{}", title_of(file));
-        if *action == Action::Delete {
-            ink(ORANGE);
-            center!(320, "It cannot be brought back.");
-        }
+impl Question {
+    fn work(&self) {
+        go(Working { work: self.work.clone(), answer: Reading::default() });
     }
 }
 
@@ -144,10 +127,10 @@ impl Scene for Working {
         }
     }
 
-    fn draw(&self) {
-        let words = if self.work.action == Action::Copy { "Copying..." } else { "Deleting..." };
-        center!(190, "{words}");
-        ink(ORANGE);
-        center!(230, "Leave the cards in, and the console on");
+    fn view(&mut self, ui: &mut Ui) {
+        view!(ui, <column class="items-center justify-center gap-3">
+            if self.work.action == Action::Copy { "Copying..." } else { "Deleting..." }
+            <text class="text-orange">"Leave the cards in, and the console on"</text>
+        </column>);
     }
 }
