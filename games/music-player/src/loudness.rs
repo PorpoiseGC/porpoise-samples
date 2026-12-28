@@ -21,9 +21,9 @@ impl Loudness {
         *self = Loudness { first: moment / BAR, ..Loudness::default() };
     }
 
-    pub fn add(&mut self, samples: &[i16]) {
-        for sample in samples {
-            let part = *sample as f32 / LOUDEST;
+    pub fn add(&mut self, samples: &[[i16; 2]]) {
+        for [left, right] in samples {
+            let part = (*left as f32 + *right as f32) / 2.0 / LOUDEST;
             self.sum += part * part;
             self.count += 1;
             if self.count == BAR {

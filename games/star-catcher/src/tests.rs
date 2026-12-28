@@ -56,7 +56,7 @@ it!("ends without lives and keeps the best score", {
     press(A);
     see("Best score 12");
 
-    restart(Title);
+    restart(|| Title);
     see("Best score 12");
 });
 

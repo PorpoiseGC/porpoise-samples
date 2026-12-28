@@ -3,7 +3,6 @@ use kit::prelude::*;
 
 mod blocks;
 mod chunks;
-mod memory;
 mod play;
 mod screens;
 mod target;

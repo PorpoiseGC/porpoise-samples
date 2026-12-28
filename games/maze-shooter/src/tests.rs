@@ -155,7 +155,7 @@ it!("opens the gate with the key, and keeps the fastest time", {
     hear(FANFARE);
     see("Fastest way out: 0:0");
 
-    restart(Title);
+    restart(|| Title);
     see("Fastest way out: 0:0");
 });
 

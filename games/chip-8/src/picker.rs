@@ -2,7 +2,7 @@
 use crate::{runner::refuse, *};
 
 const FOLDER: &str = "chip8/";
-const ON_A_PAGE: usize = 5;
+const ROWS: usize = 8; // on the screen at once
 
 /// CATCH and BOUNCE are the files in `assets`. make_programs.py writes them.
 const OUR_OWN: [(&str, &[u8]); 2] = [("Catch", CATCH), ("Bounce", BOUNCE)];
@@ -10,7 +10,6 @@ const OUR_OWN: [(&str, &[u8]); 2] = [("Catch", CATCH), ("Bounce", BOUNCE)];
 pub struct Picker {
     names: Reading<Vec<String>>,
     files: Vec<String>,
-    page: usize,
     /// The file that is being read, and its name.
     file: Reading,
     wanted: String,
@@ -23,7 +22,6 @@ impl Default for Picker {
         Picker {
             names: read_folder(FOLDER),
             files: vec![],
-            page: 0,
             file: Reading::default(),
             wanted: String::new(),
             note: "Looking at the SD card...".to_owned(),
@@ -53,10 +51,6 @@ impl Picker {
         }
         log!("read {}", self.wanted);
     }
-
-    fn pages(&self) -> usize {
-        self.files.len().div_ceil(ON_A_PAGE)
-    }
 }
 
 impl Scene for Picker {
@@ -75,21 +69,18 @@ impl Scene for Picker {
 
     fn menu(&mut self, menu: &mut Menu) {
         menu.top(140);
+        menu.show(ROWS);
         for (name, program) in OUR_OWN {
             if menu.button(name) {
                 go(Runner::new(name, program));
             }
         }
         menu.note(&self.note);
-        let first = self.page * ON_A_PAGE;
-        for file in self.files.iter().skip(first).take(ON_A_PAGE) {
+        for file in &self.files {
             if menu.button(name_of(file)) {
                 self.file = read_file(&format!("{FOLDER}{file}"));
                 self.wanted = file.clone();
             }
-        }
-        if self.pages() > 1 && menu.button(format_args!("More ({} of {})", self.page + 1, self.pages())) {
-            self.page = (self.page + 1) % self.pages();
         }
     }
 

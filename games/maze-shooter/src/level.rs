@@ -4,7 +4,6 @@ use kit::prelude::*;
 
 pub const SQUARE: f32 = 4.0; // how wide a square of the text is in the world
 const HIGH: f32 = 4.0;
-const LOOK_STEP: f32 = 0.25; // how finely a look or a shot feels its way
 
 pub struct Level {
     pub squares: Grid<char>,
@@ -49,17 +48,13 @@ impl Level {
 
     /// How far it is from a point to the first wall in one direction.
     pub fn distance_to_wall(&self, from: Point, direction: Point) -> f32 {
-        let mut far = 0.0;
-        while !self.stops(self.at(from + direction * far)) {
-            far += LOOK_STEP;
-        }
-        far
+        let hit = self.squares.first_hit(from, direction, SQUARE, |square| self.stops(*square));
+        hit.map_or(f32::INFINITY, |hit| hit.far)
     }
 
     /// Whether nothing stands between two points.
     pub fn can_see(&self, from: Point, to: Point) -> bool {
-        let steps = ((to - from).length() / LOOK_STEP) as i32;
-        (0..steps).all(|step| !self.stops(self.at(from.mix(to, step as f32 / steps as f32))))
+        self.distance_to_wall(from, to - from) >= (to - from).length()
     }
 
     pub fn draw(&self) {

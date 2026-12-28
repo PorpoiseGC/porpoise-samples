@@ -6,19 +6,6 @@ use puzzle::{Clue, pieces};
 const HEART: [&str; 5] = [".#.#.", "#####", "#####", ".###.", "..#.."];
 const LONG_ENOUGH: u32 = 130; // updates until a board is saved by itself
 
-/// A scene that reads no save. `restart(Title::default())` would make the title before the console goes off, and so find what was only in memory.
-struct Dark;
-
-impl Scene for Dark {
-    fn draw(&self) {}
-}
-
-fn switch_off_and_on() {
-    restart(Dark);
-    go(Title::default());
-    wait(1);
-}
-
 fn board() -> &'static Board {
     &the::<Play>().board
 }
@@ -176,7 +163,7 @@ it!("keeps a board that was started, also when the console goes off", {
     start(Play::new(1));
     press(A);
     wait(LONG_ENOUGH);
-    switch_off_and_on();
+    restart(Title::default);
     see("2.  5 x 5   started");
     press(DOWN);
     press(A);
@@ -196,7 +183,7 @@ it!("saves at once when the menu opens", {
     press(B);
     press(START);
     see("Paused");
-    switch_off_and_on();
+    restart(Title::default);
     see("2.  5 x 5   started");
 });
 
@@ -209,7 +196,7 @@ it!("empties the board when asked", {
     expect(scene()).to_be("Play");
     expect(board().is_empty()).to_be(true);
     wait(5);
-    switch_off_and_on();
+    restart(Title::default);
     see("1.  5 x 5   new");
 });
 

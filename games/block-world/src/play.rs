@@ -3,7 +3,6 @@ use crate::{
     DIG, PICK, PUT, Pause, READY, THUD,
     blocks::{Block, FOR_BUILDING},
     chunks::{self, Chunks},
-    memory,
     target::{self, Target, target},
     terrain::{make_ground, plant_trees},
     walker::Walker,
@@ -80,8 +79,7 @@ impl Play {
         self.walker = Walker::at(self.world.start());
         play(READY);
         log!("world ready: {} chunks with {} faces", chunks::COUNT, self.chunks.faces());
-        let [taken, most, left] = [memory::taken(), memory::most(), memory::left()].map(|bytes| bytes / 1024);
-        log!("memory: {taken} KB taken, {most} KB at most, {left} KB left");
+        log!("{} KB of memory left", memory_left() / 1024);
     }
 
     /// How much of the work is done, from 0 to 1.

@@ -17,6 +17,7 @@ const WEAKEST: f32 = 7.6; // of a launch, in metres a second
 const STRONGEST: f32 = 9.6;
 const GLOW: u32 = 12; // updates that something stays lit after a touch
 const SAFE: u32 = 60 * 6; // a ball that is lost sooner after its launch comes back
+const TABLE_MIDDLE: f32 = (TABLE_LEFT + LANE) / 2.0; // which is not the middle of the screen
 const RAIL: Colour = rgb(150, 168, 214);
 
 const BUMPER_POINTS: i32 = 100;
@@ -211,13 +212,8 @@ impl Play {
         }
         if self.words.1 > 0 {
             ink(GOLD);
-            text!(self.words_left(), 256, "{}", self.words.0);
+            center_at!(TABLE_MIDDLE, 256, "{}", self.words.0);
         }
-    }
-
-    /// The words stand in the middle of the table, which is not the middle of the screen.
-    fn words_left(&self) -> f32 {
-        (TABLE_LEFT + LANE) / 2.0 - SMALL.width(format_args!("{}", self.words.0)) / 2.0
     }
 }
 

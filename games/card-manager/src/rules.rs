@@ -36,7 +36,7 @@ fn is_same_file(a: &CardFile, b: &CardFile) -> bool {
 pub fn explain(problem: NoFile) -> &'static str {
     match problem {
         NoFile::NoCard => "There is no memory card in this slot",
-        NoFile::Missing | NoFile::Failed => "This card cannot be read",
+        _ => "This card cannot be read",
     }
 }
 

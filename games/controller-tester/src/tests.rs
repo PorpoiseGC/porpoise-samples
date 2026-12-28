@@ -1,34 +1,6 @@
 use super::*;
-use kit::{sys::console, testing::*};
+use kit::testing::*;
 use seen::{BUTTONS, PARTS};
-
-/// `press` and `hold` only know controller 1, so these reach into the pretend console.
-fn plug_in(number: usize) {
-    console(|c| c.pads[number - 1].connected = 1);
-}
-
-fn hold_on(number: usize, button: Button) {
-    console(|c| c.pads[number - 1].held |= button as i32);
-}
-
-fn let_go_on(number: usize) {
-    console(|c| c.pads[number - 1].held = 0);
-}
-
-fn push_sticks(number: usize, x: i8, y: i8) {
-    console(|c| {
-        let pad = &mut c.pads[number - 1];
-        (pad.x, pad.y, pad.cx, pad.cy) = (x, y, x, y);
-    });
-}
-
-fn pull_triggers(number: usize, amount: u8) {
-    console(|c| (c.pads[number - 1].l, c.pads[number - 1].r) = (amount, amount));
-}
-
-fn motor_runs(number: usize) -> bool {
-    console(|c| c.motor[number - 1])
-}
 
 fn count_of(number: usize) -> usize {
     the::<Tester>().seen[number - 1].count()
@@ -36,7 +8,7 @@ fn count_of(number: usize) -> usize {
 
 fn start_tester() {
     start(Tester::default());
-    wait(FIRST_LOOK + 1);
+    wait(1);
 }
 
 it!("shows a controller in port 1 and three empty ports", {
@@ -54,7 +26,7 @@ it!("goes on without any controller, and says what to do", {
     see("Plug a controller into any port");
     dont_see("into port 1");
 
-    plug_in(3);
+    controller(3).plug_in();
     wait(1);
     see("Try everything");
     see("0 of 22");
@@ -70,9 +42,8 @@ it!("remembers a button after it is let go", {
 
 it!("keeps the controllers apart", {
     start_tester();
-    plug_in(4);
-    hold_on(4, Y);
-    hold_on(4, Z);
+    controller(4).hold(Y);
+    controller(4).hold(Z);
     wait(1);
     expect(count_of(4)).to_be(2);
     expect(count_of(1)).to_be(0);
@@ -80,16 +51,15 @@ it!("keeps the controllers apart", {
 
 it!("shakes only the controller whose A is held", {
     start_tester();
-    plug_in(2);
-    hold_on(2, A);
+    controller(2).hold(A);
     wait(2);
     hear(CLICK);
-    expect(motor_runs(2)).to_be(true);
-    expect(motor_runs(1)).to_be(false);
+    expect(controller(2).shakes()).to_be(true);
+    expect(controller(1).shakes()).to_be(false);
 
-    let_go_on(2);
+    controller(2).release(A);
     wait(4);
-    expect(motor_runs(2)).to_be(false);
+    expect(controller(2).shakes()).to_be(false);
 });
 
 it!("shows where the stick is", {
@@ -105,21 +75,20 @@ it!("shows where the stick is", {
 it!("is complete when every part worked, and says so once", {
     start_tester();
     for button in BUTTONS {
-        hold_on(1, button);
+        hold(button);
         wait(1);
-        let_go_on(1);
+        release(button);
     }
-    for (x, y) in [(100, 0), (-100, 0), (0, 100), (0, -100)] {
-        push_sticks(1, x, y);
+    for (x, y) in [(1, 0), (-1, 0), (0, 1), (0, -1)] {
+        push_stick(x, y);
+        push_c_stick(x, y);
         wait(1);
     }
     expect(count_of(1)).to_be(PARTS - 2);
-    pull_triggers(1, 255);
+    pull_triggers(1, 1);
     wait(10);
     see("22 of 22");
-    hear(COMPLETE);
-    let times = console(|c| c.sounds.iter().filter(|(name, _)| *name == COMPLETE.name).count());
-    expect(times).to_be(1);
+    expect(times_heard(COMPLETE)).to_be(1);
 });
 
 it!("begins again with B and START, and when the controller is pulled out", {

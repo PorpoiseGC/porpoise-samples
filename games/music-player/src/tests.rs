@@ -3,7 +3,7 @@ use crate::{
     folder::songs_and_folders,
     loudness::Loudness,
     player::minutes,
-    wav::{Answer, HeadReader, Wav, one_channel},
+    wav::{Answer, HeadReader, Wav, both_sides},
 };
 use kit::testing::*;
 
@@ -51,9 +51,14 @@ fn counting(many: usize) -> Vec<i16> {
     (0..many).map(|i| (i % 30_000) as i16 + 1).collect()
 }
 
-/// What reached the sound chip, without the silence between songs. The kit has no word for this in tests yet.
+/// What reached the sound chip, without the silence between songs.
 fn heard() -> Vec<i16> {
-    kit::sys::console(|console| console.stream.iter().copied().filter(|sample| *sample != 0).collect())
+    streamed().into_iter().filter(|sample| *sample != 0).collect()
+}
+
+/// How long a song with so many samples plays, and a little more.
+fn updates_for(samples: usize) -> u32 {
+    samples as u32 * 60 / RATE + 60
 }
 
 fn play_file(bytes: &[u8]) {
@@ -98,17 +103,19 @@ it!("says what is wrong with other files", {
     expect(wrong(&file(&[format(1, 0, 16)]))).to_be("The file is damaged");
 });
 
-it!("mixes two channels to one", {
+it!("keeps left and right apart", {
     let bytes = bytes_of(&[100, 200, -300, -100, 32767, 32767]);
-    let mixed: Vec<i16> = one_channel(&bytes, 2).collect();
-    expect(mixed).to_be(vec![150, -200, 32767]);
+    let sides: Vec<_> = both_sides(&bytes, 2).collect();
+    expect(sides).to_be(vec![[100, 200], [-300, -100], [32767, 32767]]);
+    let sides: Vec<_> = both_sides(&bytes[..4], 1).collect();
+    expect(sides).to_be(vec![[100, 100], [200, 200]]);
 });
 
 it!("measures how loud it is, at the right place", {
     let mut loudness = Loudness::default();
     loudness.start_at(2048);
-    loudness.add(&[0; 1024]);
-    loudness.add(&[16_384; 1024]);
+    loudness.add(&[[0; 2]; 1024]);
+    loudness.add(&[[16_384; 2]; 1024]);
     expect(loudness.before(2048, 0)).to_be(0.0);
     expect(loudness.before(3072, 0)).to_be_near(0.5);
     expect(loudness.before(3072, 1)).to_be(0.0);
@@ -124,13 +131,6 @@ it!("lists folders first and leaves other files out", {
 
 it!("writes minutes", {
     expect(minutes(187)).to_be("3:07");
-});
-
-it!("cuts long names off", {
-    expect(fit("short", &SMALL, 200.0)).to_be("short");
-    let cut = fit("a very long name that does not fit at all", &SMALL, 200.0);
-    expect(cut.ends_with("...")).to_be(true);
-    expect(SMALL.width(format_args!("{cut}"))).to_be_below(201);
 });
 
 it!("says that there is no card, and looks again", {
@@ -165,7 +165,7 @@ it!("sends every sample to the sound chip, in order", {
     let samples = counting(100_000); // more than one read
     start(Folder::default());
     play_file(&song(&samples));
-    wait(300);
+    wait(updates_for(samples.len()));
     expect(heard() == samples).to_be(true);
     expect(scene()).to_be("Folder"); // it was the last song
 });
@@ -176,7 +176,7 @@ it!("plays a file that is shorter than it says", {
     bytes.truncate(44 + 2 * 50_000);
     start(Folder::default());
     play_file(&bytes);
-    wait(300);
+    wait(updates_for(50_000));
     expect(heard() == samples[..50_000]).to_be(true);
     expect(scene()).to_be("Folder");
 });
@@ -192,7 +192,7 @@ it!("pauses, and goes on where it was", {
     wait(60);
     expect(heard().len()).to_be(before);
     press(A);
-    wait(300);
+    wait(updates_for(samples.len()));
     expect(heard() == samples).to_be(true);
 });
 
@@ -204,7 +204,7 @@ it!("jumps ahead and back, and never past the ends", {
     see("0:30");
     expect(*heard().last().unwrap()).to_be_below(5);
     press(RIGHT);
-    wait(5);
+    wait(60);
     expect(*heard().last().unwrap()).to_be_above(10);
     see("0:11");
     press(LEFT);
@@ -227,7 +227,7 @@ it!("goes to the next song by itself, and by a button", {
     wait(10);
     press(A);
     see("Song 1 of 3");
-    wait(40);
+    wait(updates_for(20_000));
     see("Song 2 of 3");
     press(R);
     see("Song 3 of 3");

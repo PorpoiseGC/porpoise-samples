@@ -5,14 +5,6 @@ use crate::{
 };
 use kit::testing::*;
 
-/// The kit's tests can push the stick, but have no word for the shoulder buttons.
-fn pull(left: u8, right: u8) {
-    kit::sys::console(|console| {
-        console.pads[0].l = left;
-        console.pads[0].r = right;
-    });
-}
-
 /// Lets the ball roll without the flippers, and says what it touched.
 fn roll(physics: &mut Physics, updates: u32) -> Vec<Part> {
     let mut touched = vec![];
@@ -62,13 +54,13 @@ it!("launches with A, held and let go", {
 
 it!("lifts a flipper with each shoulder button", {
     start(Play::default());
-    pull(255, 0);
+    pull_triggers(1, 0);
     wait(10);
     expect(the::<Play>().physics.angle(0)).to_be_near(-28);
     expect(the::<Play>().physics.angle(1)).to_be_near(152);
     hear(FLIP);
 
-    pull(0, 255);
+    pull_triggers(0, 1);
     wait(10);
     expect(the::<Play>().physics.angle(0)).to_be_near(28);
     expect(the::<Play>().physics.angle(1)).to_be_near(208);
@@ -166,7 +158,7 @@ it!("ends after the last ball and keeps the best score", {
     see("GAME OVER");
     see("1234 points");
 
-    restart(Title);
+    restart(|| Title);
     see("Best score 1234");
 });
 

@@ -2,7 +2,7 @@
 //!
 //! All boxes are drawn first, then all round things, then all words. The chip then gets three large pieces instead of dozens of small ones.
 use crate::{
-    DISC, PLAYERS, RING, is_there,
+    DISC, PLAYERS, RING,
     seen::{PARTS, Seen, Sides},
 };
 use kit::{
@@ -44,7 +44,7 @@ pub fn draw_all(seen: &[Seen; PLAYERS]) {
     for number in 1..=PLAYERS {
         draw_box(number);
     }
-    let there = || (1..=PLAYERS).filter(|number| is_there(*number));
+    let there = || (1..=PLAYERS).filter(|number| player(*number).connected());
     for number in there() {
         draw_boxes(corner(number), player(number), &seen[number - 1]);
     }
@@ -75,9 +75,9 @@ fn colour_of(active: bool, worked: bool) -> Colour {
 fn draw_box(number: usize) {
     let at = corner(number);
     rectangle(at.x, at.y, SIZE.x, SIZE.y, PANEL);
-    ink(if is_there(number) { WHITE } else { GREY });
+    ink(if player(number).connected() { WHITE } else { GREY });
     text!(at.x + 14.0, at.y + 6.0, "Port {number}");
-    if !is_there(number) {
+    if !player(number).connected() {
         right!(at.x + SIZE.x - 14.0, at.y + 6.0, "Empty");
     }
 }
@@ -137,8 +137,7 @@ fn draw_words(at: Point, pad: &Port, seen: &Seen) {
 /// The name of a button with its middle at this place, dark while it lies on gold.
 fn write_name(at: Point, words: &str, active: bool) {
     ink(if active { NIGHT } else { WHITE });
-    let width = SMALL.width(format_args!("{words}"));
-    text!(at.x - width * 0.5, at.y - SMALL.height as f32 * 0.5, "{words}");
+    center_at!(at.x, at.y - SMALL.height as f32 * 0.5, "{words}");
 }
 
 fn percent(part: f32) -> i32 {

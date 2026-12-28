@@ -1,5 +1,5 @@
 use super::*;
-use kit::{sys::console, testing::*};
+use kit::testing::*;
 use rules::{copy_trouble, first_row, in_order};
 
 const FERRY: (&str, &str, u32, &str) = ("DFERHB", "ferry", 3, "Night Ferry");
@@ -16,11 +16,6 @@ fn start_with_two_cards() {
     with_card_files(Slot::B, 59, 56, &[FERRY]);
     start(Browse::default());
     wait(LONG_WAIT);
-}
-
-/// What the program asked the cards to do.
-fn card_work() -> Vec<String> {
-    console(|c| c.card_work.clone())
 }
 
 fn choose_kites() {
@@ -84,6 +79,8 @@ it!("deletes only after a yes", {
     wait(LONG_WAIT);
     expect(card_work()).to_be(vec!["Delete ADKITHBkites"]);
     see("Deleted");
+    dont_see("Paper Kites");
+    see("56 of 59 blocks free");
     hear(GOOD);
 });
 
@@ -115,6 +112,20 @@ it!("copies after a yes", {
     wait(LONG_WAIT);
     expect(card_work()).to_be(vec!["Copy ADKITHBkites"]);
     see("Copied");
+    press(R);
+    see("Paper Kites");
+});
+
+it!("says why a copy failed", {
+    start_with_two_cards();
+    with_card_work_failing(NoFile::Full);
+    choose_kites();
+    press(A);
+    press(DOWN);
+    press(A);
+    wait(LONG_WAIT);
+    see("It could not be copied. The card is full");
+    hear(BAD);
 });
 
 it!("does not offer a copy of what is there already", {

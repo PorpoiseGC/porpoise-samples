@@ -76,12 +76,6 @@ struct Question {
 }
 
 impl Scene for Question {
-    /// For the scripts in `flows`, so that they never say yes to the wrong file.
-    fn enter(&mut self) {
-        let words = if self.work.action == Action::Copy { "copy" } else { "delete" };
-        log!("may I {words} {}", self.work.file.name);
-    }
-
     fn update(&mut self) {
         if pressed(B) {
             close();
@@ -124,12 +118,12 @@ struct Working {
 }
 
 impl Working {
-    fn notice(&self, worked: bool) -> Notice {
-        match (self.work.action, worked) {
-            (Action::Copy, true) => Notice::Good("Copied"),
-            (Action::Copy, false) => Notice::Bad("It could not be copied"),
-            (Action::Delete, true) => Notice::Good("Deleted"),
-            (Action::Delete, false) => Notice::Bad("It could not be deleted"),
+    fn notice(&self, answer: Result<(), NoFile>) -> Notice {
+        let done = if self.work.action == Action::Copy { "copied" } else { "deleted" };
+        match answer {
+            Ok(()) if self.work.action == Action::Copy => Notice::Good("Copied"),
+            Ok(()) => Notice::Good("Deleted"),
+            Err(why) => Notice::Bad(format!("It could not be {done}. {}", why.words())),
         }
     }
 }
@@ -145,7 +139,7 @@ impl Scene for Working {
 
     fn update(&mut self) {
         if let Some(answer) = self.answer.take() {
-            let notice = self.notice(answer.is_ok());
+            let notice = self.notice(answer);
             go(Browse::new(self.work.slot, self.work.row, notice));
         }
     }

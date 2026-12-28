@@ -22,8 +22,8 @@ def flow(gc):
     back(gc)
 
     gc.step('One that is too large')
-    gc.press('D_UP'); gc.press('A'); gc.play_for(.3); gc.shot('second page')       # after this the first row is chosen again
-    gc.press('D_DOWN'); gc.press('D_DOWN'); gc.press('A'); gc.wait_log(r'read Too large.ch8'); gc.play_for(.3); gc.shot('too large')
+    gc.press('D_UP'); gc.press('D_UP'); gc.see('Too large'); gc.shot('further down')
+    gc.press('A'); gc.wait_log(r'read Too large.ch8'); gc.play_for(.3); gc.shot('too large')
 
     gc.step('Weave from the card'); gc.press('D_DOWN'); gc.press('A'); gc.wait_log(r'read Weave.ch8'); gc.play_for(2); gc.shot('weave')
 

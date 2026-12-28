@@ -166,7 +166,7 @@ it!("wins at the golden flag and keeps the best time", {
     push_stick(0, 0);
     press(A);
     see("Best time 0:00.");
-    restart(Title);
+    restart(|| Title);
     see("Best time 0:00.");
 });
 

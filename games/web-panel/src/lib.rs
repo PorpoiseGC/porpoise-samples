@@ -4,11 +4,9 @@ use kit::{
     prelude::*,
 };
 
-mod form;
 mod page;
 #[cfg(test)]
 mod tests;
-mod words;
 
 assets!();
 scenes!(Panel);
@@ -67,22 +65,21 @@ impl Panel {
     /// Sends the page that was asked for. The buttons on the page ask for `/lamp` and `/message`.
     fn answer(&mut self, visit: Visit) {
         match visit.path.as_str() {
-            "/" => visit.answer("text/html", page::main_page(self).as_bytes()),
+            "/" => visit.show(&page::main_page(self)),
             "/state" => visit.answer("text/plain", page::state(self).as_bytes()),
             "/lamp" => {
-                self.switch_lamp(&visit.body);
-                visit.answer("text/html", page::BACK.as_bytes());
+                self.switch_lamp(&visit.field("colour").unwrap_or_default());
+                visit.go_to("/");
             }
             "/message" => {
-                self.take_message(&visit.body);
-                visit.answer("text/html", page::BACK.as_bytes());
+                self.take_message(&visit.field("words").unwrap_or_default());
+                visit.go_to("/");
             }
             _ => visit.not_found(),
         }
     }
 
-    fn switch_lamp(&mut self, form: &str) {
-        let wanted = form::field(form, "colour").unwrap_or_default();
+    fn switch_lamp(&mut self, wanted: &str) {
         if let Some(lamp) = LAMPS.iter().position(|(name, _)| *name == wanted) {
             self.lamp = lamp;
             log!("lamp {wanted}");
@@ -90,8 +87,7 @@ impl Panel {
         }
     }
 
-    fn take_message(&mut self, form: &str) {
-        let words = form::field(form, "words").unwrap_or_default();
+    fn take_message(&mut self, words: &str) {
         let one_line = words.replace(|letter: char| letter.is_control(), " ");
         self.message = one_line.trim().chars().take(LONGEST_MESSAGE).collect();
         log!("message {}", self.message);
@@ -128,9 +124,10 @@ impl Panel {
         }
         text!(200, 200, "Somebody says:");
         ink(WHITE);
-        for (row, line) in words::in_lines(&self.message, 380.0).iter().take(3).enumerate() {
-            text!(200, 228 + row * 26, "{line}");
+        if SMALL.lines(&self.message, 380.0).count() > 3 {
+            font(&TINY); // so that a long message stays inside the box
         }
+        paragraph(200, 228, 380, &self.message);
     }
 
     fn draw_replies(&self) {

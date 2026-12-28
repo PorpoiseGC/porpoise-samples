@@ -1,5 +1,5 @@
 //! What is in one folder of the card. A folder in it opens as another scene on top, so B goes back to the same row.
-use crate::{fit, player::Player, song::explain, *};
+use crate::{player::Player, song::explain, *};
 
 const ROWS: usize = 10; // that fit on the screen
 const ROW_HEIGHT: i32 = 30;
@@ -77,7 +77,7 @@ impl Folder {
         self.draw_more_marks(first);
         for (y, name) in rows() {
             ink(if y == chosen_y { GOLD } else { WHITE });
-            text!(82, y, "{}", fit(name.trim_end_matches('/'), &SMALL, 500.0));
+            text!(82, y, "{}", cut(name.trim_end_matches('/'), 500));
         }
     }
 
@@ -113,7 +113,7 @@ impl Scene for Folder {
 
     fn draw(&self) {
         ink(SKY);
-        text!(40, 34, "{}", fit(&format!("SD card / {}", self.path.replace('/', " / ")), &SMALL, 560.0));
+        text!(40, 34, "{}", cut(&format!("SD card / {}", self.path.replace('/', " / ")), 560));
         rectangle(40, 66, 560, 2, GREY.fade(0.5));
         ink(WHITE);
         if let Some(problem) = self.problem {

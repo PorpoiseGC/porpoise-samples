@@ -1,6 +1,5 @@
 //! The screen with the song that plays.
 use crate::{
-    fit,
     song::{BARS, Song},
     *,
 };
@@ -109,7 +108,7 @@ impl Scene for Player {
         ink(GREY);
         center!(34, "Song {} of {}", self.number + 1, self.songs.len());
         ink(GOLD);
-        title!(62, "{}", fit(name, &BIG, 560.0));
+        title!(62, "{}", BIG.cut(name, 560));
         ink(GREY);
         center!(128, "{}", self.song.describe());
         if let Some(problem) = self.song.problem {

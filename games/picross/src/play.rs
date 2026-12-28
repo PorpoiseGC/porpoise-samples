@@ -208,8 +208,7 @@ impl Play {
             ink(colour_of(self.board.columns_done[x]));
             for (above, number) in numbers_of(clue).iter().rev().enumerate() {
                 let middle = BOARD.x + (x as f32 + 0.5) * square;
-                let width = SMALL.width(format_args!("{number}"));
-                text!(middle - width * 0.5, BOARD.y - 28.0 - above as f32 * NUMBER_HEIGHT, "{number}");
+                center_at!(middle, BOARD.y - 28.0 - above as f32 * NUMBER_HEIGHT, "{number}");
             }
         }
     }

@@ -33,14 +33,6 @@ fn in_a_flat_world() -> Play {
     play
 }
 
-/// The kit's tests can push the stick, but have no word for the shoulder buttons.
-fn pull(left: u8, right: u8) {
-    kit::sys::console(|console| {
-        console.pads[0].l = left;
-        console.pads[0].r = right;
-    });
-}
-
 fn faces(world: &World) -> u32 {
     build(world, spot(0, 0, 0)).1
 }
@@ -161,14 +153,14 @@ it!("digs with R and puts a block with L", {
     wait(2);
     let found = the::<Play>().target.unwrap();
 
-    pull(255, 0);
+    pull_triggers(1, 0);
     wait(2);
     expect(the::<Play>().world.get(found.before)).to_be(Some(Block::Grass));
     hear(PUT);
 
-    pull(0, 0);
+    pull_triggers(0, 0);
     wait(2);
-    pull(0, 255);
+    pull_triggers(0, 1);
     wait(2);
     expect(the::<Play>().world.get(found.before)).to_be(Some(Block::Air));
     hear(DIG);
@@ -178,7 +170,7 @@ it!("puts no block into the one who walks", {
     let mut play = in_a_flat_world();
     play.walker.tilt = -85.0;
     start(play);
-    pull(255, 0);
+    pull_triggers(1, 0);
     wait(30);
     expect(the::<Play>().world.changes.len()).to_be(0);
 });
@@ -196,14 +188,14 @@ it!("keeps the changes for the next time", {
     start(in_a_flat_world());
     wait(2);
     let dug = the::<Play>().target.unwrap().block;
-    pull(0, 255);
+    pull_triggers(0, 1);
     wait(2);
-    pull(0, 0);
+    pull_triggers(0, 0);
     press(START);
     see("Paused");
     wait(5);
 
-    restart(Title);
+    restart(|| Title);
     see("Go on in your world");
     press(A);
     wait(world::WIDE as u32 * 2 + chunks::COUNT as u32);

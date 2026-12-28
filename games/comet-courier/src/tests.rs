@@ -54,7 +54,7 @@ it!("keeps the options when the console is off", {
     wait(40);
     expect(scene()).to_be("Title");
 
-    restart(Options::default());
+    restart(Options::default);
     see("Hard");
 });
 

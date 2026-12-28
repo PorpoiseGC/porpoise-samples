@@ -50,7 +50,7 @@ def play(gc):
     ask('/lamp', 'colour=green')
     gc.wait_log('lamp green', 5)
     ask('/message', 'words=Dinner+is+ready%21+Bring+the+%3Cbig%3E+spoon%2C+please.')
-    gc.wait_log('message Dinner is ready! Bring the <big> spoon, please.', 5)
+    gc.see('Dinner is ready! Bring the')
     gc.frames_(5)
     gc.shot('lamp and words')
 

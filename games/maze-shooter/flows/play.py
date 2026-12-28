@@ -43,6 +43,6 @@ def flow(gc):
     right(); walk(2); left(); walk(3); left(); walk(2.4); right(); walk(1); left(); walk(2.4); left(); walk(1.3)
     right(); gc.shot('to-the-gate'); walk(5.5); shoot(2); left(); walk(2); right(); gc.shot('gate')
     walk(.3); gc.frames_(60); gc.shot('daylight'); gc.stick(0, 1)
-    gc.wait_log('out in', 20); gc.stick(0, 0); gc.play_for(1)
+    gc.wait_scene('Won', 20); gc.stick(0, 0); gc.play_for(1)
 
     gc.step('Out'); gc.shot('won')

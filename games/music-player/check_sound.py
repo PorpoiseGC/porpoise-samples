@@ -81,7 +81,7 @@ class Song:
         with wave.open(io.BytesIO(file)) as content:
             self.rate, channels = content.getframerate(), content.getnchannels()
             every = array.array('h', content.readframes(content.getnframes()))
-        self.samples = [int(sum(moment) / channels) for moment in zip(*(every[i::channels] for i in range(channels)))]
+        self.samples = every[::channels]    # the left side, as in the recording
         self.step = (self.rate << 16) // MIXER_RATE / 65536     # how far the library goes for each sample that it makes
         self.loudest = max(map(abs, self.samples))
 

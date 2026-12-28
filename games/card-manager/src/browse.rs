@@ -25,11 +25,10 @@ pub struct Browse {
     notice: Notice,
 }
 
-#[derive(Clone, Copy)]
 pub enum Notice {
     Nothing,
     Good(&'static str),
-    Bad(&'static str),
+    Bad(String),
 }
 
 impl Default for Browse {
@@ -102,7 +101,7 @@ impl Browse {
 impl Scene for Browse {
     fn enter(&mut self) {
         self.read_both_cards();
-        match self.notice {
+        match &self.notice {
             Notice::Nothing => {}
             Notice::Good(words) => {
                 log!("{words}");
@@ -178,7 +177,7 @@ impl Browse {
     }
 
     fn draw_last_line(&self) {
-        match self.notice {
+        match &self.notice {
             Notice::Nothing => {
                 ink(GREY);
                 center!(424, "A  choose    L R  other slot    X  read again");

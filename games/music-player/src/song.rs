@@ -1,7 +1,7 @@
 //! One song: reads it from the card bit by bit, and keeps the sound chip fed.
 use crate::{
     loudness::Loudness,
-    wav::{Answer, HeadReader, Wav, one_channel},
+    wav::{Answer, HeadReader, Wav, both_sides},
 };
 use kit::{files::read_part, prelude::*, stream::Stream};
 
@@ -9,12 +9,6 @@ pub const BARS: u32 = 48; // of loudness on the screen
 
 const HEAD_BYTES: u32 = 4096; // enough for the start of nearly every file
 const READ_BYTES: u32 = 16 * 1024; // at a time; turning 48 KB into samples took half of an update in Dolphin
-/// What the stream can hold before it is heard. The kit does not say it, so this is from engine/stream.c.
-const STREAM_HOLDS: u32 = 6 * 1024;
-/// The sound chip has taken one or two pieces of 1024 that the stream does not count any more.
-const IN_THE_CHIP: u32 = 1024 + 512;
-/// This much silence after the last sample pushes all of the song out of the stream.
-const SILENCE_AT_THE_END: u32 = 8 * 1024;
 
 #[derive(Default)]
 pub struct Song {
@@ -23,14 +17,14 @@ pub struct Song {
     wav: Option<Wav>,
     reading: Reading,
     /// Read from the card, and not yet in the stream.
-    samples: VecDeque<i16>,
+    samples: VecDeque<[i16; 2]>,
     /// How many bytes of the samples were asked for.
     asked: u32,
     stream: Option<Stream>,
-    /// Places in the song: where playing began after the last jump, and how far the stream was filled.
+    /// The place in the song where playing began after the last jump.
     began: u32,
-    sent: u32,
-    silence: u32,
+    /// Whether all of it is in the stream.
+    all_sent: bool,
     pub loudness: Loudness,
     pub paused: bool,
     /// Why it cannot be played, in words for the screen.
@@ -57,7 +51,7 @@ impl Song {
 
     fn receive(&mut self, bytes: &[u8]) {
         if let Some(wav) = &mut self.wav {
-            self.samples.extend(one_channel(bytes, wav.channels));
+            self.samples.extend(both_sides(bytes, wav.channels));
             if bytes.is_empty() {
                 wav.bytes = self.asked.min(wav.bytes); // the file is shorter than it says
                 self.asked = wav.bytes;
@@ -96,19 +90,17 @@ impl Song {
         let Some(stream) = &mut self.stream else { return };
         let many = stream.room().min(self.samples.len());
         let samples = &self.samples.make_contiguous()[..many];
-        stream.push(samples);
+        stream.push_stereo(samples);
         self.loudness.add(samples);
-        self.sent += many as u32;
         self.samples.drain(..many);
         if is_last && self.samples.is_empty() {
-            const QUIET: [i16; 1024] = [0; 1024];
-            let room = stream.room().min(QUIET.len());
-            self.silence += stream.push(&QUIET[..room]) as u32;
+            stream.finish();
+            self.all_sent = true;
         }
     }
 
     pub fn is_over(&self) -> bool {
-        self.silence >= SILENCE_AT_THE_END
+        self.all_sent && self.stream.as_ref().is_some_and(Stream::is_over)
     }
 
     /// Goes on or stops, and keeps its place.
@@ -129,17 +121,15 @@ impl Song {
         self.samples.clear();
         self.asked = place * wav.step();
         self.began = place;
-        self.sent = place;
-        self.silence = 0;
+        self.all_sent = false;
         self.loudness.start_at(place);
     }
 
-    /// Which moment of the song comes out of the TV now. It may be wrong by a thirtieth of a second.
+    /// Which moment of the song comes out of the TV now.
     pub fn heard(&self) -> u32 {
-        let Some(stream) = &self.stream else { return 0 };
-        let waiting = STREAM_HOLDS.saturating_sub(stream.room() as u32) + IN_THE_CHIP;
         let end = self.wav.map_or(0, |wav| wav.moments());
-        (self.sent + self.silence).saturating_sub(waiting).clamp(self.began, end.max(self.began))
+        let heard = self.stream.as_ref().map_or(0, Stream::heard);
+        (self.began + heard).min(end)
     }
 
     pub fn seconds_heard(&self) -> u32 {
@@ -159,7 +149,7 @@ impl Song {
     pub fn describe(&self) -> String {
         match self.wav {
             Some(wav) if wav.channels == 1 => format!("{} Hz, one channel", wav.rate),
-            Some(wav) => format!("{} Hz, {} channels played as one", wav.rate, wav.channels),
+            Some(wav) => format!("{} Hz, {} channels", wav.rate, wav.channels),
             None => String::new(),
         }
     }
@@ -169,6 +159,6 @@ pub fn explain(why: NoFile) -> &'static str {
     match why {
         NoFile::NoCard => "No SD card was found",
         NoFile::Missing => "It is not on the card any more",
-        NoFile::Failed => "The card could not be read",
+        _ => "The card could not be read",
     }
 }

@@ -361,17 +361,15 @@ it!("reads a program from the SD card", {
     expect(scene()).to_be("Runner");
 });
 
-it!("shows many files in pages", {
-    start(Picker::default());
+it!("scrolls through many files", {
     for number in 1..=7 {
         with_file(&format!("chip8/game {number}.ch8"), &bytes(&[0x1200]));
     }
-    go(Picker::default());
+    start(Picker::default());
     wait(6);
     see("game 5");
     dont_see("game 6");
-    press(UP);
-    see("More (1 of 2)");
-    press(A);
-    see("game 6");
+    press(UP); // from the first row to the last one
+    see("game 7");
+    dont_see("Catch");
 });

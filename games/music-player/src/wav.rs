@@ -123,10 +123,8 @@ fn short(bytes: &[u8]) -> u16 {
     u16::from_le_bytes([bytes[0], bytes[1]])
 }
 
-/// Makes one sample of each moment: the middle of all channels. Bytes that are left over are dropped.
-pub fn one_channel(bytes: &[u8], channels: u32) -> impl Iterator<Item = i16> {
-    bytes.chunks_exact(channels as usize * 2).map(move |moment| {
-        let all: i32 = moment.chunks_exact(2).map(|sample| short(sample) as i16 as i32).sum();
-        (all / channels as i32) as i16
-    })
+/// What is heard on the left and on the right in each moment. One channel goes to both sides, and of more than two the first two are played. Bytes that are left over are dropped.
+pub fn both_sides(bytes: &[u8], channels: u32) -> impl Iterator<Item = [i16; 2]> {
+    let right = if channels > 1 { 2 } else { 0 };
+    bytes.chunks_exact(channels as usize * 2).map(move |moment| [short(moment) as i16, short(&moment[right..]) as i16])
 }

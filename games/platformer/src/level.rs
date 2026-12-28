@@ -58,20 +58,19 @@ impl Level {
     /// Looks at every square that the box touches, and takes the coins out.
     pub fn find(&mut self, at: Point, half: Point) -> Found {
         let mut found = Found::default();
-        let (low, high) = (at - half, at + half);
-        for y in square_of(low.y)..=square_of(high.y - 0.01) {
-            for x in square_of(low.x)..=square_of(high.x - 0.01) {
-                match self.squares.get(x, y) {
-                    Some(&COIN) => {
-                        self.squares.set(x, y, NOTHING);
-                        found.coins += 1;
-                    }
-                    Some(&SPIKE) => found.hurt |= touches_spikes(low, high, x, y),
-                    Some(&FLAG) => found.flag = Some(feet_on(x, y)),
-                    Some(&GOAL_FLAG) => found.goal = true,
-                    _ => {}
-                }
+        let mut taken = Vec::new();
+        for (x, y, square) in self.squares.touching(at, half, SIDE) {
+            match *square {
+                COIN => taken.push((x, y)),
+                SPIKE => found.hurt |= touches_spikes(at - half, at + half, x, y),
+                FLAG => found.flag = Some(feet_on(x, y)),
+                GOAL_FLAG => found.goal = true,
+                _ => {}
             }
+        }
+        found.coins = taken.len() as i32;
+        for (x, y) in taken {
+            self.squares.set(x, y, NOTHING);
         }
         found
     }
@@ -102,10 +101,6 @@ impl Level {
 
 fn is_wall(square: char) -> bool {
     square == EARTH || square == BRICKS
-}
-
-fn square_of(place: f32) -> i32 {
-    if place < 0.0 { -1 } else { place as i32 / SIDE }
 }
 
 /// Where the middle of the hero is when they stand in this square.

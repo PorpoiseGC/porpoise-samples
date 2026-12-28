@@ -15,7 +15,6 @@ assets!();
 scenes!(Tester);
 
 const PLAYERS: usize = 4;
-const FIRST_LOOK: u32 = 30; // updates until the kit is sure which controllers are there
 
 #[derive(Default)]
 struct Tester {
@@ -68,13 +67,8 @@ impl Tester {
     }
 }
 
-/// Whether a controller is there. In the first half second the kit still says yes for every port.
-fn is_there(number: usize) -> bool {
-    time() > FIRST_LOOK && player(number).connected()
-}
-
 fn advice() -> &'static str {
-    if (1..=PLAYERS).any(is_there) {
+    if (1..=PLAYERS).any(|number| player(number).connected()) {
         "Try everything.  A shakes.  B and START begin again."
     } else {
         "Plug a controller into any port"
