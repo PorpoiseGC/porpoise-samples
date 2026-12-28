@@ -1,5 +1,5 @@
 //! One puzzle: moving, marking and drawing.
-use crate::{board::Mark, pause::Pause, puzzle::Clue, *};
+use crate::{board::Mark, pause::Pause, puzzle::numbers_of, *};
 
 const BOARD_SIZE: f32 = 280.0; // every board is this wide, so small ones have large squares
 const BOARD: Point = Point { x: 146.0, y: 150.0 }; // its top left corner, with room for the numbers
@@ -199,10 +199,9 @@ impl Play {
 
     fn draw_numbers(&self) {
         let square = self.square();
-        for (y, clue) in self.puzzle.rows.iter().enumerate() {
+        for (y, words) in self.puzzle.row_words.iter().enumerate() {
             ink(colour_of(self.board.rows_done[y]));
-            let words: Vec<String> = numbers_of(clue).iter().map(|number| number.to_string()).collect();
-            right!(BOARD.x - 10.0, BOARD.y + (y as f32 + 0.5) * square - 14.0, "{}", words.join(" "));
+            right!(BOARD.x - 10.0, BOARD.y + (y as f32 + 0.5) * square - 14.0, "{words}");
         }
         for (x, clue) in self.puzzle.columns.iter().enumerate() {
             ink(colour_of(self.board.columns_done[x]));
@@ -250,9 +249,4 @@ fn thickness(line: i32) -> f32 {
 
 fn colour_of(done: bool) -> Colour {
     if done { DONE } else { WHITE }
-}
-
-/// An empty line has the number 0.
-fn numbers_of(clue: &Clue) -> &[i32] {
-    if clue.is_empty() { &[0] } else { clue }
 }
