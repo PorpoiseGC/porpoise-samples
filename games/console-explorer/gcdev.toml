@@ -1,0 +1,9 @@
+name = "console-explorer"
+elf = "../../out/console-explorer/console-explorer.elf"
+build = "true"
+
+# What one picture may cost. `kit perf` fails above it.
+[budget.default]
+draws = 30
+corners = 120000
+overdraw = 4.0
