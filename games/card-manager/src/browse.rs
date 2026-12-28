@@ -116,38 +116,7 @@ impl Scene for Browse {
         ui.sounds(STEP, CHOOSE);
         ui.key(self.slot as usize);
         let chosen = ui.focused();
-        view!(ui, <column class="px-[30] pt-[28] pb-6 gap-2">
-            <row class="px-[10] gap-10 h-10">
-                <Tab slot={Slot::A} shown={self.slot} />
-                <Tab slot={Slot::B} shown={self.slot} />
-                <space class="flex-1" />
-                if let Some(Ok(card)) = self.answer(self.slot) {
-                    "{card.free} of {card.blocks} blocks free"
-                }
-            </row>
-            match self.answer(self.slot) {
-                None => <Message words="Reading the card..." />,
-                Some(Err(problem)) => <Message words={explain(*problem)} />,
-                Some(Ok(card)) if card.files.is_empty() => <Message words="This card is empty" />,
-                Some(Ok(card)) => {
-                    <column class="flex-1 overflow-y-auto">
-                        for (number, file) in card.files.iter().enumerate() {
-                            <button class="h-8 pl-[10] pr-[26] focus:bg-(SHADE)"
-                                autofocus={number == self.first} @press={self.open_menu(number)}>
-                                <text class="flex-1 text-left truncate">"{title_of(file)}"</text>
-                                "{file.blocks}"
-                            </button>
-                        }
-                    </column>
-                    <Details file={&card.files[chosen.min(card.files.len() - 1)]} />
-                }
-            }
-            match &self.notice {
-                Notice::Nothing => <text class="text-center text-grey">"A  choose    L R  other slot    X  read again"</text>,
-                Notice::Good(words) => <text class="text-center text-green">"{words}"</text>,
-                Notice::Bad(words) => <text class="text-center text-orange">"{words}"</text>,
-            }
-        </column>);
+        view_file!(ui, "browse");
     }
 }
 
@@ -157,36 +126,23 @@ struct Tab {
 }
 impl Tab {
     fn view(&self, ui: &mut Ui) {
-        view!(ui, <column class="pb-1 text-grey border-gold" @class(["text-gold border-b-3" => self.slot == self.shown])>
-            "Slot {self.slot:?}"
-        </column>);
+        view_file!(ui, "tab");
     }
 }
 
-/// In place of the list.
-struct Message<'a> {
-    words: &'a str,
-}
-impl Message<'_> {
-    fn view(&self, ui: &mut Ui) {
-        view!(ui, <column class="flex-1 justify-center text-center">"{self.words}"</column>);
+struct Message {}
+impl Message {
+    fn view(&self, ui: &mut Ui, slot: impl FnOnce(&mut Ui)) {
+        view_file!(ui, "message");
     }
 }
 
-/// What there is to know about the chosen file.
 struct Details<'a> {
     file: &'a CardFile,
 }
 impl Details<'_> {
     fn view(&self, ui: &mut Ui) {
-        let CardFile { about, game, name, .. } = self.file;
-        view!(ui, <column class="px-[10] py-[6] bg-(SHADE)">
-            <text class="truncate">"{about}"</text>
-            <row class="text-grey justify-between">
-                "{game}  {name}"
-                "{blocks(self.file.blocks)}"
-            </row>
-        </column>);
+        view_file!(ui, "details");
     }
 }
 

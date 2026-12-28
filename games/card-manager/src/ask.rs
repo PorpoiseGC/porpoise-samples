@@ -71,20 +71,7 @@ impl Scene for Question {
             Action::Copy => ("No, go back", "Yes, copy it"),
             Action::Delete => ("No, keep it", "Yes, delete it for good"),
         };
-        view!(ui, <column class="items-center pt-24">
-            match action {
-                Action::Copy => "Copy this to slot {other(*slot):?}?",
-                Action::Delete => "Delete this from slot {slot:?}?",
-            }
-            <text class="pt-2 text-gold">"{title_of(file)}"</text>
-            <column class="w-[400] pt-8">
-                <button @press={close()}>"{no}"</button>
-                <button @press={self.work()}>"{yes}"</button>
-            </column>
-            if *action == Action::Delete {
-                <text class="pt-6 text-orange">"It cannot be brought back."</text>
-            }
-        </column>);
+        view_file!(ui, "question");
     }
 }
 
@@ -128,9 +115,6 @@ impl Scene for Working {
     }
 
     fn view(&mut self, ui: &mut Ui) {
-        view!(ui, <column class="items-center justify-center gap-3">
-            if self.work.action == Action::Copy { "Copying..." } else { "Deleting..." }
-            <text class="text-orange">"Leave the cards in, and the console on"</text>
-        </column>);
+        view_file!(ui, "working");
     }
 }
