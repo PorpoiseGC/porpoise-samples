@@ -1,0 +1,8 @@
+{{-- What there is to know about the chosen file. --}}
+<column class="px-[10] py-[6] bg-(SHADE)">
+    <text class="truncate">{{ self.file.about }}</text>
+    <row class="text-grey justify-between">
+        <text>{{ self.file.game }}  {{ self.file.name }}</text>
+        <text>{{ blocks(self.file.blocks) }}</text>
+    </row>
+</column>

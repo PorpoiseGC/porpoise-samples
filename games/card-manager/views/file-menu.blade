@@ -1,0 +1,17 @@
+{{-- One file, and what can be done with it. --}}
+<column class="items-center pt-32">
+    <text class="text-gold">{{ title_of(&self.file) }}</text>
+    <text class="text-grey">{{ blocks(self.file.blocks) }} in slot {{ self.slot:? }}</text>
+
+    <column class="w-[400] pt-6">
+        <button :disabled="self.copy_trouble.is_some()" @press="self.ask(Action::Copy)">
+            Copy to slot {{ other(self.slot):? }}
+        </button>
+        <button @press="self.ask(Action::Delete)">Delete</button>
+        <button @press="close()">Back</button>
+    </column>
+
+    @if (let Some(trouble) = self.copy_trouble)
+        <text class="text-grey pt-6">No copy: {{ trouble }}</text>
+    @endif
+</column>

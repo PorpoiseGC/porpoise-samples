@@ -40,11 +40,6 @@ pub fn explain(problem: NoFile) -> &'static str {
     }
 }
 
-/// The row at the top of a list of which `rows` fit on the screen. The chosen one stays in the middle where that is possible.
-pub fn first_row(chosen: usize, count: usize, rows: usize) -> usize {
-    chosen.saturating_sub(rows / 2).min(count.saturating_sub(rows))
-}
-
 /// What to call a file. Some have no title.
 pub fn title_of(file: &CardFile) -> &str {
     if file.title.is_empty() { &file.name } else { &file.title }

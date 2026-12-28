@@ -1,0 +1,19 @@
+{{-- The last question. The first row is the safe one. --}}
+<column class="items-center pt-24">
+    @match (action)
+        @case (Action::Copy)
+            Copy this to slot {{ other(*slot):? }}?
+        @case (Action::Delete)
+            Delete this from slot {{ slot:? }}?
+    @endmatch
+    <text class="pt-2 text-gold">{{ title_of(file) }}</text>
+
+    <column class="w-[400] pt-8">
+        <button @press="close()">{{ no }}</button>
+        <button @press="self.work()">{{ yes }}</button>
+    </column>
+
+    @if (*action == Action::Delete)
+        <text class="pt-6 text-orange">It cannot be brought back.</text>
+    @endif
+</column>
