@@ -14,6 +14,8 @@ The console is a small web server. Its page switches a lamp on the TV and sends 
 
 - `Visit` does not say whether it was GET or POST.
 
-**Visitors in Dolphin.** The first version showed an address that nobody could open, because Dolphin's own network lets no one in. `visitors = 8080` in `Cargo.toml` now makes the kit take visitors on this Mac's own address. Checked from the Mac at that address, in the ordinary Dolphin app; a phone is still to be tried.
+**Visitors in Dolphin.** The first version showed an address that nobody could open, because Dolphin's own network lets no one in. `visitors = 8080` in `Cargo.toml` now makes the kit take visitors on this Mac's own address. Checked from the Mac at that address, in the ordinary Dolphin app, and Luke opened it with a phone on 2026-12-28.
 
-**Not checked.** A real network adapter, a phone, more than one browser at the same time, plugging the cable in later, and the sounds by ear.
+**A phone that goes on calling.** After the web panel had closed, the phone's calls still reached the network adapter, and the launcher stood still with a black picture. The network is now told to be quiet before the next program starts. `tool/check_visitors.py` keeps it so.
+
+**Not checked.** A real network adapter, more than one browser at the same time, plugging the cable in later, and the sounds by ear.
