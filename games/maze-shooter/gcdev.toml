@@ -1,0 +1,11 @@
+name = "maze-shooter"
+elf = "../../out/maze-shooter/maze-shooter.elf"
+build = "true"
+
+# What one picture may cost, measured with `kit perf maze-shooter --flow view --frames 900`. The walls are one display list, and `vertices` does not count what is in it.
+[budget.default]
+draws = 20
+vertices = 900
+display_lists = 2
+display_list_bytes = 60000
+overdraw = 2.2

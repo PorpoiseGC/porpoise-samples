@@ -1,0 +1,259 @@
+//! One puzzle: moving, marking and drawing.
+use crate::{board::Mark, pause::Pause, puzzle::Clue, *};
+
+const BOARD_SIZE: f32 = 280.0; // every board is this wide, so small ones have large squares
+const BOARD: Point = Point { x: 146.0, y: 150.0 }; // its top left corner, with room for the numbers
+const NUMBER_HEIGHT: f32 = 23.0;
+const SIDE: i32 = 450; // where the words beside the board start
+const SAVE_AFTER: u32 = 120; // updates without a change, so that not every square goes to the card
+
+const PAPER: Colour = rgb(38, 44, 72);
+const STRIPE: Colour = rgb(24, 28, 48);
+const LINES: Colour = rgb(84, 92, 128);
+const DONE: Colour = rgb(92, 100, 130);
+
+pub struct Play {
+    number: usize,
+    puzzle: Puzzle,
+    pub board: Board,
+    pub x: i32,
+    pub y: i32,
+    /// What the held button does to every square on its way. Nothing for a button that went down before this scene opened.
+    brush: Option<Mark>,
+    /// Updates until the board is saved, or 0 when it is saved already.
+    save_in: u32,
+    pub solved: bool,
+}
+
+impl Default for Play {
+    fn default() -> Play {
+        Play::new(0)
+    }
+}
+
+impl Play {
+    pub fn new(number: usize) -> Play {
+        let puzzle = puzzle::all().swap_remove(number);
+        let board = Board::load(&puzzle);
+        let solved = board.is_solved();
+        Play { number, puzzle, board, x: 0, y: 0, brush: None, save_in: 0, solved }
+    }
+
+    /// The same puzzle with an empty board, also on the card.
+    pub fn from_the_start(number: usize) -> Play {
+        let mut play = Play::new(number);
+        play.board.clear(&play.puzzle);
+        play.board.save();
+        play.solved = false;
+        play
+    }
+
+    fn move_cursor(&mut self) {
+        let (across, down) = (menu_x(), menu_y());
+        if across != 0 || down != 0 {
+            self.x = (self.x + across).rem_euclid(self.puzzle.width());
+            self.y = (self.y + down).rem_euclid(self.puzzle.height());
+            play(STEP);
+        }
+    }
+
+    /// The first square decides what a button does: on a filled one, A makes squares empty.
+    fn choose_brush(&mut self) {
+        if !held(A) && !held(B) {
+            self.brush = None;
+        }
+        for (button, mark) in [(A, Mark::Filled), (B, Mark::Crossed)] {
+            if pressed(button) {
+                let is_there = self.board.get(self.x, self.y) == mark;
+                self.brush = Some(if is_there { Mark::Empty } else { mark });
+            }
+        }
+    }
+
+    fn paint(&mut self) {
+        let Some(mark) = self.brush else { return };
+        if self.board.set(self.x, self.y, mark, &self.puzzle) {
+            play(if held(A) { FILL } else { CROSS });
+            self.save_in = SAVE_AFTER;
+            self.solved = self.board.is_solved();
+        }
+    }
+
+    fn save_when_quiet(&mut self) {
+        if self.save_in > 0 {
+            self.save_in -= 1;
+            if self.save_in == 0 {
+                self.board.save();
+            }
+        }
+    }
+
+    fn save_now(&mut self) {
+        self.save_in = 0;
+        self.board.save();
+    }
+}
+
+impl Scene for Play {
+    fn update(&mut self) {
+        if self.solved {
+            if pressed(A) || pressed(START) {
+                go(Title::at(self.number));
+            } else if pressed(X) {
+                go(Play::from_the_start(self.number));
+            }
+            return;
+        }
+
+        // In this order, a move in the same moment as a press still marks the square where the player was.
+        self.choose_brush();
+        self.paint();
+        self.move_cursor();
+        self.paint();
+        if self.solved {
+            self.save_now();
+            log!("solved {}", self.puzzle.name);
+            play(SOLVED);
+        } else if pressed(START) {
+            self.save_now();
+            open(Pause { number: self.number });
+        }
+        self.save_when_quiet();
+    }
+
+    fn draw(&self) {
+        if self.solved {
+            self.draw_picture();
+            return;
+        }
+        self.draw_stripes();
+        self.draw_squares();
+        self.draw_lines();
+        self.draw_cursor();
+        self.draw_numbers();
+        self.draw_help();
+    }
+}
+
+impl Play {
+    /// How wide a square is.
+    fn square(&self) -> f32 {
+        BOARD_SIZE / self.puzzle.width() as f32
+    }
+
+    fn size(&self) -> Point {
+        point(self.puzzle.width(), self.puzzle.height()) * self.square()
+    }
+
+    /// The top left corner of a square.
+    fn corner(&self, x: i32, y: i32) -> Point {
+        BOARD + point(x, y) * self.square()
+    }
+
+    /// Lighter bands lead from the cursor to its numbers.
+    fn draw_stripes(&self) {
+        let square = self.square();
+        let at = self.corner(self.x, self.y);
+        rectangle(30, at.y, BOARD.x - 30.0, square, STRIPE);
+        rectangle(at.x, 24, square, BOARD.y - 24.0, STRIPE);
+    }
+
+    fn draw_squares(&self) {
+        let square = self.square();
+        let size = self.size();
+        rectangle(BOARD.x, BOARD.y, size.x, size.y, PAPER);
+        for (x, y, mark) in self.board.each() {
+            let at = self.corner(x, y);
+            match mark {
+                Mark::Empty => {}
+                Mark::Filled => rectangle(at.x + 2.0, at.y + 2.0, square - 3.0, square - 3.0, GOLD),
+                Mark::Crossed => draw_cross(at, square),
+            }
+        }
+    }
+
+    /// Every fifth line is thicker, which makes counting easier.
+    fn draw_lines(&self) {
+        let square = self.square();
+        let size = self.size();
+        for x in 0..=self.puzzle.width() {
+            rectangle(BOARD.x + x as f32 * square, BOARD.y, thickness(x), size.y, LINES);
+        }
+        for y in 0..=self.puzzle.height() {
+            rectangle(BOARD.x, BOARD.y + y as f32 * square, size.x, thickness(y), LINES);
+        }
+    }
+
+    fn draw_cursor(&self) {
+        let square = self.square();
+        let at = self.corner(self.x, self.y);
+        for (x, y, width, height) in [
+            (0.0, 0.0, square, 3.0),
+            (0.0, square - 2.0, square, 3.0),
+            (0.0, 0.0, 3.0, square),
+            (square - 2.0, 0.0, 3.0, square),
+        ] {
+            rectangle(at.x + x, at.y + y, width, height, SKY);
+        }
+    }
+
+    fn draw_numbers(&self) {
+        let square = self.square();
+        for (y, clue) in self.puzzle.rows.iter().enumerate() {
+            ink(colour_of(self.board.rows_done[y]));
+            let words: Vec<String> = numbers_of(clue).iter().map(|number| number.to_string()).collect();
+            right!(BOARD.x - 10.0, BOARD.y + (y as f32 + 0.5) * square - 14.0, "{}", words.join(" "));
+        }
+        for (x, clue) in self.puzzle.columns.iter().enumerate() {
+            ink(colour_of(self.board.columns_done[x]));
+            for (above, number) in numbers_of(clue).iter().rev().enumerate() {
+                let middle = BOARD.x + (x as f32 + 0.5) * square;
+                let width = SMALL.width(format_args!("{number}"));
+                text!(middle - width * 0.5, BOARD.y - 28.0 - above as f32 * NUMBER_HEIGHT, "{number}");
+            }
+        }
+    }
+
+    fn draw_help(&self) {
+        text!(SIDE, 150, "Puzzle {}", self.number + 1);
+        ink(GREY);
+        text!(SIDE, 200, "A  fill");
+        text!(SIDE, 228, "B  cross");
+        text!(SIDE, 256, "START  menu");
+        text!(SIDE, 306, "Hold to mark");
+        text!(SIDE, 332, "more squares");
+    }
+
+    fn draw_picture(&self) {
+        let square = self.square();
+        title!(34, "{}", self.puzzle.name);
+        let start = point(320, 260) - self.size() * 0.5;
+        for (x, y, mark) in self.board.each() {
+            if *mark == Mark::Filled {
+                let at = start + point(x, y) * square;
+                rectangle(at.x, at.y, square, square, GOLD);
+            }
+        }
+        ink(GREY);
+        center!(420, "Solved!  A  other puzzles    X  play again");
+    }
+}
+
+fn draw_cross(at: Point, square: f32) {
+    let (near, far) = (square * 0.3, square * 0.75);
+    line(at + point(near, near), at + point(far, far), 2, GREY);
+    line(at + point(far, near), at + point(near, far), 2, GREY);
+}
+
+fn thickness(line: i32) -> f32 {
+    if line % 5 == 0 { 2.0 } else { 1.0 }
+}
+
+fn colour_of(done: bool) -> Colour {
+    if done { DONE } else { WHITE }
+}
+
+/// An empty line has the number 0.
+fn numbers_of(clue: &Clue) -> &[i32] {
+    if clue.is_empty() { &[0] } else { clue }
+}

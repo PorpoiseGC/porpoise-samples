@@ -1,0 +1,18 @@
+name = "card-manager"
+elf = "../../out/card-manager/card-manager.elf"
+build = "true"
+
+# Two memory cards for `kit perf`, which does not read the settings in a flow. flows/perf_list.py makes them, inside this folder.
+[dolphin]
+SlotA = "8"
+GCIFolderAPath = ".gcdev/cards/perf_list/a"
+GCIFolderAPathOverride = ".gcdev/cards/perf_list/a"
+SlotB = "8"
+GCIFolderBPath = ".gcdev/cards/perf_list/b"
+GCIFolderBPathOverride = ".gcdev/cards/perf_list/b"
+
+# What one picture may cost. `kit perf` fails above it.
+[budget.default]
+draws = 4
+vertices = 1500
+overdraw = 1.2
