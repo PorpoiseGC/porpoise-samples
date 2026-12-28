@@ -2,8 +2,69 @@ name = "console-explorer"
 elf = "../../out/console-explorer/console-explorer.elf"
 build = "true"
 
-# What one picture may cost. `kit perf` fails above it.
-[budget.default]
-draws = 30
+# What one picture may cost in each view, the same as in the first explorer. `./kit.sh perf console-explorer --budget xray` measures one.
+# corners: what the graphics chip moves and lights, the real cost of the model. vertices: words and buttons.
+# overdraw: smooth edges add one screenful while anything moves, and the floor about two thirds of one.
+
+[budget.shut]
+overdraw = 3.5
+vertices = 1200
+triangles = 21000
+corners = 47000
+sound_late = 0
+
+[budget.treecase]
+overdraw = 4.5
+vertices = 1200
+triangles = 40000
+corners = 90000
+sound_late = 0
+
+[budget.plugged]
+overdraw = 3.5
+vertices = 1200
+triangles = 42000
+corners = 98000
+sound_late = 0
+
+[budget.close]
+overdraw = 3.5
+vertices = 1200
+triangles = 32000
+corners = 70000
+sound_late = 0
+
+[budget.apart]
+overdraw = 3.0
+vertices = 1200
+triangles = 36000
+corners = 85000
+sound_late = 0
+
+[budget.xray]
+overdraw = 5.0
+vertices = 1200
+triangles = 50000
 corners = 120000
-overdraw = 4.0
+sound_late = 0
+
+[budget.closeray]
+overdraw = 6.0
+vertices = 1200
+triangles = 58000
+corners = 132000
+sound_late = 0
+
+[budget.board]
+overdraw = 3.5
+vertices = 1200
+triangles = 7000
+corners = 17000
+sound_late = 0
+
+[budget.nearboard]
+overdraw = 4.5
+vertices = 1200
+triangles = 32000
+corners = 70000
+sound_late = 0

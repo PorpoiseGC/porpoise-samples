@@ -13,7 +13,7 @@ use crate::{
     picture,
     picture::scenery::Scenery,
     scenes,
-    sound::{Effect, Signals},
+    sound::{Background, Effect, Signals},
 };
 use kit::prelude::*;
 
@@ -57,6 +57,7 @@ pub struct Explorer {
     pub tree: Tree,
     pub intro: Intro,
     pub signals: Signals,
+    pub background: Option<Background>,
 
     /// Where the camera is, and where it is going: the player turns `goal`.
     pub eye: Orbit,
@@ -105,6 +106,7 @@ impl Default for Explorer {
             tree: Tree::default(),
             intro: Intro::default(),
             signals: Signals::default(),
+            background: None,
             // It swings in from the side.
             eye: Orbit { yaw: goal.yaw - 51.566, distance: 900.0, at: place(0, 52, 0), ..goal },
             goal,
@@ -139,9 +141,7 @@ impl Scene for Explorer {
 
     fn update(&mut self) {
         self.step(&Controls::read());
-        if self.settings.rumble && self.signals.shake > 0 {
-            rumble(1.0, self.signals.shake);
-        }
+        self.send_signals();
     }
 
     fn draw(&self) {

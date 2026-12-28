@@ -45,7 +45,7 @@ pub fn draw(explorer: &Explorer) {
 
 /// Where a place is on the page, seen from above and from a corner.
 fn spot(at: Place) -> Point {
-    const DIAGONAL: f32 = 0.70711;
+    const DIAGONAL: f32 = core::f32::consts::FRAC_1_SQRT_2;
     let (side, near) = ((at.x - at.z) * DIAGONAL, (at.x + at.z) * DIAGONAL);
     point(page_width() / 2.0 + side, 258.0 - at.y * 0.84805 + near * 0.52992)
 }

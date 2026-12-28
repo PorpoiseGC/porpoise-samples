@@ -88,7 +88,7 @@ impl Game {
         self.time.div_ceil(60)
     }
     pub fn ship_is_visible(&self) -> bool {
-        self.blink / 4 % 2 == 0
+        (self.blink / 4).is_multiple_of(2)
     }
 
     /// One sixtieth of a second.

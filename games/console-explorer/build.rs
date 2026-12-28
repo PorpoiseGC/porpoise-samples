@@ -3,6 +3,8 @@
 mod baked;
 #[path = "build/pictures.rs"]
 mod pictures;
+#[path = "build/sounds.rs"]
+mod sounds;
 
 use baked::{Baked, Batch, Detail, Mesh};
 use kit_build::{Assets, Geometry};
@@ -26,6 +28,7 @@ fn main() {
             fs::read(file)
         };
         pictures::write_all(assets, &read("font.bin")?, &read("disc.bin")?)?;
+        write_sounds(&read("sound.bin")?, assets)?;
         write_console(&Baked::read(read("model.bin")?)?, assets)
     });
 }
@@ -36,6 +39,20 @@ fn find_folder() -> Result<PathBuf> {
     let mut folders = here.ancestors().skip(1).map(|folder| folder.join(FOLDER));
     let found = folders.find(|folder| Path::is_file(&folder.join("model.bin")));
     found.ok_or_else(|| format!("{FOLDER} is not beside the kit's folder. It has the shapes of all parts").into())
+}
+
+/// Both pieces of music, then the effects in the order of `Effect`, and at last the fan.
+fn write_sounds(file: &[u8], assets: &mut Assets) -> Result<()> {
+    let sounds = sounds::read(file);
+    let effects = sounds.len() - 3;
+    let effect = |number: usize| format!("EFFECT_{number}");
+    let names = ["CALM".into(), "BUSY".into()].into_iter().chain((0..effects).map(effect)).chain(["FAN".into()]);
+    for (name, sound) in names.zip(sounds) {
+        assets.sound(&name, sound)?;
+    }
+    let all: Vec<String> = (0..effects).map(|number| format!("&{}", effect(number))).collect();
+    assets.code(&format!("pub static EFFECTS: &[&::kit::sound::Sound] = &[{}];\n", all.join(", ")));
+    Ok(())
 }
 
 fn write_console(baked: &Baked, assets: &mut Assets) -> Result<()> {
