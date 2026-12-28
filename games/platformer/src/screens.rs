@@ -4,6 +4,7 @@ use crate::{play::draw_far_away, *};
 pub const DAY: Colour = rgb(98, 170, 224);
 const SHADE: Colour = rgb(24, 44, 78);
 const UPDATES_A_SECOND: u32 = 60;
+pub const BEST_TIME: Saved<u32> = Saved::new("best time", 0); // in updates
 
 #[derive(Default)]
 pub struct Title;
@@ -25,7 +26,7 @@ impl Scene for Title {
         draw_floor();
         panel(90, 290);
         title!(110, "COIN RUN");
-        match load("best time", 0) {
+        match BEST_TIME.load() {
             0 => center!(180, "Reach the golden flag"),
             best => center!(180, "Best time {}", clock(best)),
         }
@@ -78,7 +79,7 @@ pub struct Won {
 
 impl Won {
     pub fn new(updates: u32, coins: i32, all_coins: i32) -> Won {
-        let best = load("best time", 0);
+        let best = BEST_TIME.load();
         Won { updates, coins, all_coins, is_best: best == 0 || updates < best }
     }
 }
@@ -88,7 +89,7 @@ impl Scene for Won {
         stop_music();
         play(WIN);
         if self.is_best {
-            save("best time", self.updates);
+            BEST_TIME.save(self.updates);
         }
     }
 

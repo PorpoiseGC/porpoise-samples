@@ -2,7 +2,7 @@
 
 One level, 120 squares wide and 15 high, drawn as text in `assets/level.txt`. Run, jump, take coins, keep away from spikes and pits, touch the grey flag to come back there, reach the golden flag. The best time stays on the memory card.
 
-- **Size:** about 580 lines without tests, 227 lines of tests. Release: 1067 KB, 134 memory card blocks. About 280 KB of that is sound.
+- **Size:** about 580 lines without tests, 227 lines of tests. Release: 872 KB, 110 memory card blocks. About 280 KB of that is sound.
 - **Files:** `hero.rs` moves the hero and draws nothing, `level.rs` knows the letters, `play.rs` joins them, `screens.rs` has the other screens. `art.py` makes the pictures and sounds.
 - **Costs:** at most 6 draws and 640 vertices, and 0.8 screens of overdraw, over 2700 pictures of the script.
 

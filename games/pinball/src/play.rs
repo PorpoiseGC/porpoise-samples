@@ -3,7 +3,7 @@ use crate::{
     BALL, BUMPER, BUMPER_LIT, DING, FLIP, FLIPPER, JACKPOT, LAUNCH, LOST, POP, Pause, SLING, SPARK, TABLE, TARGET,
     TARGET_LIT,
     physics::Physics,
-    screens::Over,
+    screens::{BEST, Over},
     table::{
         self, BUMPERS, DRAIN, GATE, LANE, PIVOTS, Part, SLINGS, TABLE_LEFT, TABLE_RIGHT, TARGETS, WALL_HALF, WALLS,
     },
@@ -197,7 +197,7 @@ impl Play {
         text!(490, 130, "Points");
         ink(WHITE);
         text!(36, 86, "{}", self.score);
-        text!(490, 86, "{}", load("best", 0).max(self.score));
+        text!(490, 86, "{}", BEST.load().max(self.score));
         text!(490, 156, "times {}", self.times);
         for ball in 0..self.balls {
             draw(BALL, point(46 + ball * 26, 170));

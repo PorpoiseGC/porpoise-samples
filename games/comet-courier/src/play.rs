@@ -41,7 +41,7 @@ pub struct Play {
 
 impl Play {
     pub fn new(sky: Option<Picture>) -> Play {
-        Play { game: Game::new(load("level", 1)), sky, sparks: Sparks::new(SPARK), eye: place(0, 0, 0) }
+        Play { game: Game::new(LEVEL.load()), sky, sparks: Sparks::new(SPARK), eye: place(0, 0, 0) }
     }
     fn view(&self) -> Camera {
         Camera::new(self.eye + place(0, 11, 13), self.eye)
@@ -59,7 +59,7 @@ impl Play {
             }
             Event::Hit | Event::Lost => {
                 play(BANG);
-                if load("rumble", true) {
+                if RUMBLE_ON.load() {
                     rumble(1.0, 20);
                 }
                 if self.game.seconds_left() > 0 {
@@ -191,8 +191,8 @@ pub struct Results {
 impl Results {
     fn new(won: bool, score: i32) -> Results {
         log!("TRIAL result {} {score}", if won { "won" } else { "lost" });
-        let best = load("best", 0);
-        save("best", best.max(score));
+        let best = BEST.load();
+        BEST.save(best.max(score));
         kit::save::save_again();
         Results { won, score, best, ..Results::default() }
     }

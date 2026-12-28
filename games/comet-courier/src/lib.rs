@@ -16,6 +16,12 @@ pub use stress::Stress;
 assets!();
 scenes!(Boot, Title, Options, Loading, Play, Pause, Results, Stress);
 
+const MUSIC_ON: Saved<bool> = Saved::new("music", true);
+const SOUND_ON: Saved<bool> = Saved::new("sound", true);
+const RUMBLE_ON: Saved<bool> = Saved::new("rumble", true);
+const LEVEL: Saved<usize> = Saved::new("level", 1);
+const BEST: Saved<i32> = Saved::new("best", 0);
+
 const LEVELS: [&str; 3] = ["Easy", "Normal", "Hard"];
 
 /// The shared test waits for these lines.
@@ -39,8 +45,8 @@ fn say_row(menu: &Menu, last: &mut usize) {
     }
 }
 fn set_volumes() {
-    music_volume(if load("music", true) { 0.6 } else { 0.0 });
-    sound_volume(if load("sound", true) { 1.0 } else { 0.0 });
+    music_volume(if MUSIC_ON.load() { 0.6 } else { 0.0 });
+    sound_volume(if SOUND_ON.load() { 1.0 } else { 0.0 });
 }
 /// The ship on the title and behind the menus.
 fn show_ship() {
@@ -57,7 +63,7 @@ impl Scene for Boot {
     fn enter(&mut self) {
         log!("TRIAL scene boot");
         say_card();
-        log!("TRIAL best {}", load("best", 0));
+        log!("TRIAL best {}", BEST.load());
         set_volumes();
         music(MUSIC);
     }
@@ -87,14 +93,13 @@ impl Scene for Title {
         if self.reading && !card_is_busy() {
             self.reading = false;
             say_card();
-            log!("TRIAL best {}", load("best", 0));
+            log!("TRIAL best {}", BEST.load());
             set_volumes();
         }
     }
     fn menu(&mut self, menu: &mut Menu) {
         menu.top(300);
         menu.sounds(SELECT, SELECT);
-        menu.start_at(load("row", 0));
         if menu.button("Play") {
             fade_to(Loading::default());
         }
@@ -113,31 +118,16 @@ impl Scene for Title {
     fn draw(&self) {
         draw(LOGO, point(320, 90));
         show_ship();
-        center!(436, "Best score {}", load("best", 0));
+        center!(436, "Best score {}", BEST.load());
     }
 }
 
+#[derive(Default)]
 struct Options {
-    music: bool,
-    sound: bool,
-    rumble: bool,
-    level: usize,
     row: usize,
     leaving: bool,
 }
 
-impl Default for Options {
-    fn default() -> Options {
-        Options {
-            music: load("music", true),
-            sound: load("sound", true),
-            rumble: load("rumble", true),
-            level: load("level", 1),
-            row: 0,
-            leaving: false,
-        }
-    }
-}
 impl Scene for Options {
     fn enter(&mut self) {
         log!("TRIAL scene options");
@@ -156,23 +146,19 @@ impl Scene for Options {
     }
     fn menu(&mut self, menu: &mut Menu) {
         menu.sounds(SELECT, SELECT);
-        if menu.toggle("Music", &mut self.music) {
-            save("music", self.music);
+        if menu.toggle("Music", MUSIC_ON) {
             set_volumes();
-            log!("TRIAL option music {}", self.music as i32);
+            log!("TRIAL option music {}", MUSIC_ON.load() as i32);
         }
-        if menu.toggle("Sound", &mut self.sound) {
-            save("sound", self.sound);
+        if menu.toggle("Sound", SOUND_ON) {
             set_volumes();
-            log!("TRIAL option sound {}", self.sound as i32);
+            log!("TRIAL option sound {}", SOUND_ON.load() as i32);
         }
-        if menu.toggle("Rumble", &mut self.rumble) {
-            save("rumble", self.rumble);
-            log!("TRIAL option rumble {}", self.rumble as i32);
+        if menu.toggle("Rumble", RUMBLE_ON) {
+            log!("TRIAL option rumble {}", RUMBLE_ON.load() as i32);
         }
-        if menu.pick("Difficulty", &mut self.level, &LEVELS) {
-            save("level", self.level);
-            log!("TRIAL option difficulty {}", self.level);
+        if menu.pick("Difficulty", LEVEL, &LEVELS) {
+            log!("TRIAL option difficulty {}", LEVEL.load());
         }
         say_row(menu, &mut self.row);
     }

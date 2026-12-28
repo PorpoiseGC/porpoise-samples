@@ -9,6 +9,7 @@ use crate::{
 pub const SPEEDS: [&str; 3] = ["Slow", "Normal", "Fast"];
 const STEPS: [u32; 3] = [6, 11, 25]; // instructions in each update
 pub const NORMAL: usize = 1;
+const SPEED: Saved<usize> = Saved::new("speed", NORMAL);
 
 pub struct Runner {
     name: String,
@@ -39,7 +40,7 @@ impl Runner {
 
     fn run(&mut self) {
         self.chip.keys = keys_down();
-        let speed = load("speed", NORMAL).min(STEPS.len() - 1);
+        let speed = SPEED.load().min(STEPS.len() - 1);
         for _ in 0..STEPS[speed] {
             if let Err(trouble) = self.chip.step(random(0, 255) as u8) {
                 log!("trouble {trouble:?}");
@@ -124,13 +125,11 @@ pub fn refuse(program: &[u8]) -> Option<String> {
 pub struct Pause {
     name: String,
     program: Vec<u8>,
-    speed: usize,
 }
 
 impl Pause {
     fn over(runner: &Runner) -> Pause {
-        let speed = load("speed", NORMAL).min(SPEEDS.len() - 1);
-        Pause { name: runner.name.clone(), program: runner.program.clone(), speed }
+        Pause { name: runner.name.clone(), program: runner.program.clone() }
     }
 }
 
@@ -143,9 +142,7 @@ impl Scene for Pause {
         if menu.button("Go on") {
             close();
         }
-        if menu.pick("Speed", &mut self.speed, &SPEEDS) {
-            save("speed", self.speed);
-        }
+        menu.pick("Speed", SPEED, &SPEEDS);
         if menu.button("Start again") {
             go(Runner::new(&self.name, &self.program));
         }

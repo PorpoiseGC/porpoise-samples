@@ -2,7 +2,7 @@
 
 Lists the saves on both memory cards, and copies and deletes them. Each copy and each delete has a question first, and the safe answer is the first row.
 
-**Size.** 387 lines without tests. The release program is 609 KB, 77 memory card blocks.
+**Size.** 387 lines without tests. The release program is 567 KB, 71 memory card blocks.
 
 **A fault it found.** The kit once copied only the first block of a larger save and said it had worked, because libogc2 counts the length in an open file down while it reads. The kit is repaired, and `flows/two_cards.py` compares all 8 blocks of a copy.
 

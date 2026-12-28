@@ -2,7 +2,7 @@
 
 The console is a small web server. Its page switches a lamp on the TV and sends a message of up to 60 letters. The player sends an answer back, and the page shows it within a second.
 
-**Size.** 190 lines without tests, and a page of 38 lines. The release program is 725 KB, 91 memory card blocks.
+**Size.** 190 lines without tests, and a page of 38 lines. The release program is 696 KB, 87 memory card blocks.
 
 **A real page was fetched from the Mac.** No admin rights were needed. `gcdev/lan.py` is a private network of two in one Python program, and Dolphin connects to it through a socket. `kit flow` cannot switch it on, so `flows/phone.py` starts it with the console's port 80. By hand I also opened the page in Chromium, 390 dots wide, pressed a button and sent a message. That is not a part of the flow.
 

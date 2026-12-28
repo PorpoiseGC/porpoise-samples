@@ -2,7 +2,7 @@
 
 Walk through a cellar in first person, shoot slimes and bats, find the key, open the gate and get out. The fastest time is kept on the memory card. The level is `assets/cellar.txt`, one letter for each square.
 
-**Size.** 619 lines of Rust without tests, 159 lines of tests. Release build 1002 KB, 126 memory card blocks.
+**Size.** 619 lines of Rust without tests, 159 lines of tests. Release build 878 KB, 110 memory card blocks.
 
 **Checked.** 15 tests. `flows/play.py` plays the whole cellar in Dolphin, from the title to the end, in about 140 seconds. The release build also starts and walks in Dolphin. Budget: 16 draws, 504 flat corners, 2 display lists with 58 KB, overdraw 1.48.
 

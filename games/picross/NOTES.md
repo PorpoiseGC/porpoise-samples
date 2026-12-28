@@ -2,7 +2,7 @@
 
 Six puzzles of my own, from 5 x 5 to 10 x 10, in `assets/puzzles.txt`. A fills, B crosses, and holding a button marks more squares. Numbers go dark when their line is right. Every board is kept: two seconds after the last change, when the menu opens, and when it is solved. A test proves that no puzzle needs a guess.
 
-**Size.** 440 lines without tests. The release program is 596 KB, 75 memory card blocks.
+**Size.** 440 lines without tests. The release program is 547 KB, 69 memory card blocks.
 
 **Pleasant.** `Grid::from_text`, `save` and `load` with a list of bytes, `menu_x` and `menu_y` that repeat while held, and everything on the screen in one draw.
 

@@ -2,7 +2,7 @@
 
 Runs programs for CHIP-8, a small imaginary computer from the 1970s. Two programs of our own are built in, and others come from the folder `chip8` of an SD card, in files that end in `.ch8`.
 
-- **Size:** about 610 lines without tests, 377 lines of tests. Release: 666 KB, 84 memory card blocks.
+- **Size:** about 610 lines without tests, 377 lines of tests. Release: 680 KB, 85 memory card blocks.
 - **Files:** `chip.rs` is the computer and knows nothing about the console. `keys.rs`, `screen.rs` and `runner.rs` join it to the controller, the TV and the sound. `picker.rs` is the list of programs. `make_programs.py` is a very small assembler with our own programs in it. `card.py` says what is on the SD card.
 - **Costs:** 3 draws and 228 vertices in a picture, and 1.2 screens of overdraw.
 

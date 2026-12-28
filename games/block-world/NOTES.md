@@ -2,7 +2,7 @@
 
 A world of 96 × 32 × 96 blocks to walk through, dig in and build on. Hills and trees come from a number, so only that number and your changes are saved.
 
-**Size.** 746 lines of Rust without tests, 189 lines of tests. Release build 717 KB, 90 memory card blocks.
+**Size.** 746 lines of Rust without tests, 189 lines of tests. Release build 701 KB, 88 memory card blocks.
 
 **Checked.** 16 tests. `flows/play.py` makes a world, walks, digs, builds, jumps and pauses in Dolphin. The release build also starts and makes a world there. Budget: 34 display lists with 871 KB, overdraw 0.97.
 

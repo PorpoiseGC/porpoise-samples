@@ -2,7 +2,7 @@
 
 One table, two flippers on the shoulder buttons, three bumpers, two kickers, three targets and three balls. The ball moves with rapier2d 0.36.1. The best score is kept.
 
-**Size.** 518 lines of Rust without tests, 158 lines of tests. Release build 2287 KB, 286 memory card blocks. That is too much for the common cards of 59 and 251 blocks, so it should start from an SD card.
+**Size.** 518 lines of Rust without tests, 158 lines of tests. Release build 2181 KB, 273 memory card blocks. That is too much for the common cards of 59 and 251 blocks, so it should start from an SD card.
 
 **Checked.** 13 tests, one of them a minute of random play in which the ball must stay on the table. `flows/play.py` plays three balls in Dolphin until the game is over. The release build also starts there. Budget: 7 draws, 404 corners, overdraw 0.58.
 

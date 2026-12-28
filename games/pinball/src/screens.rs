@@ -2,6 +2,8 @@
 use crate::{BALL, BUMPER, BUMPER_LIT, Play};
 use kit::prelude::*;
 
+pub const BEST: Saved<i32> = Saved::new("best", 0);
+
 #[derive(Default)]
 pub struct Title;
 
@@ -24,7 +26,7 @@ impl Scene for Title {
         center!(300, "L and R: flippers        START: pause");
         center!(328, "Hold A and let go: launch the ball");
         ink(GOLD);
-        center!(390, "Best score {}", load("best", 0));
+        center!(390, "Best score {}", BEST.load());
     }
 }
 
@@ -60,8 +62,8 @@ pub struct Over {
 impl Scene for Over {
     fn enter(&mut self) {
         log!("game over with {} points", self.score);
-        if self.score > load("best", 0) {
-            save("best", self.score);
+        if self.score > BEST.load() {
+            BEST.save(self.score);
         }
     }
 
@@ -80,6 +82,6 @@ impl Scene for Over {
         title!(90, "GAME OVER");
         draw(BALL.scale(1.6), point(320, 175));
         center!(210, "{} points", self.score);
-        center!(240, "Best score {}", load("best", 0));
+        center!(240, "Best score {}", BEST.load());
     }
 }

@@ -172,11 +172,11 @@ it!("wins at the golden flag and keeps the best time", {
 
 it!("keeps the old best time when it was better", {
     start(Title);
-    save("best time", 10u32);
+    screens::BEST_TIME.save(10);
     go(Won::new(900, 1, 2));
     wait(2);
     dont_see("Your best time");
-    expect(load("best time", 0u32)).to_be(10);
+    expect(screens::BEST_TIME.load()).to_be(10);
 });
 
 it!("pauses and goes on", {

@@ -3,6 +3,7 @@ use crate::{BAT, KEY, Play, SLIME};
 use kit::prelude::*;
 
 const NO_TIME: u32 = 0; // nobody got out yet
+const BEST: Saved<u32> = Saved::new("best", NO_TIME); // in seconds
 
 #[derive(Default)]
 pub struct Title;
@@ -25,7 +26,7 @@ impl Scene for Title {
         center!(280, "Stick: walk        C-stick: look around");
         center!(308, "D-pad left and right: turn a quarter");
         center!(336, "A: shoot        START: pause");
-        let best = load("best", NO_TIME);
+        let best = BEST.load();
         if best != NO_TIME {
             ink(GOLD);
             center!(396, "Fastest way out: {}", clock(best));
@@ -64,9 +65,9 @@ pub struct Won {
 
 impl Scene for Won {
     fn enter(&mut self) {
-        let best = load("best", NO_TIME);
+        let best = BEST.load();
         if best == NO_TIME || self.seconds < best {
-            save("best", self.seconds);
+            BEST.save(self.seconds);
         }
         log!("out in {} seconds", self.seconds);
     }

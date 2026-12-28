@@ -2,7 +2,7 @@
 
 Shows every button, stick and trigger of four controllers at once, and remembers what already worked. When all 22 parts of a controller worked, its count turns green and a sound plays. A shakes the controller. B and START together begin again. It works without any controller.
 
-**Size.** 234 lines without tests. The release program is 583 KB, 73 memory card blocks.
+**Size.** 234 lines without tests. The release program is 556 KB, 70 memory card blocks.
 
 **Pleasant.** `player(number)` gives everything about one controller. Tinting one white disc makes every button. Three passes (boxes, round things, words) cost only three draws.
 
