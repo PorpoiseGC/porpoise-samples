@@ -43,7 +43,7 @@ if card.files.iter().any(|there| is_same_file(there, file)) {
 }
 ```
 
-**The screens are view files.** This is most of the last question, in [`views/question.blade`](views/question.blade). [Views](../../docs/views.md) explains how they work.
+**The screens are view files.** This is most of the last question, in [`views/question.blade`](views/question.blade). [Views](https://gamecube.guide/porpoise/docs/views/) explains how they work.
 
 ```blade
 <column class="w-[400] pt-8">

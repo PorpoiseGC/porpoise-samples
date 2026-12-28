@@ -53,7 +53,7 @@ impl Card {
 let place = area("own drawing");
 ```
 
-[Views](../../docs/views.md) has every tag and every class.
+[Views](https://gamecube.guide/porpoise/docs/views/) has every tag and every class.
 
 ## How it is tested
 

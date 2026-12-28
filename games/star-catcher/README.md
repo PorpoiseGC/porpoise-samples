@@ -76,7 +76,7 @@ Start it, change `src/lib.rs`, and save while you play.
 - Draw another ship over `assets/ship.png`.
 - Give a life back for every twenty stars.
 
-To build this game yourself from an empty file, follow [your first game](../../docs/first-game.md).
+To build this game yourself from an empty file, follow [your first game](https://gamecube.guide/porpoise/docs/first-game/).
 
 ## What is not checked
 

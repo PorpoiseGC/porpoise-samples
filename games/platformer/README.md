@@ -20,7 +20,7 @@ porpoise dev platformer
 
 ## How it works
 
-**The level is a text file.** [`assets/level.txt`](assets/level.txt) has one letter for each square: `#` is earth, `=` is brick, `o` a coin, `^` a spike and `F` a flag. You see the level while you write it. [Levels](../../docs/levels.md) explains how that works.
+**The level is a text file.** [`assets/level.txt`](assets/level.txt) has one letter for each square: `#` is earth, `=` is brick, `o` a coin, `^` a spike and `F` a flag. You see the level while you write it. [Levels](https://gamecube.guide/porpoise/docs/levels/) explains how that works.
 
 **A jump forgives you.** People press a little too late, when the hero has already left the ledge, or a little too early, before the ground. A strict game ignores both, and feels unfair. This one remembers each for six updates, a tenth of a second:
 
