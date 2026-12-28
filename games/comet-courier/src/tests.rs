@@ -62,9 +62,9 @@ it!("freezes the game while it is paused", {
     start(Play::default());
     press(START);
     see("Paused");
-    let before = console_words();
+    let before = screen();
     wait(120);
-    expect(console_words()).to_be(before);
+    expect(screen()).to_be(before);
 
     press(A);
     dont_see("Paused");

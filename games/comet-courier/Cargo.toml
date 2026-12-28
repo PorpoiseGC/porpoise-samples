@@ -8,3 +8,6 @@ kit.workspace = true
 
 [build-dependencies]
 kit-build.workspace = true
+
+[lints]
+workspace = true
