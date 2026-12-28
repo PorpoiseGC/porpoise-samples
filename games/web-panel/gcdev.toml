@@ -1,0 +1,9 @@
+name = "web-panel"
+elf = "../../out/web-panel/web-panel.elf"
+build = "true"
+
+# What one picture may cost. `kit perf` fails above it.
+[budget.default]
+draws = 5
+vertices = 1300
+overdraw = 0.8

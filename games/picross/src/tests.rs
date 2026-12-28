@@ -1,0 +1,222 @@
+use super::*;
+use board::Mark;
+use kit::testing::*;
+use puzzle::{Clue, pieces};
+
+const HEART: [&str; 5] = [".#.#.", "#####", "#####", ".###.", "..#.."];
+const LONG_ENOUGH: u32 = 130; // updates until a board is saved by itself
+
+/// A scene that reads no save. `restart(Title::default())` would make the title before the console goes off, and so find what was only in memory.
+struct Dark;
+
+impl Scene for Dark {
+    fn draw(&self) {}
+}
+
+fn switch_off_and_on() {
+    restart(Dark);
+    go(Title::default());
+    wait(1);
+}
+
+fn board() -> &'static Board {
+    &the::<Play>().board
+}
+
+/// Fills the heart as a player would, from the top left corner.
+fn solve_heart() {
+    for line in HEART {
+        for square in line.chars() {
+            if square == '#' {
+                press(A);
+            }
+            press(RIGHT);
+        }
+        press(DOWN);
+    }
+}
+
+/// Whether the numbers alone lead to one picture, one line at a time and without guessing.
+fn can_be_reasoned_out(puzzle: &Puzzle) -> bool {
+    let (width, height) = (puzzle.width() as usize, puzzle.height() as usize);
+    let mut known = vec![vec![None; width]; height];
+    loop {
+        let before = known.clone();
+        for (y, clue) in puzzle.rows.iter().enumerate() {
+            known[y] = what_is_sure(&known[y], clue);
+        }
+        for (x, clue) in puzzle.columns.iter().enumerate() {
+            let column: Vec<_> = known.iter().map(|row| row[x]).collect();
+            for (y, square) in what_is_sure(&column, clue).into_iter().enumerate() {
+                known[y][x] = square;
+            }
+        }
+        if known.iter().flatten().all(|square| square.is_some()) {
+            return true;
+        }
+        if known == before {
+            return false;
+        }
+    }
+}
+
+/// Tries every way to fill one line, and keeps what is the same in all that fit.
+fn what_is_sure(line: &[Option<bool>], clue: &Clue) -> Vec<Option<bool>> {
+    let mut fitting = (0..1u32 << line.len())
+        .map(|bits| (0..line.len()).map(|place| bits >> place & 1 == 1).collect::<Vec<bool>>())
+        .filter(|way| pieces(way.iter().copied()) == *clue)
+        .filter(|way| way.iter().zip(line).all(|(square, known)| known.is_none_or(|known| known == *square)));
+    let mut sure: Vec<_> = fitting.next().expect("no way fits the numbers").into_iter().map(Some).collect();
+    for way in fitting {
+        for (square, other) in sure.iter_mut().zip(way) {
+            if *square != Some(other) {
+                *square = None;
+            }
+        }
+    }
+    sure
+}
+
+it!("counts the pieces of a line", {
+    let count = |line: &str| pieces(line.chars().map(|square| square == '#'));
+    expect(count("##.#")).to_be(vec![2, 1]);
+    expect(count("....")).to_be(vec![]);
+    expect(count("####")).to_be(vec![4]);
+    expect(count(".#.")).to_be(vec![1]);
+});
+
+it!("has puzzles that fit on the screen", {
+    let puzzles = puzzle::all();
+    expect(puzzles.len()).to_be(6);
+    for puzzle in &puzzles {
+        expect(puzzle.width()).to_be_below(11);
+        expect(puzzle.height()).to_be_below(11);
+        for clue in puzzle.rows.iter().chain(&puzzle.columns) {
+            expect(clue.len()).to_be_below(6);
+        }
+    }
+});
+
+it!("has only puzzles that need no guessing", {
+    for puzzle in puzzle::all() {
+        assert!(can_be_reasoned_out(&puzzle), "{} needs a guess", puzzle.name);
+    }
+});
+
+it!("starts on the list and opens the chosen puzzle", {
+    start(Title::default());
+    see("PICROSS");
+    see("1.  5 x 5   new");
+    dont_see("Heart");
+    press(DOWN);
+    press(A);
+    see("Puzzle 2");
+});
+
+it!("fills a square with A, and empties it again", {
+    start(Play::new(0));
+    press(A);
+    expect(board().get(0, 0)).to_be(Mark::Filled);
+    hear(FILL);
+    press(A);
+    expect(board().get(0, 0)).to_be(Mark::Empty);
+});
+
+it!("crosses a square with B, and A fills it all the same", {
+    start(Play::new(0));
+    press(B);
+    expect(board().get(0, 0)).to_be(Mark::Crossed);
+    press(A);
+    expect(board().get(0, 0)).to_be(Mark::Filled);
+});
+
+it!("marks every square on the way while a button is held", {
+    start(Play::new(0));
+    hold(A);
+    press(RIGHT);
+    press(RIGHT);
+    release(A);
+    press(RIGHT);
+    for x in 0..3 {
+        expect(board().get(x, 0)).to_be(Mark::Filled);
+    }
+    expect(board().get(3, 0)).to_be(Mark::Empty);
+});
+
+it!("goes round at the edges", {
+    start(Play::new(0));
+    press(LEFT);
+    press(UP);
+    expect((the::<Play>().x, the::<Play>().y)).to_be((4, 4));
+});
+
+it!("knows which lines are done", {
+    start(Play::new(0));
+    press(DOWN);
+    hold(A);
+    for _ in 0..4 {
+        press(RIGHT);
+    }
+    release(A);
+    expect(board().rows_done[1]).to_be(true);
+    expect(board().rows_done[0]).to_be(false);
+});
+
+it!("shows the picture and its name when it is solved", {
+    start(Play::new(0));
+    solve_heart();
+    see("Heart");
+    see("Solved!");
+    hear(SOLVED);
+    press(A);
+    see("1.  5 x 5   Heart");
+});
+
+it!("keeps a board that was started, also when the console goes off", {
+    start(Play::new(1));
+    press(A);
+    wait(LONG_ENOUGH);
+    switch_off_and_on();
+    see("2.  5 x 5   started");
+    press(DOWN);
+    press(A);
+    expect(board().get(0, 0)).to_be(Mark::Filled);
+});
+
+it!("does nothing with the press that opened the puzzle", {
+    start(Title::default());
+    hold(A);
+    wait(10);
+    expect(scene()).to_be("Play");
+    expect(board().is_empty()).to_be(true);
+});
+
+it!("saves at once when the menu opens", {
+    start(Play::new(1));
+    press(B);
+    press(START);
+    see("Paused");
+    switch_off_and_on();
+    see("2.  5 x 5   started");
+});
+
+it!("empties the board when asked", {
+    start(Play::new(0));
+    press(A);
+    press(START);
+    press(DOWN);
+    press(A);
+    expect(scene()).to_be("Play");
+    expect(board().is_empty()).to_be(true);
+    wait(5);
+    switch_off_and_on();
+    see("1.  5 x 5   new");
+});
+
+it!("can be played without a memory card", {
+    start(Play::new(0));
+    with_card(Card::Missing);
+    solve_heart();
+    see("Solved!");
+    see("No memory card");
+});

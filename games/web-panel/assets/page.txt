@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameCube panel</title>
+<style>
+body { font: 20px system-ui, sans-serif; background: #0a0c18; color: #f2f4ff; max-width: 26em; margin: 0 auto; padding: 1em; }
+h1 { color: #ffe066; font-size: 1.4em; }
+button { font: inherit; padding: .7em 1em; margin: .2em .2em .2em 0; border: 0; border-radius: .5em; background: #2a3050; color: inherit; }
+input { font: inherit; width: 100%; box-sizing: border-box; padding: .6em; margin-bottom: .4em; border: 0; border-radius: .5em; }
+p { background: #181c30; padding: .7em; border-radius: .5em; overflow-wrap: anywhere; }
+b { color: #7fe3ff; }
+</style>
+</head>
+<body>
+<h1>GameCube panel</h1>
+<p>The console says: <b id="reply">{reply}</b></p>
+<form method="post" action="/lamp">
+{buttons}
+</form>
+<p>The lamp is <b id="lamp">{lamp}</b></p>
+<form method="post" action="/message">
+<input name="words" maxlength="60" placeholder="A message for the TV" aria-label="A message for the TV" required>
+<button>Send</button>
+</form>
+<p>On the TV: <b id="message">{message}</b></p>
+<script>
+// Asks once a second what is new, so that nobody has to load the page again.
+setInterval(async () => {
+  const answer = await fetch('/state');
+  const [lamp, reply, message] = (await answer.text()).split('\n');
+  document.getElementById('lamp').textContent = lamp;
+  document.getElementById('reply').textContent = reply;
+  document.getElementById('message').textContent = message;
+}, 1000);
+</script>
+</body>
+</html>
