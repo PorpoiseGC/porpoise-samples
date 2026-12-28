@@ -11,9 +11,6 @@ pub fn other(slot: Slot) -> Slot {
     }
 }
 
-/// The kit loses all but the first block of a file while it copies, and calls that a success (engine/cards.c, `copy_data`). Until that is repaired, larger files are not copied at all. Then this can go.
-pub const MOST_BLOCKS_TO_COPY: u32 = 1;
-
 /// Why this file cannot go to the other card, or nothing when it can. The kit only says that a copy failed, so the reasons are looked for before.
 pub fn copy_trouble(file: &CardFile, target: Option<&Answer>) -> Option<&'static str> {
     let card = match target {
@@ -25,8 +22,6 @@ pub fn copy_trouble(file: &CardFile, target: Option<&Answer>) -> Option<&'static
         Some("it is on the other card already")
     } else if card.free < file.blocks {
         Some("not enough room on the other card")
-    } else if file.blocks > MOST_BLOCKS_TO_COPY {
-        Some("only saves of 1 block, for now")
     } else {
         None
     }

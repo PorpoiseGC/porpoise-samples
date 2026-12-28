@@ -2,11 +2,9 @@
 
 Lists the saves on both memory cards, and copies and deletes them. Each copy and each delete has a question first, and the safe answer is the first row.
 
-**It only copies saves of 1 block for now.** The kit loses the rest of a larger save and says that the copy worked. See below. `MOST_BLOCKS_TO_COPY` in `src/rules.rs` can go when that is repaired.
-
 **Size.** 387 lines without tests. The release program is 609 KB, 77 memory card blocks.
 
-**The fault.** `copy_data` in engine/cards.c, line 92, loops while `at < from->len`. But libogc2 uses `len` in an open file as a counter for the current read (`__card_seek` and `__read_callback` in its card.c), so it is 0 after the first block. A copied save of 8 blocks had 1 good block and 7 of 0xFF. The player would then delete the original. In a private copy of the workspace I kept the length in a variable before the loop, `for (s32 at = 0, all = from->len; at < all && …`, and the same save was copied whole. Without that change the same script failed again.
+**A fault it found.** The kit once copied only the first block of a larger save and said it had worked, because libogc2 counts the length in an open file down while it reads. The kit is repaired, and `flows/two_cards.py` compares all 8 blocks of a copy.
 
 **Pleasant.** `Reading` in a scene is easy. `menu.button_if` suits a copy that is not possible. `go` with a new list after the work makes "read again" one line.
 

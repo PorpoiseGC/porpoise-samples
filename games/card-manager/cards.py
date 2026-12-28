@@ -29,7 +29,7 @@ def make_save(folder, game, name, blocks, title, comment):
         0, 0, 4, 0, 5, blocks, 0xFFFF, TITLE_AT,
     )
     assert len(about) == ABOUT
-    content = bytearray(range(256)) * (blocks * BLOCK // 256)
+    content = bytearray((at + at // BLOCK * 37) % 256 for at in range(blocks * BLOCK))     # each block differs
     content[:64] = struct.pack('32s32s', title.encode(), comment.encode())
     (folder / f'HB-{game}-{name}.gci').write_bytes(about + content)
 

@@ -27,12 +27,20 @@ def flow(gc):
     for _ in range(6):
         gc.press('D_UP')
 
-    gc.step('A large save is not copied, because the kit would lose most of it')
+    gc.step('A save of 8 blocks is copied whole')
     gc.press('D_UP')
     gc.press('A')
-    gc.shot('large save')
-    gc.press('B')
+    gc.press('A')
+    gc.wait_log('may I copy kites', 5)
     gc.press('D_DOWN')
+    gc.press('A')
+    gc.wait_log('Copied', 30)
+    gc.wait_log('card B 2', 30)
+    gc.until('the same blocks on card B', lambda: blocks_of(CARD_A, 'kites') == blocks_of(CARD_B, 'kites'), 20)
+    gc.shot('large save copied')
+    gc.step('Back to the first one')
+    for _ in range(12):
+        gc.press('D_UP')
 
     gc.step('A copy to slot B')
     gc.press('A')
@@ -42,7 +50,7 @@ def flow(gc):
     gc.press('D_DOWN')
     gc.press('A')
     gc.wait_log('Copied', 30)
-    gc.wait_log('card B 2', 30)
+    gc.wait_log('card B 3', 30)
     gc.until('the same blocks on card B', lambda: blocks_of(CARD_A, 'garden01') == blocks_of(CARD_B, 'garden01'), 20)
     gc.shot('copied')
 

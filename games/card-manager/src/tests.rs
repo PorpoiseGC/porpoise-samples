@@ -134,9 +134,6 @@ it!("knows when a copy is not possible", {
     expect(copy_trouble(&kites, Some(&Err(NoFile::NoCard)))).to_be(Some("no card in the other slot"));
     expect(copy_trouble(&kites, None)).to_be(Some("the other card is still being read"));
 
-    let large = file("DKITHB", "large", 2);
-    expect(copy_trouble(&large, Some(&card(50, vec![])))).to_be(Some("only saves of 1 block, for now"));
-
     let of_another_game = file("DFERHB", "kites", 3);
     expect(copy_trouble(&kites, Some(&card(50, vec![of_another_game])))).to_be(None);
 });
