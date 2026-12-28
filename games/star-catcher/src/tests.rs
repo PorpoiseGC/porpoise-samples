@@ -47,4 +47,15 @@ it!("ends without lives and keeps the best score", {
 
     press(A);
     see("Best score 12");
+
+    restart(Title);
+    see("Best score 12");
+});
+
+it!("tells the player when nothing can be kept", {
+    a_game_with(|play| { play.score = 12; play.lives = 1; play.rocks = vec![play.ship]; });
+    with_card(Card::Missing);
+
+    wait(5);
+    see("No memory card");
 });
