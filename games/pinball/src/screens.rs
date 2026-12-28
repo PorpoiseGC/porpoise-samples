@@ -1,32 +1,61 @@
 //! The title, the pause menu and the end of a game.
-use crate::{BALL, BUMPER, BUMPER_LIT, Play};
+use crate::{BALL, Play, SHIP, rules::SHIPS, table::Table};
 use kit::prelude::*;
 
 pub const BEST: Saved<i32> = Saved::new("best", 0);
 
-#[derive(Default)]
-pub struct Title;
+/// A table on the SD card is used instead of our own, so anybody can draw one.
+const TABLE_ON_CARD: &str = "storm-harbour/layout.txt";
+
+pub struct Title {
+    reading: Reading,
+    table: Table,
+    /// What is wrong with the table on the card.
+    trouble: Option<String>,
+}
+
+impl Default for Title {
+    fn default() -> Title {
+        Title { reading: read_file(TABLE_ON_CARD), table: crate::own_table(), trouble: None }
+    }
+}
 
 impl Scene for Title {
+    fn update(&mut self) {
+        let Some(Ok(text)) = self.reading.take() else { return };
+        match Table::read(&String::from_utf8_lossy(&text)) {
+            Ok(table) => {
+                self.table = table;
+                log!("the table is from the card");
+            }
+            Err(why) => self.trouble = Some(why),
+        }
+    }
+
     fn menu(&mut self, menu: &mut Menu) {
-        menu.top(230);
+        menu.top(216);
         if menu.button("Play") {
-            fade_to(Play::default());
+            fade_to(Play::on(self.table.clone()));
         }
     }
 
     fn draw(&self) {
         background(NIGHT);
-        title!(60, "PINBALL");
-        for i in 0..3 {
-            let is_lit = time() / 20 % 3 == i;
-            draw(if is_lit { BUMPER_LIT } else { BUMPER }, point(240 + i * 80, 160));
+        title!(44, "STORM HARBOUR");
+        for number in 0..SHIPS as u32 {
+            let is_lit = time() / 20 % SHIPS as u32 == number;
+            draw(SHIP.scale(1.5).tint(if is_lit { GOLD } else { WHITE }), point(170 + number * 60, 160));
         }
         ink(GREY);
-        center!(300, "L and R: flippers        START: pause");
-        center!(328, "Hold A and let go: launch the ball");
+        center!(278, "L and R: flippers        START: pause");
+        center!(304, "Hold A and let go: launch the ball");
+        center!(330, "B, left and right: push the table, but gently");
         ink(GOLD);
-        center!(390, "Best score {}", BEST.load());
+        center!(376, "Best score {}", BEST.load());
+        if let Some(trouble) = &self.trouble {
+            ink(RED);
+            paragraph(60, 410, 520, trouble);
+        }
     }
 }
 
@@ -44,7 +73,7 @@ impl Scene for Pause {
             close();
         }
         if menu.button("Give up") {
-            go(Title);
+            go(Title::default());
         }
     }
 
@@ -73,7 +102,7 @@ impl Scene for Over {
             fade_to(Play::default());
         }
         if menu.button("Back to the title") {
-            go(Title);
+            go(Title::default());
         }
     }
 

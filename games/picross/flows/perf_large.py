@@ -3,6 +3,8 @@
 
 def flow(gc):
     gc.press('D_UP')
+    gc.press('D_UP')
+    gc.press('A')
     gc.press('A')
     gc.hold('B')
     for _ in range(9):

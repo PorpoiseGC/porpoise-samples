@@ -1,16 +1,21 @@
 //! One puzzle: moving, marking and drawing.
-use crate::{board::Mark, pause::Pause, puzzle::numbers_of, *};
+use crate::{
+    board::{Line, Mark},
+    pause::Pause,
+    puzzle::{Clue, numbers_of},
+    *,
+};
 
 const BOARD_SIZE: f32 = 280.0; // every board is this wide, so small ones have large squares
 const BOARD: Point = Point { x: 146.0, y: 150.0 }; // its top left corner, with room for the numbers
 const NUMBER_HEIGHT: f32 = 23.0;
-const SIDE: i32 = 450; // where the words beside the board start
+const SIDE: i32 = 446; // where the words beside the board start
+const SIDE_WIDTH: i32 = 176;
 const SAVE_AFTER: u32 = 120; // updates without a change, so that not every square goes to the card
 
 const PAPER: Colour = rgb(38, 44, 72);
 const STRIPE: Colour = rgb(24, 28, 48);
 const LINES: Colour = rgb(84, 92, 128);
-const DONE: Colour = rgb(92, 100, 130);
 
 pub struct Play {
     number: usize,
@@ -200,11 +205,11 @@ impl Play {
     fn draw_numbers(&self) {
         let square = self.square();
         for (y, words) in self.puzzle.row_words.iter().enumerate() {
-            ink(colour_of(self.board.rows_done[y]));
+            ink(colour_of(self.board.rows[y]));
             right!(BOARD.x - 10.0, BOARD.y + (y as f32 + 0.5) * square - 14.0, "{words}");
         }
         for (x, clue) in self.puzzle.columns.iter().enumerate() {
-            ink(colour_of(self.board.columns_done[x]));
+            ink(colour_of(self.board.columns[x]));
             for (above, number) in numbers_of(clue).iter().rev().enumerate() {
                 let middle = BOARD.x + (x as f32 + 0.5) * square;
                 center_at!(middle, BOARD.y - 28.0 - above as f32 * NUMBER_HEIGHT, "{number}");
@@ -212,14 +217,31 @@ impl Play {
         }
     }
 
+    /// The buttons, and in words what the row and the column of the cursor ask for.
     fn draw_help(&self) {
-        text!(SIDE, 150, "Puzzle {}", self.number + 1);
+        text!(SIDE, 24, "Puzzle {}", self.number + 1);
         ink(GREY);
-        text!(SIDE, 200, "A  fill");
-        text!(SIDE, 228, "B  cross");
-        text!(SIDE, 256, "START  menu");
-        text!(SIDE, 306, "Hold to mark");
-        text!(SIDE, 332, "more squares");
+        text!(SIDE, 60, "A  fill");
+        text!(SIDE, 86, "B  cross: empty");
+        text!(SIDE, 112, "START  menu");
+        let (row, column) = (self.y as usize, self.x as usize);
+        self.explain(150, "This row", &self.puzzle.rows[row], self.puzzle.width(), self.board.rows[row]);
+        self.explain(
+            250,
+            "This column",
+            &self.puzzle.columns[column],
+            self.puzzle.height(),
+            self.board.columns[column],
+        );
+        ink(GREY);
+        paragraph(SIDE, 350, SIDE_WIDTH, "Make all numbers green, and you see the picture.");
+    }
+
+    fn explain(&self, y: i32, which: &str, clue: &Clue, squares: i32, line: Line) {
+        ink(GREY);
+        text!(SIDE, y, "{which}");
+        ink(colour_of(line));
+        paragraph(SIDE, y + 26, SIDE_WIDTH, &words_for(clue, squares, line));
     }
 
     fn draw_picture(&self) {
@@ -247,6 +269,27 @@ fn thickness(line: i32) -> f32 {
     if line % 5 == 0 { 2.0 } else { 1.0 }
 }
 
-fn colour_of(done: bool) -> Colour {
-    if done { DONE } else { WHITE }
+fn colour_of(line: Line) -> Colour {
+    match line {
+        Line::Open => WHITE,
+        Line::Done => GREEN,
+        Line::Wrong => RED,
+    }
+}
+
+/// What the numbers of a line mean, such as "2, a gap, then 1".
+pub fn words_for(clue: &Clue, squares: i32, line: Line) -> String {
+    match (line, clue.as_slice()) {
+        (Line::Done, _) => "Right!".to_string(),
+        (Line::Wrong, _) => "Not right. Take a square away".to_string(),
+        (_, []) => "None are filled".to_string(),
+        (_, [all]) if *all == squares => "All of them are filled".to_string(),
+        (_, [1]) => "1 is filled".to_string(),
+        (_, [together]) => format!("{together} side by side are filled"),
+        (_, [first, second]) => format!("{first}, a gap, then {second}"),
+        (_, pieces) => {
+            let words: Vec<String> = pieces.iter().map(|piece| piece.to_string()).collect();
+            format!("{}, with gaps", words.join(", "))
+        }
+    }
 }

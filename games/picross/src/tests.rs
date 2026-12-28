@@ -1,7 +1,8 @@
 use super::*;
-use board::Mark;
+use board::{Line, Mark};
 use kit::testing::*;
-use puzzle::{Clue, pieces};
+use play::words_for;
+use puzzle::{Clue, can_still_fit, pieces};
 
 const HEART: [&str; 5] = [".#.#.", "#####", "#####", ".###.", "..#.."];
 const LONG_ENOUGH: u32 = 130; // updates until a board is saved by itself
@@ -21,6 +22,12 @@ fn solve_heart() {
         }
         press(DOWN);
     }
+}
+
+/// Starts on the list as somebody who has played before.
+fn start_on_list() {
+    start(Title::default());
+    LESSON_SEEN.save(true);
 }
 
 /// Whether the numbers alone lead to one picture, one line at a time and without guessing.
@@ -90,8 +97,56 @@ it!("has only puzzles that need no guessing", {
     }
 });
 
-it!("starts on the list and opens the chosen puzzle", {
+it!("explains the game before the first puzzle, and only then", {
     start(Title::default());
+    press(DOWN);
+    press(A);
+    see("How to play");
+    press(A);
+    see("Puzzle 2");
+    press(START);
+    press(UP);
+    press(A);
+    press(A);
+    see("Puzzle 2");
+});
+
+it!("knows when a line cannot become right any more", {
+    let fits =
+        |line: &str, clue: &[i32]| can_still_fit(&line.chars().map(|square| square == '#').collect::<Vec<_>>(), clue);
+    expect(fits(".....", &[1, 1])).to_be(true);
+    expect(fits("..#..", &[1, 1])).to_be(true);
+    expect(fits(".###.", &[1, 1])).to_be(false);
+    expect(fits(".##.#", &[2])).to_be(false);
+    expect(fits("#...#", &[1, 1])).to_be(true);
+    expect(fits("#.#.#", &[1, 1])).to_be(false);
+    expect(fits("#....", &[])).to_be(false);
+    expect(fits(".....", &[])).to_be(true);
+    expect(fits("..#..", &[5])).to_be(true);
+});
+
+it!("says what is wrong as soon as it is", {
+    start(Play::new(0));
+    see("1, a gap, then 1");
+    press(RIGHT);
+    hold(A);
+    press(RIGHT);
+    press(RIGHT);
+    release(A);
+    expect(board().rows[0]).to_be(Line::Wrong);
+    see("Not right.");
+});
+
+it!("puts every kind of clue into words", {
+    let words = |clue: &[i32]| words_for(&clue.to_vec(), 5, Line::Open);
+    expect(words(&[5])).to_be("All of them are filled".to_string());
+    expect(words(&[3])).to_be("3 side by side are filled".to_string());
+    expect(words(&[1, 2, 1])).to_be("1, 2, 1, with gaps".to_string());
+    expect(words(&[])).to_be("None are filled".to_string());
+});
+
+it!("starts on the list and opens the chosen puzzle", {
+    start_on_list();
     see("PICROSS");
     see("1.  5 x 5   new");
     dont_see("Heart");
@@ -145,8 +200,9 @@ it!("knows which lines are done", {
         press(RIGHT);
     }
     release(A);
-    expect(board().rows_done[1]).to_be(true);
-    expect(board().rows_done[0]).to_be(false);
+    expect(board().rows[1]).to_be(Line::Done);
+    expect(board().rows[0]).to_be(Line::Open);
+    see("Right!");
 });
 
 it!("shows the picture and its name when it is solved", {
@@ -162,6 +218,7 @@ it!("shows the picture and its name when it is solved", {
 it!("keeps a board that was started, also when the console goes off", {
     start(Play::new(1));
     press(A);
+    LESSON_SEEN.save(true);
     wait(LONG_ENOUGH);
     restart(Title::default);
     see("2.  5 x 5   started");
@@ -171,7 +228,7 @@ it!("keeps a board that was started, also when the console goes off", {
 });
 
 it!("does nothing with the press that opened the puzzle", {
-    start(Title::default());
+    start_on_list();
     hold(A);
     wait(10);
     expect(scene()).to_be("Play");

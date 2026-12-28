@@ -2,6 +2,7 @@
 use kit::prelude::*;
 
 mod board;
+mod lesson;
 mod pause;
 mod play;
 mod puzzle;
@@ -9,11 +10,12 @@ mod puzzle;
 mod tests;
 
 use board::Board;
+use lesson::{LESSON_SEEN, Lesson};
 use play::Play;
 use puzzle::Puzzle;
 
 assets!();
-scenes!(Title, Play);
+scenes!(Title, Lesson, Play);
 
 struct Title {
     puzzles: Vec<Puzzle>,
@@ -39,14 +41,17 @@ impl Title {
 
 impl Scene for Title {
     fn menu(&mut self, menu: &mut Menu) {
-        menu.top(176);
+        menu.top(156);
         menu.sounds(STEP, FILL);
         menu.start_at(self.first);
         for (number, puzzle) in self.puzzles.iter().enumerate() {
             let label = format!("{}.  {} x {}", number + 1, puzzle.width(), puzzle.height());
             if menu.button(format!("{label}   {}", self.states[number])) {
-                go(Play::new(number));
+                if LESSON_SEEN.load() { go(Play::new(number)) } else { go(Lesson { then: number }) }
             }
+        }
+        if menu.button("How to play") {
+            go(Lesson { then: 0 });
         }
     }
 

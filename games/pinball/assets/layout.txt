@@ -1,0 +1,40 @@
+# Where everything on the table is, in dots of the screen. A file storm-harbour/layout.txt on the SD card is used instead of this one.
+# The outside: up on the left, over the top, down on the right, and under the lane where a ball starts.
+wall 150,480 150,120 160,82 184,50 222,30 270,22 410,22 452,34 482,64 500,104 500,458 468,458
+# Between the table and that lane.
+wall 468,480 468,140
+gate 468,140 500,108
+ball 484,446
+# The way down on each side: a ball outside of these lines is lost, inside it rolls to the flipper.
+wall 178,335 178,376 236,411
+wall 440,335 440,376 382,411
+# Leads a ball away from the lost side when it falls along the right wall.
+wall 468,290 457,308
+flipper 244,418
+flipper 374,418
+sling 208,300 236,366 208,346
+sling 410,300 382,366 410,346
+# The lanes at the top, with posts between them.
+wall 238,54 238,74
+wall 285,54 285,74
+wall 333,54 333,74
+wall 380,54 380,74
+letter 262,64
+letter 309,64
+letter 356,64
+bumper 262,142
+bumper 356,142
+bumper 309,200
+# The current along the left side.
+wall 184,120 184,212
+spinner 167,166
+# So that no ball comes to rest on the first buoy.
+wall 150,218 163,234
+buoy 156,248
+buoy 156,276
+buoy 156,304
+harbour 218,244
+# The mouth of the bridge, and its way over the table to the left flipper.
+wall 386,262 389,236
+wall 432,262 429,236
+bridge 409,246 412,186 430,140 424,104 390,92 230,92 204,104 196,140 193,320

@@ -11,7 +11,7 @@ mod tests;
 assets!();
 scenes!(Panel);
 
-const PORT: u16 = 80; // so that the address needs no number at its end
+const PORT: u16 = 8080; // also in Cargo.toml, for Dolphin. With 80 the address would need no number, but a Mac often uses that itself
 const LONGEST_MESSAGE: usize = 60; // letters
 
 /// The colours of the lamp, by the names that the page uses.

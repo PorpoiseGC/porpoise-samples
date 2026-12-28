@@ -1,6 +1,6 @@
 [package]
 name = "pinball"
-description = "One table. L and R move the flippers."
+description = "Storm Harbour: a pinball table where six ships want to come home."
 version.workspace = true
 edition.workspace = true
 
@@ -10,6 +10,9 @@ rapier2d = { version = "0.36", default-features = false, features = ["dim2", "f3
 
 [build-dependencies]
 kit-build.workspace = true
+
+[package.metadata]
+title = "Storm Harbour"
 
 [lints]
 workspace = true

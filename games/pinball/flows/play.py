@@ -19,8 +19,9 @@ def flow(gc):
     gc.trigger('L', 0); gc.trigger('R', 0); flip(20); gc.shot('later')
     gc.press('START'); gc.frames_(10); gc.shot('pause'); gc.press('A')
     gc.step('Until the last ball')
-    for _ in range(12):
-        gc.hold('A'); gc.frames_(50); gc.release('A'); flip(10)
+    for _ in range(12):     # nobody flips now, so every ball is lost soon
+        gc.hold('A'); gc.frames_(50); gc.release('A')
+        gc.frames_(300)
         if 'game over' in gc.text:
             break
     gc.wait_log('game over', 60); gc.play_for(1); gc.step('Over'); gc.shot('over')

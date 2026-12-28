@@ -70,3 +70,23 @@ fn words_of(clue: &Clue) -> String {
     let words: Vec<String> = numbers_of(clue).iter().map(|number| number.to_string()).collect();
     words.join(" ")
 }
+
+/// Whether the filled squares of a line can still become what its numbers ask for, when more are filled.
+pub fn can_still_fit(filled: &[bool], clue: &[i32]) -> bool {
+    let Some((first, others)) = clue.split_first() else {
+        return !filled.contains(&true);
+    };
+    let first = *first as usize;
+    // The first piece starts at `start`. Nothing filled may be left behind it, and there must be a gap after it.
+    for start in 0..=filled.len().saturating_sub(first) {
+        let end = start + first;
+        let fits_here = end <= filled.len() && filled.get(end) != Some(&true);
+        if fits_here && can_still_fit(filled.get(end + 1..).unwrap_or(&[]), others) {
+            return true;
+        }
+        if filled.get(start) == Some(&true) {
+            return false;
+        }
+    }
+    false
+}

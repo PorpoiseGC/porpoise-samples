@@ -19,7 +19,7 @@ fn expect_in(text: &str, part: &str) {
 
 it!("says where to find the page", {
     start(Panel::default());
-    see("http://192.168.1.20/");
+    see("http://192.168.1.20:8080/");
     see("No message yet");
 });
 

@@ -5,5 +5,5 @@ build = "true"
 # What one picture may cost, measured with `kit perf pinball --flow view`.
 [budget.default]
 draws = 12
-vertices = 700
+vertices = 900 # 700 with one ball, and the storm has three
 overdraw = 1.6

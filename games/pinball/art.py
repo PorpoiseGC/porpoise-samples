@@ -1,6 +1,5 @@
-"""Draws the pictures and makes the sounds of Pinball: python3 art.py"""
+"""Draws the pictures and makes the sounds of Storm Harbour: python3 art.py"""
 import math
-import re
 import sys
 from pathlib import Path
 
@@ -11,36 +10,43 @@ from art import Canvas, mix, notes, sound, tone  # noqa: E402
 ASSETS = HERE / 'assets'
 
 
-def numbers_of_the_table():
-    """The outside wall and the two triangles, read from src/table.rs, so that the painting always fits the game."""
-    code = (HERE / 'src/table.rs').read_text()
-    names = {name: float(value) for name, value in re.findall(r'const (\w+): f32 = ([\d.]+);', code)}
-    outside = code.split('// The outside')[1].split('],')[0]
-    points = [tuple(float(names.get(v, v)) for v in pair) for pair in re.findall(r'\((\w+(?:\.\d)?), ([\w.]+)\)', outside)]
-    slings = code.split('const SLINGS')[1].split('];\n')[0]
-    corners = [(float(x), float(y)) for x, y in re.findall(r'x: ([\d.]+), y: ([\d.]+)', slings)]
-    return names, points, [corners[:3], corners[3:]]
+def places(kind):
+    """Every line of layout.txt that starts with this word, as lists of points, so that the painting always fits the game."""
+    lines = [line.split() for line in (ASSETS / 'layout.txt').read_text().splitlines()]
+    return [[tuple(float(value) for value in point.split(',')) for point in words[1:]] for words in lines if words and words[0] == kind]
+
+
+def sea(x, y):
+    """Darker at the far end, with short waves in rows."""
+    row, height = divmod(y - 90, 32)
+    along = (x + row % 2 * 30) % 62
+    if row >= 0 and along < 20 and abs(height - 16 - abs(along - 10) / 3) < 1.2:
+        return 44, 106, 134, 255
+    return 10 + y // 40, 30 + y // 9, 48 + y // 6, 255
 
 
 def table():
-    """Everything flat: the felt inside the wall, the lane, and some decoration."""
-    names, outside, slings = numbers_of_the_table()
-    left, top, lane = names['TABLE_LEFT'], 20, names['LANE']
-    canvas = Canvas(int(names['TABLE_RIGHT'] - left), 480 - top)
+    """Everything flat: the sea at night inside the wall, the island with its lighthouse, and foam."""
+    left, top = 147, 16
+    canvas = Canvas(356, 464)
 
     def moved(points):
         return [(x - left, y - top) for x, y in points]
 
-    felt = lambda x, y: (24 + y // 24, 34 + y // 16, 78 + y // 9, 255)
-    bottom = [(lane, 480), (left, 480)]
-    canvas.polygon(moved(outside + bottom), '#0a0c18')
-    canvas.polygon(moved([p for p in outside if p[0] <= lane] + [(lane, 45), *bottom]), felt)
-    canvas.star(135, 235, 62, 26, 5, '#2d3f7d').star(135, 235, 44, 18, 5, '#354b93')
-    for x in (75, 135, 195):
-        canvas.polygon([(x, 330 - abs(x - 135) / 3), (x + 9, 346 - abs(x - 135) / 3), (x - 9, 346 - abs(x - 135) / 3)], '#4a62b5')
-    for corners in slings:
-        canvas.polygon(moved(corners), '#5b3f9a')
+    outside = places('wall')[0]
+    canvas.polygon(moved([*outside, (468, 480)]), sea)
+    x, y = 309 - left, 286 - top
+    canvas.circle(x, y, 31, '#1d5a70').circle(x, y, 27, '#c9b37e').circle(x, y, 22, '#5d8a4e')
+    canvas.circle(x, y, 14, '#e8ecef').circle(x, y, 10.5, '#d0473f')
+    for corners in places('sling'):
+        canvas.polygon(moved(corners), '#7d2f3a')
     canvas.save(ASSETS / 'table.png')
+
+
+def ship():
+    canvas = Canvas(28, 24)
+    canvas.polygon([(2, 15), (26, 15), (21, 22), (6, 22)], '#d9824a').polygon([(13, 2), (13, 13), (4, 13)], '#f4f1e4')
+    canvas.polygon([(15, 4), (15, 13), (23, 13)], '#cfd8dc').save(ASSETS / 'ship.png')
 
 
 def ball():
@@ -62,7 +68,7 @@ def flipper():
     canvas.save(ASSETS / 'flipper.png')
 
 
-def target(name, colour, edge):
+def buoy(name, colour, edge):
     Canvas(12, 26).box(0, 0, 12, 26, edge, round=3).box(2, 2, 8, 22, colour, round=2).save(ASSETS / f'{name}.png')
 
 
@@ -79,15 +85,20 @@ def sounds():
     tone(ASSETS / 'launch.wav', .4, lambda t: 200 + 900 * t, loud=.5, noise=.3, fade=1.5)
     tone(ASSETS / 'ding.wav', .35, 1318, loud=.5, fade=2)
     tone(ASSETS / 'lost.wav', .8, lambda t: 420 - 380 * t, loud=.6, shape='triangle')
+    tone(ASSETS / 'tick.wav', .05, 900, loud=.4, shape='square', fade=2)
+    tone(ASSETS / 'horn.wav', .7, 146, loud=.6, shape='square', fade=1)
+    tone(ASSETS / 'whoosh.wav', .5, lambda t: 300 + 700 * t, loud=.4, noise=.6, fade=1.5)
+    tone(ASSETS / 'thunder.wav', 1.2, lambda t: 70 - 30 * t, loud=.8, noise=.7, fade=1.5)
     sound(ASSETS / 'jackpot.wav', mix(notes('C5:.5 E5:.5 G5:.5 C6:.5 E6:2', beat=.18), notes('C4:2 G4:2', beat=.18)), 16000)
 
 
 table()
+ship()
 ball()
 bumper('bumper', '#4a8cff', '#2a4fb0', '#8fb7ff')
 bumper('bumper_lit', '#ffe066', '#ff9a3c', '#fff6c9')
 flipper()
-target('target', '#596482', '#2b3350')
-target('target_lit', '#6ee27f', '#2f8f45')
+buoy('buoy', '#a5483f', '#4a2320')
+buoy('buoy_lit', '#ffd35c', '#a8751c')
 spark()
 sounds()

@@ -14,4 +14,6 @@ The console is a small web server. Its page switches a lamp on the TV and sends 
 
 - `Visit` does not say whether it was GET or POST.
 
+**Visitors in Dolphin.** The first version showed an address that nobody could open, because Dolphin's own network lets no one in. `visitors = 8080` in `Cargo.toml` now makes the kit take visitors on this Mac's own address. Checked from the Mac at that address, in the ordinary Dolphin app; a phone is still to be tried.
+
 **Not checked.** A real network adapter, a phone, more than one browser at the same time, plugging the cable in later, and the sounds by ear.

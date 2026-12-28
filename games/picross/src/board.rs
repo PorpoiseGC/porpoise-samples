@@ -1,6 +1,6 @@
 //! What the player has marked so far.
 use crate::{
-    puzzle::{Puzzle, pieces},
+    puzzle::{Clue, Puzzle, can_still_fit, pieces},
     *,
 };
 
@@ -12,12 +12,20 @@ pub enum Mark {
     Crossed,
 }
 
+/// How one row or column stands, compared with its numbers.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Line {
+    Open,
+    Done,
+    /// However the player goes on, a square here has to become empty again.
+    Wrong,
+}
+
 pub struct Board {
     name: String,
     marks: Grid<Mark>,
-    /// Which lines already have the right pieces.
-    pub rows_done: Vec<bool>,
-    pub columns_done: Vec<bool>,
+    pub rows: Vec<Line>,
+    pub columns: Vec<Line>,
 }
 
 impl Board {
@@ -25,8 +33,8 @@ impl Board {
         let mut board = Board {
             name: puzzle.name.clone(),
             marks: Grid::new(puzzle.width(), puzzle.height(), Mark::Empty),
-            rows_done: vec![],
-            columns_done: vec![],
+            rows: vec![],
+            columns: vec![],
         };
         board.compare_with(puzzle);
         board
@@ -79,17 +87,27 @@ impl Board {
     }
 
     pub fn is_solved(&self) -> bool {
-        self.rows_done.iter().chain(&self.columns_done).all(|done| *done)
+        self.rows.iter().chain(&self.columns).all(|line| *line == Line::Done)
     }
 
     fn compare_with(&mut self, puzzle: &Puzzle) {
         let filled = |x, y| self.get(x, y) == Mark::Filled;
         let (width, height) = (puzzle.width(), puzzle.height());
-        let rows = (0..height).map(|y| pieces((0..width).map(|x| filled(x, y))) == puzzle.rows[y as usize]).collect();
-        let columns =
-            (0..width).map(|x| pieces((0..height).map(|y| filled(x, y))) == puzzle.columns[x as usize]).collect();
-        self.rows_done = rows;
-        self.columns_done = columns;
+        let row = |y| compare((0..width).map(|x| filled(x, y)).collect(), &puzzle.rows[y as usize]);
+        let column = |x| compare((0..height).map(|y| filled(x, y)).collect(), &puzzle.columns[x as usize]);
+        let (rows, columns) = ((0..height).map(row).collect(), (0..width).map(column).collect());
+        self.rows = rows;
+        self.columns = columns;
+    }
+}
+
+fn compare(filled: Vec<bool>, clue: &Clue) -> Line {
+    if pieces(filled.iter().copied()) == *clue {
+        Line::Done
+    } else if can_still_fit(&filled, clue) {
+        Line::Open
+    } else {
+        Line::Wrong
     }
 }
 

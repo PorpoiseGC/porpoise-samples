@@ -1,10 +1,12 @@
-# Pinball
+# Storm Harbour
 
-One table, two flippers on the shoulder buttons, three bumpers, two kickers, three targets and three balls. The ball moves with rapier2d 0.36.1. The best score is kept.
+A pinball table of our own, with a lighthouse. A ball in the harbour hole brings a ship, and each of the six ships has a task: bumpers, buoys, the spinner, the bridge, the letters S E A, and supplies. The lamp points at what the task wants. When all six are home, the storm brings two more balls and doubles everything. The first pinball here had only bumpers, kickers and targets.
 
-**Size.** 518 lines of Rust without tests, 158 lines of tests. Release build 2181 KB, 273 memory card blocks. That is too much for the common cards of 59 and 251 blocks, so it should start from an SD card.
+- **`assets/layout.txt`** says where everything is. A file `storm-harbour/layout.txt` on the SD card is used instead, so a table can be changed without building anything. A mistake in it is named on the title screen.
+- **`rules.rs`** knows points and tasks and nothing about places. **`physics.rs`** is the only file that knows rapier. **`bridge.rs`** moves a ball along the bridge without rapier, because a ball up there touches nothing.
+- **A bot in the tests** plays 20 minutes. It must reach every part at least five times, no ball may leave the table, and none may lie still.
 
-**Checked.** 13 tests, one of them a minute of random play in which the ball must stay on the table. `flows/play.py` plays three balls in Dolphin until the game is over. The release build also starts there. Budget: 7 draws, 404 corners, overdraw 0.58.
+The numbers below are from the first, smaller table.
 
 ## rapier2d on this console
 
@@ -39,4 +41,4 @@ In the kit since: `center_at!`, `circle` and `polygon`, `pull_triggers` in tests
 
 ## Not checked
 
-A real console and its speed. The feel of the flippers with real shoulder buttons: they lift at a third of the way. Whether the points and the slope of the table make a good game over more than a few minutes. The jackpot for all three targets has a test, but I never saw it in a picture.
+A real console and its speed. The feel of the flippers with real shoulder buttons: they lift at a third of the way. How hard the six tasks are for a person, and all sounds by ear.

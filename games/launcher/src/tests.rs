@@ -26,6 +26,16 @@ it!("starts the program that was chosen", {
     expect(started_program()).to_be(Some("programs/pinball/program.dol".to_owned()));
 });
 
+it!("shows the name of the program while it loads", {
+    a_disc_with(LIST);
+    press(DOWN);
+    press(A);
+    wait(25);
+    see("Pinball");
+    dont_see("Spinning Cube");
+    expect(started_program()).to_be(None);
+});
+
 it!("chooses the program that ran last", {
     came_back_from("programs/pinball/program.dol");
     a_disc_with(LIST);

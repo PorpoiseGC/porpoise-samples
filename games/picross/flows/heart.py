@@ -9,6 +9,7 @@ def flow(gc):
 
     gc.step('The first puzzle')
     gc.press('A')
+    gc.press('A')       # how to play comes first
     for number, line in enumerate(HEART):
         if number == 2:
             gc.shot('half way')

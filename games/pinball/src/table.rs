@@ -1,65 +1,114 @@
-//! Where everything on the table is, in pixels of the screen. The physics and the drawing both read it here.
+//! Reads where everything on the table is from `assets/layout.txt`. The physics and the drawing both ask here.
 use kit::prelude::*;
 
-pub const TABLE_LEFT: f32 = 170.0;
-pub const TABLE_RIGHT: f32 = 470.0;
-/// The wall between the table and the lane where a ball starts.
-pub const LANE: f32 = 440.0;
-pub const DRAIN: f32 = 470.0; // a ball below this is lost
-
-pub const BALL_RADIUS: f32 = 9.0; // half as wide as it is
+pub const DRAIN: f32 = 474.0; // a ball below this is lost
+pub const BALL_RADIUS: f32 = 8.0; // half as wide as it is
 pub const WALL_HALF: f32 = 3.0;
-pub const BALL_WAITS: Point = Point { x: 455.5, y: 443.0 };
-
-pub const BUMPERS: [Point; 3] =
-    [Point { x: 258.0, y: 132.0 }, Point { x: 348.0, y: 132.0 }, Point { x: 303.0, y: 200.0 }];
-pub const BUMPER_RADIUS: f32 = 25.0; // half as wide as it is
-
-pub const TARGETS: [Point; 3] =
-    [Point { x: 179.0, y: 218.0 }, Point { x: 179.0, y: 248.0 }, Point { x: 179.0, y: 278.0 }];
-pub const TARGET_HALF: Point = Point { x: 6.0, y: 13.0 }; // half its size
-
-/// Corners of the triangles above the flippers. The first two are the side that kicks.
-pub const SLINGS: [[Point; 3]; 2] = [
-    [Point { x: 204.0, y: 292.0 }, Point { x: 236.0, y: 366.0 }, Point { x: 204.0, y: 342.0 }],
-    [Point { x: 406.0, y: 292.0 }, Point { x: 374.0, y: 366.0 }, Point { x: 406.0, y: 342.0 }],
-];
-
-/// Lines that the ball bounces off, each from point to point.
-pub const WALLS: [&[(f32, f32)]; 4] = [
-    // The outside: up on the left, over the top, and down on the right.
-    &[
-        (TABLE_LEFT, 352.0),
-        (TABLE_LEFT, 110.0),
-        (182.0, 70.0),
-        (210.0, 40.0),
-        (255.0, 26.0),
-        (390.0, 26.0),
-        (432.0, 38.0),
-        (459.0, 66.0),
-        (TABLE_RIGHT, 104.0),
-        (TABLE_RIGHT, 456.0),
-        (LANE, 456.0),
-    ],
-    &[(LANE, 456.0), (LANE, 150.0)],
-    // The slopes that lead to the flippers.
-    &[(TABLE_LEFT, 352.0), (230.0, 405.0)],
-    &[(LANE, 352.0), (380.0, 405.0)],
-];
-/// Closes the lane as soon as the ball has left it.
-pub const GATE: [(f32, f32); 2] = [(LANE, 150.0), (TABLE_RIGHT, 112.0)];
-
-pub const PIVOTS: [Point; 2] = [Point { x: 234.0, y: 412.0 }, Point { x: 376.0, y: 412.0 }];
-pub const FLIPPER_LONG: f32 = 54.0; // from the pivot to the middle of its round tip
-pub const FLIPPER_HALF: f32 = 6.5; // half
+pub const BUMPER_RADIUS: f32 = 23.0;
+pub const BUOY_HALF: Point = Point { x: 6.0, y: 13.0 }; // half its size
+pub const FLIPPER_LONG: f32 = 50.0; // from the pivot to the middle of its round tip
+pub const FLIPPER_HALF: f32 = 6.5;
 pub const FLIPPER_REST: f32 = 28.0; // degrees down from level, and as far up when it is lifted
 
-/// What a ball can touch.
+/// What a ball can touch or reach.
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub enum Part {
     Wall,
     Flipper,
     Bumper(usize),
-    Target(usize),
+    Buoy(usize),
     Sling(usize),
+    Letter(usize),
+    Spinner,
+    Harbour,
+    /// The ball went all the way over it.
+    Bridge,
+    /// The ball rolls to the drain at the side of the table, 0 for left and 1 for right.
+    Outside(usize),
+}
+
+#[derive(Default, Clone)]
+pub struct Table {
+    /// Lines that the ball bounces off, each from point to point.
+    pub walls: Vec<Vec<Point>>,
+    /// Closes the lane as soon as the ball has left it.
+    pub gate: Vec<Point>,
+    pub ball: Point,
+    /// Left and right.
+    pub flippers: Vec<Point>,
+    /// Corners of the triangles above the flippers. The first two are the side that kicks.
+    pub slings: Vec<Vec<Point>>,
+    pub letters: Vec<Point>,
+    pub bumpers: Vec<Point>,
+    pub buoys: Vec<Point>,
+    pub spinner: Point,
+    pub harbour: Point,
+    pub bridge: Vec<Point>,
+}
+
+impl Table {
+    /// Says which line it does not understand, or what is missing.
+    pub fn read(text: &str) -> Result<Table, String> {
+        let mut table = Table::default();
+        for (number, line) in text.lines().enumerate() {
+            if line.trim().is_empty() || line.starts_with('#') {
+                continue;
+            }
+            table.add(line).ok_or_else(|| format!("Line {} makes no sense: {line}", number + 1))?;
+        }
+        table.complete()
+    }
+
+    fn add(&mut self, line: &str) -> Option<()> {
+        let (kind, places) = line.split_once(' ')?;
+        let points: Vec<Point> = places.split_whitespace().map(read_point).collect::<Option<_>>()?;
+        let first = *points.first()?;
+        match kind {
+            "wall" => self.walls.push(points),
+            "gate" => self.gate = points,
+            "ball" => self.ball = first,
+            "flipper" => self.flippers.push(first),
+            "sling" => self.slings.push(points),
+            "letter" => self.letters.push(first),
+            "bumper" => self.bumpers.push(first),
+            "buoy" => self.buoys.push(first),
+            "spinner" => self.spinner = first,
+            "harbour" => self.harbour = first,
+            "bridge" => self.bridge = points,
+            _ => return None,
+        }
+        Some(())
+    }
+
+    /// The rules count on these numbers.
+    fn complete(self) -> Result<Table, String> {
+        let wanted = [
+            ("gate with 2 points", self.gate.len() == 2),
+            ("2 flippers", self.flippers.len() == 2),
+            ("2 slings with 3 corners", self.slings.len() == 2 && self.slings.iter().all(|sling| sling.len() == 3)),
+            ("3 letters", self.letters.len() == 3),
+            ("3 bumpers", self.bumpers.len() == 3),
+            ("3 buoys", self.buoys.len() == 3),
+            ("bridge", self.bridge.len() > 1),
+        ];
+        match wanted.iter().find(|(_, there)| !there) {
+            Some((what, _)) => Err(format!("The table needs a {what}")),
+            None => Ok(self),
+        }
+    }
+
+    /// Where the lane begins in which a ball waits.
+    pub fn lane(&self) -> f32 {
+        self.gate[0].x
+    }
+
+    /// The middle between the flippers, which is not the middle of the screen.
+    pub fn middle(&self) -> f32 {
+        (self.flippers[0].x + self.flippers[1].x) / 2.0
+    }
+}
+
+fn read_point(text: &str) -> Option<Point> {
+    let (x, y) = text.split_once(',')?;
+    Some(point(x.parse::<f32>().ok()?, y.parse::<f32>().ok()?))
 }

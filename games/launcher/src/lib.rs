@@ -16,6 +16,7 @@ scenes!(Launcher, Leaving);
 const TOP: i32 = 104;
 const RIGHT: i32 = 318;
 const ROWS: usize = 9;
+const UNTIL_BRIGHT: u32 = 20; // updates that the new screen needs to fade in
 const NO_PROGRAMS: &str = "There are no programs on this disc. ./kit.sh samples makes one that has them.";
 
 struct Launcher {
@@ -62,7 +63,7 @@ impl Scene for Launcher {
         menu.start_at(self.chosen);
         for sample in &self.samples {
             if menu.button(&sample.title) {
-                fade_to(Leaving { program: sample.program() });
+                fade_to(Leaving { program: sample.program(), title: sample.title.clone(), updates: 0 });
             }
         }
         self.chosen = menu.chosen();
@@ -81,16 +82,25 @@ impl Scene for Launcher {
     }
 }
 
-/// The screen is dark now, so the change to the other program does not flash.
+/// The name of the program, which stays on the TV while it loads. The engine draws a block below it that hops along as the program comes in.
 #[derive(Default)]
 struct Leaving {
     program: String,
+    title: String,
+    updates: u32,
 }
 
 impl Scene for Leaving {
     fn update(&mut self) {
-        start_program(&self.program);
-        go(Launcher::default()); // it was not there
+        self.updates += 1;
+        if self.updates > UNTIL_BRIGHT {
+            start_program(&self.program);
+            go(Launcher::default()); // it was not there
+        }
     }
-    fn draw(&self) {}
+
+    fn draw(&self) {
+        background(BLACK);
+        title!(190, "{}", self.title);
+    }
 }

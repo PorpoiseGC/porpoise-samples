@@ -7,7 +7,7 @@ from pathlib import Path
 
 from gcdev.lan import Lan
 
-WEB = 80
+WEB = 8080
 CABLE = Path(__file__).resolve().parent.parent / '.gcdev/cable'      # a socket, in the folder of the runs
 
 CABLE.parent.mkdir(exist_ok=True)
@@ -19,7 +19,7 @@ DOLPHIN = {'SerialPort1': '11', 'BBA_TAPSERVER_DESTINATION': CABLE}
 
 
 def ask(path, form=None):
-    """What the console answers. The network carries this address to port 80 of the console."""
+    """What the console answers. The network carries this address to port 8080 of the console."""
     address = f'http://127.0.0.1:{network.port}{path}'
     with urllib.request.urlopen(address, form.encode() if form else None, timeout=10) as answer:
         return answer.read().decode()
