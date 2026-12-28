@@ -1,0 +1,8 @@
+name = "star-catcher"
+elf = "../../out/star-catcher/star-catcher.elf"
+build = "true"
+
+[budget.default]
+draws = 8
+vertices = 1200
+overdraw = 1.0

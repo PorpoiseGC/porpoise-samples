@@ -1,0 +1,7 @@
+name = "spinning-cube"
+elf = "../../out/spinning-cube/spinning-cube.elf"
+build = "true"
+
+[budget.default]
+draws = 4
+display_lists = 1

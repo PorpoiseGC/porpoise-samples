@@ -1,0 +1,10 @@
+[package]
+name = "spinning-cube"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+kit.workspace = true
+
+[build-dependencies]
+kit-build.workspace = true
