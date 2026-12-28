@@ -261,3 +261,20 @@ it!("says nothing wrong in the first picture of a folder", {
     dont_see("There are no WAV files");
     see("Reading...");
 });
+
+it!("plays a song from a real SD card", in_dolphin, {
+    start(Folder::default());
+    wait(1);
+    see("Hello");
+    looks_like("the songs on the card");
+
+    step("Down to the first song");
+    for _ in 0..5 {
+        press(DOWN);
+    }
+    step("It plays");
+    press(A);
+    wait(30);
+    expect(scene()).to_be("Player");
+    see("Hello");
+});
