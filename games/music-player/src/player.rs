@@ -5,8 +5,6 @@ use crate::{
 };
 
 const JUMP: i32 = 10; // seconds
-const LEFT_EDGE: i32 = 80;
-const WIDTH: i32 = 480;
 
 #[derive(Default)]
 pub struct Player {
@@ -62,29 +60,25 @@ impl Player {
     }
 
     /// The newest bar is at the right.
-    fn draw_loudness(&self) {
-        const BOTTOM: f32 = 290.0;
-        const HEIGHT: f32 = 130.0;
-        const STEP: f32 = WIDTH as f32 / BARS as f32;
+    fn draw_loudness(&self, area: Area) {
+        let step = area.width / BARS as f32;
         for bar in 0..BARS {
             let loud = self.song.loudness.before(self.song.heard(), BARS - bar);
-            let height = 2.0 + HEIGHT * (loud * 1.8).min(1.0);
+            let height = 2.0 + (area.height - 2.0) * (loud * 1.8).min(1.0);
             let colour = BLUE.mix(PINK, loud * 2.0);
-            rectangle(LEFT_EDGE as f32 + bar as f32 * STEP, BOTTOM - height, STEP - 2.0, height, colour);
+            rectangle(area.x + bar as f32 * step, area.y + area.height - height, step - 2.0, height, colour);
         }
     }
 
-    fn draw_progress(&self) {
-        const Y: i32 = 320;
-        let done = self.song.share() * WIDTH as f32;
-        rectangle(LEFT_EDGE, Y, WIDTH, 8, GREY.fade(0.4));
-        rectangle(LEFT_EDGE, Y, done, 8, GOLD);
-        draw(KNOB, point(LEFT_EDGE as f32 + done, Y + 4));
-        text!(LEFT_EDGE, Y + 16, "{}", minutes(self.song.seconds_heard()));
-        right!(LEFT_EDGE + WIDTH, Y + 16, "{}", minutes(self.song.seconds()));
-        if self.song.paused {
-            center!(Y + 16, "Paused");
-        }
+    fn draw_progress(&self, area: Area) {
+        let done = self.song.share() * area.width;
+        rectangle(area.x, area.y, done, area.height, GOLD);
+        draw(KNOB, point(area.x + done, area.y + area.height / 2.0));
+    }
+
+    fn name(&self) -> &str {
+        let name = self.songs.get(self.number).map_or("", |name| name.as_str());
+        name.rsplit_once('.').map_or(name, |(name, _)| name)
     }
 }
 
@@ -102,26 +96,36 @@ impl Scene for Player {
         }
     }
 
+    fn view(&mut self, ui: &mut Ui) {
+        let song = &self.song;
+        let button_a = if song.paused { "play" } else { "pause" };
+        view!(ui, <column class="px-20 py-8 text-center text-grey">
+            "Song {self.number + 1} of {self.songs.len()}"
+            <title class="truncate">"{self.name()}"</title>
+            "{song.describe()}"
+            if let Some(problem) = song.problem {
+                <text class="pt-16 text-orange">"{problem}"</text>
+            } else {
+                <space name="loudness" class="h-32" />
+                <space class="h-8" />
+                <space name="progress" class="h-2 bg-grey/40" />
+                <row class="pt-2 text-white">
+                    <text class="flex-1 text-left">"{minutes(song.seconds_heard())}"</text>
+                    if song.paused { "Paused" }
+                    <text class="flex-1 text-right">"{minutes(song.seconds())}"</text>
+                </row>
+            }
+            <space class="flex-1" />
+            "A {button_a}    Left and right: jump {JUMP} seconds"
+            "L back    R next song    B folder"
+        </column>);
+    }
+
     fn draw(&self) {
-        let name = self.songs.get(self.number).map_or("", |name| name.as_str());
-        let name = name.rsplit_once('.').map_or(name, |(name, _)| name);
-        ink(GREY);
-        center!(34, "Song {} of {}", self.number + 1, self.songs.len());
-        ink(GOLD);
-        title!(62, "{}", BIG.cut(name, 560));
-        ink(GREY);
-        center!(128, "{}", self.song.describe());
-        if let Some(problem) = self.song.problem {
-            ink(ORANGE);
-            center!(220, "{problem}");
-        } else {
-            ink(WHITE);
-            self.draw_loudness();
-            self.draw_progress();
+        if self.song.problem.is_none() {
+            self.draw_loudness(area("loudness"));
+            self.draw_progress(area("progress"));
         }
-        ink(GREY);
-        center!(392, "A {}    Left and right: jump {JUMP} seconds", if self.song.paused { "play" } else { "pause" });
-        center!(424, "L back    R next song    B folder");
     }
 }
 

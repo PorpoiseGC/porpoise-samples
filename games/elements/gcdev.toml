@@ -1,0 +1,8 @@
+name = "elements"
+elf = "../../out/elements/elements.elf"
+build = "true"
+
+[budget.default]
+draws = 8
+vertices = 1500
+overdraw = 1.2

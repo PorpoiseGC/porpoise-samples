@@ -1,0 +1,65 @@
+<column class="px-10 py-8 gap-4">
+    <row class="gap-8">
+        @foreach (PAGES as page)
+            <x-tab :page="page" :shown="page == self.page" />
+        @endforeach
+        <text class="flex-1 pb-1 text-right text-grey">L  R</text>
+    </row>
+
+    @match (self.page)
+        @case (Page::Buttons)
+            <x-card title="Buttons">
+                <button @press="self.press('One')">One</button>
+                <row>
+                    <button class="flex-1" @press="self.press('Left')">Left</button>
+                    <button class="flex-1" autofocus @press="self.press('Right')">Right</button>
+                </row>
+                <button :disabled="!self.has_key" @press="self.press('The door')">Open the door</button>
+                <button @press="self.has_key = true">Find the key</button>
+            </x-card>
+            @if (let Some(name) = self.pressed)
+                <text class="text-center text-green">{{ name }} was pressed</text>
+            @else
+                <text class="text-center text-grey">Nothing was pressed yet</text>
+            @endif
+
+        @case (Page::Values)
+            <x-card title="Values that the controller changes">
+                <toggle :value="MUSIC_ON" @change="log!('music')">Music</toggle>
+                <slider :value="&mut self.volume" min="0" max="10">Volume</slider>
+                <pick :value="&mut self.level" :options="&LEVELS">Level</pick>
+            </x-card>
+            <text class="text-center text-grey">Music is kept on the memory card</text>
+
+        @case (Page::Layout)
+            <x-card title="Rows, stacks and pictures">
+                <row class="gap-4 pt-2 justify-between">
+                    <image :src="STAR" />
+                    <image class="w-12 h-12" :src="STAR" />
+                    <stack class="w-32 h-12 items-center justify-center bg-blue/40">
+                        <image class="w-12 h-12 text-white/30" :src="STAR" />
+                        <text class="text-center text-sm">On top</text>
+                    </stack>
+                    <space name="own drawing" class="w-[138] h-12" />
+                </row>
+            </x-card>
+            <row class="gap-4 items-stretch">
+                <text class="w-1/4 p-2 bg-white/10">A quarter</text>
+                <text class="flex-1 p-2 bg-white/10 text-center">What is left</text>
+                <text class="p-2 border text-right">Its own size</text>
+            </row>
+            <text class="truncate text-grey">Words that are too long for one line can end in dots, as these do.</text>
+
+        @case (Page::Lists)
+            <x-card title="A list that scrolls">
+                <column class="h-[204] overflow-y-auto">
+                    @forelse (self.names.iter() as name)
+                        <button class="justify-start" @press="log!('chose')">{{ name }}</button>
+                    @empty
+                        <text class="p-5 text-grey">There is nothing here yet.</text>
+                    @endforelse
+                </column>
+            </x-card>
+            <button @press="self.add_name()">Add a row</button>
+    @endmatch
+</column>

@@ -1,0 +1,14 @@
+[package]
+name = "elements"
+description = "Every element that a view can have, on four pages."
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+kit.workspace = true
+
+[build-dependencies]
+kit-build.workspace = true
+
+[lints]
+workspace = true

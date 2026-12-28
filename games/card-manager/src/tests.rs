@@ -1,6 +1,6 @@
 use super::*;
 use kit::testing::*;
-use rules::{copy_trouble, first_row, in_order};
+use rules::{copy_trouble, in_order};
 
 const FERRY: (&str, &str, u32, &str) = ("DFERHB", "ferry", 3, "Night Ferry");
 const KITES: (&str, &str, u32, &str) = ("DKITHB", "kites", 1, "Paper Kites");
@@ -154,13 +154,6 @@ it!("sorts the files by title, or by name when there is none", {
     card.files[0].title = "Zebra".to_string();
     let names: Vec<_> = in_order(card).files.into_iter().map(|file| file.name).collect();
     expect(names).to_be(vec!["c", "b"]);
-});
-
-it!("scrolls a long list, and stops at both ends", {
-    expect(first_row(0, 20, 8)).to_be(0);
-    expect(first_row(10, 20, 8)).to_be(6);
-    expect(first_row(19, 20, 8)).to_be(12);
-    expect(first_row(2, 3, 8)).to_be(0);
 });
 
 it!("goes from the first file to the last one", {

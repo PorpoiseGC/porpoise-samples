@@ -1,0 +1,40 @@
+{{-- What is on the card in one slot. --}}
+<column class="px-[30] pt-[28] pb-6 gap-2">
+    <row class="px-[10] gap-10 h-10">
+        <x-tab :slot="Slot::A" :shown="self.slot" />
+        <x-tab :slot="Slot::B" :shown="self.slot" />
+        <space class="flex-1" />
+        @if (let Some(Ok(card)) = self.answer(self.slot))
+            {{ card.free }} of {{ card.blocks }} blocks free
+        @endif
+    </row>
+
+    @match (self.answer(self.slot))
+        @case (None)
+            <x-message>Reading the card...</x-message>
+        @case (Some(Err(problem)))
+            <x-message>{{ explain(*problem) }}</x-message>
+        @case (Some(Ok(card)) if card.files.is_empty())
+            <x-message>This card is empty</x-message>
+        @case (Some(Ok(card)))
+            <column class="flex-1 overflow-y-auto">
+                @foreach (card.files.iter().enumerate() as (number, file))
+                    <button class="h-8 pl-[10] pr-[26] focus:bg-(SHADE)"
+                        :autofocus="number == self.first" @press="self.open_menu(number)">
+                        <text class="flex-1 text-left truncate">{{ title_of(file) }}</text>
+                        {{ file.blocks }}
+                    </button>
+                @endforeach
+            </column>
+            <x-details :file="&card.files[chosen.min(card.files.len() - 1)]" />
+    @endmatch
+
+    @match (&self.notice)
+        @case (Notice::Nothing)
+            <text class="text-center text-grey">A  choose    L R  other slot    X  read again</text>
+        @case (Notice::Good(words))
+            <text class="text-center text-green">{{ words }}</text>
+        @case (Notice::Bad(words))
+            <text class="text-center text-orange">{{ words }}</text>
+    @endmatch
+</column>
