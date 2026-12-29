@@ -58,7 +58,7 @@ if is_folder(name) {
 
 ## Try this
 
-- Change the colours of the bars: `BLUE.mix(PINK, …)` in `src/player.rs`.
+- Change the colors of the bars: `BLUE.mix(PINK, …)` in `src/player.rs`.
 - Jump further: `JUMP` in the same file.
 
 ## What is not checked

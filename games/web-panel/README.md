@@ -24,30 +24,30 @@ The TV shows the address to open. Your phone must be in the same network.
 **Ask once in each update whether somebody came.** There is nothing to wait for and nothing that runs beside the game.
 
 ```rust
-if let Some(visit) = self.site.visit() {
-    self.answer(visit);
+if let Some(request) = self.site.next_request() {
+    self.answer(request);
 }
 ```
 
 **The address decides what happens.** The buttons on the page ask for `/lamp` and `/message`. After each, the browser goes back to the page.
 
 ```rust
-match visit.path.as_str() {
-    "/" => visit.show(&page::main_page(self)),
-    "/state" => visit.answer("text/plain", page::state(self).as_bytes()),
+match request.path.as_str() {
+    "/" => request.send_html(&page::main_page(self)),
+    "/state" => request.respond("text/plain", page::state(self).as_bytes()),
     "/lamp" => {
-        self.switch_lamp(&visit.field("colour").unwrap_or_default());
-        visit.go_to("/");
+        self.switch_lamp(&request.field("color").unwrap_or_default());
+        request.redirect("/");
     }
 ```
 
-**The page is a file.** [`assets/page.html`](assets/page.html) has places such as `{lamp}`, and the program fills them in. A message from a visitor goes through `html_words` first, so that nobody can send a piece of a page. It is filled in last, so that nothing in it is taken for such a place.
+**The page is a file.** [`assets/page.html`](assets/page.html) has places such as `{lamp}`, and the program fills them in. A message from a visitor goes through `escape_html` first, so that nobody can send a piece of a page. It is filled in last, so that nothing in it is taken for such a place.
 
 ```rust
 PAGE.replace("{buttons}", &lamp_buttons())
     .replace("{lamp}", LAMPS[panel.lamp].0)
     .replace("{reply}", REPLIES[panel.reply])
-    .replace("{message}", &html_words(&panel.message))
+    .replace("{message}", &escape_html(&panel.message))
 ```
 
 **It stays up to date by itself.** The page asks for `/state` once a second, which is three lines of plain text.
@@ -58,7 +58,7 @@ A test can visit the page, send a form and read the answer, all without a networ
 
 ## Try this
 
-- Add a colour to `LAMPS`, and make its number one larger. The page gets a button for it by itself.
+- Add a color to `LAMPS`, and make its number one larger. The page gets a button for it by itself.
 - Change the page in `assets/page.html`.
 - Add an answer to `REPLIES`, in the same way.
 

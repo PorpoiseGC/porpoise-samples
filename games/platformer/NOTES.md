@@ -1,6 +1,6 @@
 # Coin Run (`platformer`)
 
-One level, 120 squares wide and 15 high, drawn as text in `assets/level.txt`. Run, jump, take coins, keep away from spikes and pits, touch the grey flag to come back there, reach the golden flag. The best time stays on the memory card.
+One level, 120 squares wide and 15 high, drawn as text in `assets/level.txt`. Run, jump, take coins, keep away from spikes and pits, touch the gray flag to come back there, reach the golden flag. The best time stays on the memory card.
 
 - **Size:** about 580 lines without tests, 227 lines of tests. Release: 872 KB, 110 memory card blocks. About 280 KB of that is sound.
 - **Files:** `hero.rs` moves the hero and draws nothing, `level.rs` knows the letters, `play.rs` joins them, `screens.rs` has the other screens. `art.py` makes the pictures and sounds.
@@ -8,7 +8,7 @@ One level, 120 squares wide and 15 high, drawn as text in `assets/level.txt`. Ru
 
 ## Pleasant
 
-- `Grid::from_text`, `on_screen` and `slide` are nearly the whole engine. `slide` returns what was touched, so standing on the ground was one line.
+- `Grid::from_text`, `cells_on_screen` and `move_and_slide` are nearly the whole engine. `move_and_slide` returns what was touched, so standing on the ground was one line.
 - All rules run on the Mac in under a second. A test with a simple robot found places in the level that could not be passed. The script in Dolphin found one more: a full jump over the last hill ended on spikes.
 - `scroll` made far hills, the level and the words on top three short blocks.
 
@@ -22,7 +22,7 @@ In Porpoise since: `level.touching(…)`, and `hear_music(TUNE)` in tests.
 
 ## Good to know
 
-`background` stays when the scene changes, while `ink`, `font` and `scroll` start again.
+`background` stays when the scene changes, while `text_color`, `font` and `scroll` start again.
 
 ## Not checked
 

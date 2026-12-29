@@ -12,7 +12,7 @@ pub const MOST_LIVES: i32 = 5;
 const SAFE: u32 = 70; // updates after a hit in which nothing else hurts
 
 pub struct Player {
-    pub at: Point,
+    pub at: Vec2,
     /// Degrees to the right of straight up on the map.
     pub look: f32,
     /// What is left of a quarter turn, in degrees.
@@ -26,29 +26,29 @@ pub struct Player {
 }
 
 impl Player {
-    pub fn new(at: Point) -> Player {
+    pub fn new(at: Vec2) -> Player {
         Player { at, look: 0.0, turning: 0.0, lives: 3, crystals: 12, has_key: false, safe: 0, walked: 0.0 }
     }
 
     /// Straight ahead, one long.
-    pub fn ahead(&self) -> Point {
-        point(0, -1).turned(self.look)
+    pub fn ahead(&self) -> Vec2 {
+        vec2(0, -1).rotated(self.look)
     }
 
     pub fn update(&mut self, level: &Level) {
         self.safe = self.safe.saturating_sub(1);
         self.turn();
         let before = self.at;
-        level.walk(&mut self.at, stick().turned(self.look) * WALK, SHOULDERS);
+        level.walk(&mut self.at, stick().rotated(self.look) * WALK, SHOULDERS);
         self.walked += (self.at - before).length();
     }
 
     /// The C-stick turns freely, and the D-pad by a quarter.
     fn turn(&mut self) {
         if self.turning == 0.0 {
-            self.turning = QUARTER * (pressed(RIGHT) as i32 - pressed(LEFT) as i32) as f32;
+            self.turning = QUARTER * (just_pressed(RIGHT) as i32 - just_pressed(LEFT) as i32) as f32;
         }
-        let left = self.turning.towards(0, QUARTER_TURN);
+        let left = self.turning.move_towards(0, QUARTER_TURN);
         self.look += self.turning - left + c_stick().x * TURN;
         self.turning = left;
     }
@@ -69,8 +69,8 @@ impl Player {
     }
 
     pub fn camera(&self) -> Camera {
-        let eye = place(self.at.x, EYE, self.at.y);
+        let eye = vec3(self.at.x, EYE, self.at.y);
         let ahead = self.ahead();
-        Camera::new(eye, eye + place(ahead.x, 0, ahead.y)).angle(58.0)
+        Camera::new(eye, eye + vec3(ahead.x, 0, ahead.y)).fov(58.0)
     }
 }

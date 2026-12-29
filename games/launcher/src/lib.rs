@@ -13,7 +13,7 @@ use sample::{Sample, read_list};
 assets!();
 scenes!(Launcher, Leaving);
 
-const VIOLET: Colour = rgb(179, 169, 255); // Porpoise's own colour
+const VIOLET: Color = rgb(179, 169, 255); // Porpoise's own color
 const TOP: i32 = 104;
 const RIGHT: i32 = 318;
 const ROWS: usize = 9;
@@ -21,7 +21,7 @@ const UNTIL_BRIGHT: u32 = 20; // updates that the new screen needs to fade in
 const NO_PROGRAMS: &str = "There are no programs on this disc. porpoise samples makes one that has them.";
 
 struct Launcher {
-    list: Reading,
+    list: Pending,
     samples: Vec<Sample>,
     chosen: usize,
     /// What to say while there is no list.
@@ -63,7 +63,7 @@ impl Scene for Launcher {
     fn menu(&mut self, menu: &mut Menu) {
         menu.top(TOP);
         menu.column(28, 270);
-        menu.show(ROWS);
+        menu.visible_rows(ROWS);
         menu.sounds(STEP, STEP);
         menu.start_at(self.chosen);
         for sample in &self.samples {
@@ -75,9 +75,9 @@ impl Scene for Launcher {
     }
 
     fn draw(&self) {
-        draw(PORPOISE, point(70, 60));
+        draw(PORPOISE, vec2(70, 60));
         font(&BIG);
-        ink(ACCENT);
+        text_color(ACCENT);
         center_at!(348, 24, "Made with Porpoise");
         font(&SMALL);
         let Some(sample) = self.samples.get(self.chosen) else {
@@ -85,7 +85,7 @@ impl Scene for Launcher {
             return;
         };
         sample.draw(RIGHT, TOP);
-        ink(GREY);
+        text_color(GRAY);
         text!(48, 424, "{} of {}", self.chosen + 1, self.samples.len());
         right!(612, 424, "Hold START and Z to come back");
     }

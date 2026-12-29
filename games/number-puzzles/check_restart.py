@@ -16,17 +16,17 @@ SETTINGS = {'SlotA': '8', 'GCIFolderAPath': CARD, 'GCIFolderAPathOverride': CARD
 
 
 def start_a_puzzle(dolphin):
-    dolphin.play_for(1)
+    dolphin.wait_seconds(1)
     dolphin.press('A')
     dolphin.press('A')
     dolphin.press('START')      # the menu saves at once
     dolphin.until('the save', lambda: list(CARD.glob('*.gci')), 20)
-    dolphin.play_for(2)
+    dolphin.wait_seconds(2)
     dolphin.shot('before')
 
 
 def look_again(dolphin):
-    dolphin.play_for(1)
+    dolphin.wait_seconds(1)
     dolphin.shot('list')
     dolphin.press('A')
     dolphin.shot('after')

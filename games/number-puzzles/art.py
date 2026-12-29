@@ -10,8 +10,8 @@ HEART = ('.#.#.', '#####', '#####', '.###.', '..#..')
 icon = Canvas(32).box(0, 0, 32, 32, '#181c30', round=4)
 for row, line in enumerate(HEART):
     for column, square in enumerate(line):
-        colour = '#ffe066' if square == '#' else '#2e3454'
-        icon.box(3.5 + column * 5, 3.5 + row * 5, 4, 4, colour)
+        color = '#ffe066' if square == '#' else '#2e3454'
+        icon.box(3.5 + column * 5, 3.5 + row * 5, 4, 4, color)
 icon.save(ASSETS / 'icon.png')      # icon.png is what the console shows for the save
 
 tone(ASSETS / 'fill.wav', .07, 620, loud=.35)

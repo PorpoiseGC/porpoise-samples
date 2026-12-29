@@ -117,11 +117,11 @@ it!("measures how loud it is, at the right place", {
     loudness.add(&[[0; 2]; 1024]);
     loudness.add(&[[16_384; 2]; 1024]);
     expect(loudness.before(2048, 0)).to_be(0.0);
-    expect(loudness.before(3072, 0)).to_be_near(0.5);
+    expect(loudness.before(3072, 0)).to_be_close_to(0.5);
     expect(loudness.before(3072, 1)).to_be(0.0);
     expect(loudness.before(3072, 9)).to_be(0.0); // before the first one that is known
     loudness.forget_before(3072, 0);
-    expect(loudness.before(3072, 0)).to_be_near(0.5);
+    expect(loudness.before(3072, 0)).to_be_close_to(0.5);
 });
 
 it!("lists folders first and leaves other files out", {
@@ -167,7 +167,7 @@ it!("sends every sample to the sound chip, in order", {
     play_file(&song(&samples));
     wait(updates_for(samples.len()));
     expect(heard() == samples).to_be(true);
-    expect(scene()).to_be("Folder"); // it was the last song
+    expect(scene_name()).to_be("Folder"); // it was the last song
 });
 
 it!("plays a file that is shorter than it says", {
@@ -178,7 +178,7 @@ it!("plays a file that is shorter than it says", {
     play_file(&bytes);
     wait(updates_for(50_000));
     expect(heard() == samples[..50_000]).to_be(true);
-    expect(scene()).to_be("Folder");
+    expect(scene_name()).to_be("Folder");
 });
 
 it!("pauses, and goes on where it was", {
@@ -202,10 +202,10 @@ it!("jumps ahead and back, and never past the ends", {
     play_file(&song(&second_of_each));
     wait(20);
     see("0:30");
-    expect(*heard().last().unwrap()).to_be_below(5);
+    expect(*heard().last().unwrap()).to_be_less_than(5);
     press(RIGHT);
     wait(60);
-    expect(*heard().last().unwrap()).to_be_above(10);
+    expect(*heard().last().unwrap()).to_be_greater_than(10);
     see("0:11");
     press(LEFT);
     press(LEFT);
@@ -214,7 +214,7 @@ it!("jumps ahead and back, and never past the ends", {
         press(RIGHT);
     }
     wait(20);
-    expect(scene()).to_be("Folder"); // past the end is the end
+    expect(scene_name()).to_be("Folder"); // past the end is the end
 });
 
 it!("goes to the next song by itself, and by a button", {
@@ -266,15 +266,15 @@ it!("plays a song from a real SD card", in_dolphin, {
     start(Folder::default());
     wait(1);
     see("Hello");
-    looks_like("the songs on the card");
+    matches_screenshot("the songs on the card");
 
-    step("Down to the first song");
+    caption("Down to the first song");
     for _ in 0..5 {
         press(DOWN);
     }
-    step("It plays");
+    caption("It plays");
     press(A);
     wait(30);
-    expect(scene()).to_be("Player");
+    expect(scene_name()).to_be("Player");
     see("Hello");
 });

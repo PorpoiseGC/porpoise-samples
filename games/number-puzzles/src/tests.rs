@@ -8,7 +8,7 @@ const HEART: [&str; 5] = [".#.#.", "#####", "#####", ".###.", "..#.."];
 const LONG_ENOUGH: u32 = 130; // updates until a board is saved by itself
 
 fn board() -> &'static Board {
-    &the::<Play>().board
+    &current_scene::<Play>().board
 }
 
 /// Fills the heart as a player would, from the top left corner.
@@ -83,10 +83,10 @@ it!("has puzzles that fit on the screen", {
     let puzzles = puzzle::all();
     expect(puzzles.len()).to_be(6);
     for puzzle in &puzzles {
-        expect(puzzle.width()).to_be_below(11);
-        expect(puzzle.height()).to_be_below(11);
+        expect(puzzle.width()).to_be_less_than(11);
+        expect(puzzle.height()).to_be_less_than(11);
         for clue in puzzle.rows.iter().chain(&puzzle.columns) {
-            expect(clue.len()).to_be_below(6);
+            expect(clue.len()).to_be_less_than(6);
         }
     }
 });
@@ -189,7 +189,7 @@ it!("goes round at the edges", {
     start(Play::new(0));
     press(LEFT);
     press(UP);
-    expect((the::<Play>().x, the::<Play>().y)).to_be((4, 4));
+    expect((current_scene::<Play>().x, current_scene::<Play>().y)).to_be((4, 4));
 });
 
 it!("knows which lines are done", {
@@ -231,7 +231,7 @@ it!("does nothing with the press that opened the puzzle", {
     start_on_list();
     hold(A);
     wait(10);
-    expect(scene()).to_be("Play");
+    expect(scene_name()).to_be("Play");
     expect(board().is_empty()).to_be(true);
 });
 
@@ -250,7 +250,7 @@ it!("empties the board when asked", {
     press(START);
     press(DOWN);
     press(A);
-    expect(scene()).to_be("Play");
+    expect(scene_name()).to_be("Play");
     expect(board().is_empty()).to_be(true);
     wait(5);
     restart(Title::default);
@@ -259,7 +259,7 @@ it!("empties the board when asked", {
 
 it!("can be played without a memory card", {
     start(Play::new(0));
-    with_card(Card::Missing);
+    with_card(CardStatus::Missing);
     solve_heart();
     see("Solved!");
     see("No memory card");

@@ -1,11 +1,11 @@
 """The screens must look like the approved pictures."""
-ARGS = {'still': '150', 'seed': '1'}
+ARGS = {'pause_after': '150', 'seed': '1'}
 
 
 def flow(gc):
-    gc.look('title')
-    gc.tap('A'); gc.look('making the world')
-    gc.lean(1, 0); gc.look('in the world')
-    gc.lean(.5, 0, 'C'); gc.look('turned')
-    gc.lean(0, -1, 'C'); gc.pull('R'); gc.look('a hole')
-    gc.tap('START'); gc.look('pause')
+    gc.match_screenshot('title')
+    gc.tap('A'); gc.match_screenshot('making the world')
+    gc.tilt_stick(1, 0); gc.match_screenshot('in the world')
+    gc.tilt_stick(.5, 0, 'C'); gc.match_screenshot('turned')
+    gc.tilt_stick(0, -1, 'C'); gc.pull_trigger('R'); gc.match_screenshot('a hole')
+    gc.tap('START'); gc.match_screenshot('pause')

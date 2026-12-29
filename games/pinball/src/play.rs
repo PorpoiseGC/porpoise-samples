@@ -39,7 +39,7 @@ pub struct Play {
     /// Balls that the storm still brings, and updates until the next one.
     storm_balls: u32,
     next_storm_ball: u32,
-    pub sparks: Sparks,
+    pub sparks: Particles,
     pub words: (&'static str, u32),
 }
 
@@ -65,7 +65,7 @@ impl Play {
             tilted: false,
             storm_balls: 0,
             next_storm_ball: 0,
-            sparks: Sparks::new(SPARK).pull(0.05),
+            sparks: Particles::new(SPARK).gravity(0.05),
             words: ("", 0),
         }
     }
@@ -106,8 +106,8 @@ impl Play {
     /// B pushes the table up, left and right push it to the side. Whoever does it too often loses the ball.
     fn nudge(&mut self) {
         self.pushed = self.pushed.saturating_sub(1);
-        let push = [(B, point(0, -NUDGE)), (LEFT, point(-NUDGE, 0)), (RIGHT, point(NUDGE, 0))];
-        let Some((_, push)) = push.into_iter().find(|(button, _)| pressed(*button)) else { return };
+        let push = [(B, vec2(0, -NUDGE)), (LEFT, vec2(-NUDGE, 0)), (RIGHT, vec2(NUDGE, 0))];
+        let Some((_, push)) = push.into_iter().find(|(button, _)| just_pressed(*button)) else { return };
         if self.tilted || self.physics.waits() {
             return;
         }
@@ -130,7 +130,7 @@ impl Play {
         }
     }
 
-    pub fn touch(&mut self, part: Part, at: Point) {
+    pub fn touch(&mut self, part: Part, at: Vec2) {
         if self.tilted || !self.lights.touch(part) {
             return;
         }
@@ -239,7 +239,7 @@ impl Play {
 
 impl Scene for Play {
     fn update(&mut self) {
-        if pressed(START) {
+        if just_pressed(START) {
             open(Pause);
         }
         self.words.1 = self.words.1.saturating_sub(1);

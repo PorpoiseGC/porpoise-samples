@@ -36,13 +36,13 @@ porpoise dev maze-shooter
 **You walk where you look.** The stick is turned by the direction of your eyes, and `walk` stops at walls and slides along them.
 
 ```rust
-level.walk(&mut self.at, stick().turned(self.look) * WALK, SHOULDERS);
+level.walk(&mut self.at, stick().rotated(self.look) * WALK, SHOULDERS);
 ```
 
-**Creatures are flat pictures.** A slime has two pictures and always faces you. `standing` puts such a picture into the world, where fog and walls hide it like everything else.
+**Creatures are flat pictures.** A slime has two pictures and always faces you. `billboard` puts such a picture into the world, where fog and walls hide it like everything else.
 
 ```rust
-draw(picture.tint(colour).standing(2.0), self.foot());
+draw(picture.tint(color).billboard(2.0), self.foot());
 ```
 
 **Aiming is a little generous.** Something far away is harder to hit, so a shot gets wider with each step. A wall in front still stops it, because `nearest` starts at the wall.
@@ -54,7 +54,7 @@ if ahead > 0.0 && ahead < nearest && aside < WIDE + ahead * AIM_HELP {
 }
 ```
 
-**Fog is a part of the camera.** `fog(6.0, 44.0, DARK)` says where things begin to fade, where they are gone, and in which colour.
+**Fog is a part of the camera.** `fog(6.0, 44.0, DARK)` says where things begin to fade, where they are gone, and in which color.
 
 ## How it is tested
 

@@ -88,7 +88,7 @@ fn on_the_last_ball(score: i32) -> Play {
     play.balls = 1;
     play.since_launch = LONG_AFTER_LAUNCH;
     play.rules.score = score;
-    play.physics.put_ball(point(309, 468));
+    play.physics.put_ball(vec2(309, 468));
     play
 }
 
@@ -97,7 +97,7 @@ it!("starts on the title and plays when A is pressed", {
     see("STORM HARBOUR");
     press(A);
     wait(40);
-    expect(scene()).to_be("Play");
+    expect(scene_name()).to_be("Play");
     see("Hold A,");
 });
 
@@ -121,8 +121,8 @@ it!("lifts a flipper with each shoulder button", {
     start(Play::default());
     pull_triggers(1, 0);
     wait(10);
-    expect(the::<Play>().physics.angle(0)).to_be_near(-28);
-    expect(the::<Play>().physics.angle(1)).to_be_near(152);
+    expect(current_scene::<Play>().physics.angle(0)).to_be_close_to(-28);
+    expect(current_scene::<Play>().physics.angle(1)).to_be_close_to(152);
     hear(FLIP);
 });
 
@@ -148,8 +148,8 @@ it!("lets a player reach every part, and never lets a ball out", {
 it!("takes a fast ball over the bridge, and lets a slow one roll back", {
     for (speed, goes_across) in [(7.5, true), (3.0, false)] {
         let mut physics = physics();
-        physics.put_ball(own_table().bridge[0] + point(0, 18));
-        physics.give_speed(0, point(0, -speed));
+        physics.put_ball(own_table().bridge[0] + vec2(0, 18));
+        physics.give_speed(0, vec2(0, -speed));
         let touched = roll(&mut physics, 150);
         expect(touched.contains(&Part::Bridge)).to_be(goes_across);
         expect(physics.balls[0].is_on_bridge()).to_be(false);
@@ -159,7 +159,7 @@ it!("takes a fast ball over the bridge, and lets a slow one roll back", {
 it!("keeps a ball in the harbour for a moment, and lets it go again", {
     let mut physics = physics();
     let harbour = own_table().harbour;
-    physics.put_ball(harbour + point(0, -6));
+    physics.put_ball(harbour + vec2(0, -6));
     expect(roll(&mut physics, 5)).to_be(vec![Part::Harbour]);
     expect(physics.balls[0].at).to_be(harbour);
     roll(&mut physics, 100);
@@ -169,18 +169,18 @@ it!("keeps a ball in the harbour for a moment, and lets it go again", {
 it!("touches a bumper and is thrown back", {
     let mut physics = physics();
     let bumper = own_table().bumpers[0];
-    physics.put_ball(bumper + point(3, -50));
+    physics.put_ball(bumper + vec2(3, -50));
     let touched = roll(&mut physics, 40);
     expect(touched.contains(&Part::Bumper(0))).to_be(true);
-    expect(physics.balls[0].at.y).to_be_below(bumper.y - BALL_RADIUS);
+    expect(physics.balls[0].at.y).to_be_less_than(bumper.y - BALL_RADIUS);
 });
 
 it!("gives points once for one touch", {
     let mut play = Play::default();
-    play.touch(Part::Bumper(1), point(0, 0));
-    play.touch(Part::Bumper(1), point(0, 0));
+    play.touch(Part::Bumper(1), vec2(0, 0));
+    play.touch(Part::Bumper(1), vec2(0, 0));
     expect(play.rules.score).to_be(100);
-    play.touch(Part::Wall, point(0, 0));
+    play.touch(Part::Wall, vec2(0, 0));
     expect(play.rules.score).to_be(100);
 });
 
@@ -232,34 +232,34 @@ it!("brings two more balls with the storm, and ends it with the last but one", {
     play.rules.ships = SHIPS - 1;
     play.rules.touch(Part::Harbour);
     play.rules.left = 1;
-    play.physics.put_ball(point(309, 120));
-    play.touch(Part::Bridge, point(0, 0));
+    play.physics.put_ball(vec2(309, 120));
+    play.touch(Part::Bridge, vec2(0, 0));
     start(play);
     see("STORM!");
     wait(170);
-    let play = the::<Play>();
-    expect(play.physics.balls.len()).to_be_above(1);
+    let play = current_scene::<Play>();
+    expect(play.physics.balls.len()).to_be_greater_than(1);
     let updates = (0..60 * 60).find(|_| {
         wait(1);
-        !the::<Play>().rules.storm
+        !current_scene::<Play>().rules.storm
     });
     expect(updates.is_some()).to_be(true);
 });
 
 it!("throws the ball back once on the left side", {
     let mut play = Play::default();
-    play.physics.put_ball(point(164, 400));
+    play.physics.put_ball(vec2(164, 400));
     play.since_launch = LONG_AFTER_LAUNCH;
     start(play);
     wait(25);
     see("Saved!");
-    expect(the::<Play>().physics.balls[0].at.y).to_be_below(420);
-    expect(the::<Play>().rules.left_is_safe).to_be(false);
+    expect(current_scene::<Play>().physics.balls[0].at.y).to_be_less_than(420);
+    expect(current_scene::<Play>().rules.left_is_safe).to_be(false);
 });
 
 it!("tilts when the table is pushed too often", {
     let mut play = Play::default();
-    play.physics.put_ball(point(309, 90));
+    play.physics.put_ball(vec2(309, 90));
     start(play);
     press(B);
     see("Counts");
@@ -269,34 +269,34 @@ it!("tilts when the table is pushed too often", {
     see("TILT");
     pull_triggers(1, 1);
     wait(5);
-    expect(the::<Play>().physics.angle(0)).to_be_near(28);
+    expect(current_scene::<Play>().physics.angle(0)).to_be_close_to(28);
 });
 
 it!("gives a ball back once that is lost right after its launch, and only then", {
     let mut play = Play::default();
-    play.physics.put_ball(point(309, 468));
+    play.physics.put_ball(vec2(309, 468));
     start(play);
     wait(30);
     see("Have it back");
-    expect(the::<Play>().balls).to_be(3);
+    expect(current_scene::<Play>().balls).to_be(3);
     wait(30);
     hold(A);
     wait(40);
     release(A);
     for _ in 0..60 * 30 {
         wait(1);
-        if the::<Play>().balls < 3 {
+        if current_scene::<Play>().balls < 3 {
             break;
         }
     }
-    expect(the::<Play>().balls).to_be(2); // nobody flipped, and it came back only once
+    expect(current_scene::<Play>().balls).to_be(2); // nobody flipped, and it came back only once
 
     let mut play = Play::default();
     play.since_launch = LONG_AFTER_LAUNCH;
-    play.physics.put_ball(point(309, 468));
+    play.physics.put_ball(vec2(309, 468));
     start(play);
     wait(60);
-    expect(the::<Play>().balls).to_be(2);
+    expect(current_scene::<Play>().balls).to_be(2);
     see("Ball lost");
 });
 
@@ -312,7 +312,7 @@ it!("ends after the last ball and keeps the best score", {
 
 it!("says when nothing can be kept", {
     start(Over { score: 10 });
-    with_card(Card::Missing);
+    with_card(CardStatus::Missing);
     wait(5);
     see("No memory card");
 });
@@ -323,7 +323,7 @@ it!("uses a table from the card, and says what is wrong with it", {
     wait(5);
     press(A);
     wait(40);
-    expect(the::<Play>().table.bumpers[2].y).to_be(210.0);
+    expect(current_scene::<Play>().table.bumpers[2].y).to_be(210.0);
 
     with_file("storm-harbour/layout.txt", b"wall 1,2 3,4\nwhale 5,6\n");
     start(Title::default());
@@ -333,7 +333,7 @@ it!("uses a table from the card, and says what is wrong with it", {
 
 it!("loses a ball below the flippers", {
     let mut physics = physics();
-    physics.put_ball(point(309, DRAIN - 4.0));
+    physics.put_ball(vec2(309, DRAIN - 4.0));
     roll(&mut physics, 30);
     expect(physics.take_lost_balls()).to_be(1);
     expect(physics.balls.is_empty()).to_be(true);

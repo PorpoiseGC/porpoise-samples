@@ -19,11 +19,11 @@ def flow(gc):
 def play(gc):
     gc.until('an address', lambda: phone.network.address, 30)
     phone.ask('/')
-    gc.step('Visitors'); gc.play_for(1.5)
-    for colour in ('red', 'gold', 'green'):
-        phone.ask('/lamp', f'colour={colour}'); gc.play_for(1.2)
-    phone.ask('/message', 'words=Dinner+is+ready%21'); gc.play_for(2)
+    gc.step('Visitors'); gc.wait_seconds(1.5)
+    for color in ('red', 'gold', 'green'):
+        phone.ask('/lamp', f'color={color}'); gc.wait_seconds(1.2)
+    phone.ask('/message', 'words=Dinner+is+ready%21'); gc.wait_seconds(2)
     for _ in range(3):
-        gc.press('D_RIGHT'); gc.play_for(.5)
-    gc.press('A'); gc.play_for(2)
-    phone.ask('/message', 'words=OK%2C+but+then+it+is+cold.'); phone.ask('/lamp', 'colour=blue'); gc.play_for(2.5)
+        gc.press('D_RIGHT'); gc.wait_seconds(.5)
+    gc.press('A'); gc.wait_seconds(2)
+    phone.ask('/message', 'words=OK%2C+but+then+it+is+cold.'); phone.ask('/lamp', 'color=blue'); gc.wait_seconds(2.5)

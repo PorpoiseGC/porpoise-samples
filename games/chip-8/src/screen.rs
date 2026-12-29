@@ -4,17 +4,17 @@ use porpoise::prelude::*;
 
 const DOT: f32 = 9.0; // pixels on the TV
 const FADE: u8 = 40; // of 255, in each update
-const DARK: Colour = rgb(16, 28, 34);
-const BRIGHT: Colour = rgb(140, 240, 190);
+const DARK: Color = rgb(16, 28, 34);
+const BRIGHT: Color = rgb(140, 240, 190);
 
 pub struct Screen {
-    picture: Picture,
+    picture: Canvas,
     light: [u8; WIDTH * HEIGHT],
 }
 
 impl Default for Screen {
     fn default() -> Screen {
-        let mut picture = Picture::new(WIDTH as u16, HEIGHT as u16).sharp();
+        let mut picture = Canvas::new(WIDTH as u16, HEIGHT as u16).sharp();
         picture.fill(DARK);
         Screen { picture, light: [0; WIDTH * HEIGHT] }
     }
@@ -33,10 +33,10 @@ impl Screen {
         }
     }
 
-    pub fn draw(&self, middle: Point) {
+    pub fn draw(&self, middle: Vec2) {
         let (width, height) = (WIDTH as f32 * DOT, HEIGHT as f32 * DOT);
-        let corner = middle - point(width / 2.0, height / 2.0);
-        rectangle(corner.x - 6.0, corner.y - 6.0, width + 12.0, height + 12.0, GREY.fade(0.4));
+        let corner = middle - vec2(width / 2.0, height / 2.0);
+        rectangle(corner.x - 6.0, corner.y - 6.0, width + 12.0, height + 12.0, GRAY.fade(0.4));
         draw(self.picture.image().scale(DOT), middle);
     }
 }

@@ -8,17 +8,17 @@ Walk through a cellar in first person, shoot slimes and bats, find the key, open
 
 ## Pleasant
 
-- `self.at += stick().turned(self.look) * WALK` is all it takes to walk where you look.
-- `Grid::from_text`, `Grid::slide` and `Mesh::face_with` did most of the work. `slide` was made for a screen seen from the side, and works just as well for a map seen from above.
+- `self.at += stick().rotated(self.look) * WALK` is all it takes to walk where you look.
+- `Grid::from_text`, `Grid::move_and_slide` and `MeshBuilder::face_with_image` did most of the work. `move_and_slide` was made for a screen seen from the side, and works just as well for a map seen from above.
 - Standing pictures and models share fog and depth without a word about it.
-- `see`, `hear` and `the::<Play>()` make tests short. The flow played the whole game on the second try, because presses last a number of frames.
+- `see`, `hear` and `current_scene::<Play>()` make tests short. The flow played the whole game on the second try, because presses last a number of frames.
 - `perf` showed at once that a search through the level ran in every picture.
 
 ## Awkward, with the line I wish for
 
-In Porpoise since: `level.first_hit(…)` for looks and shots, `push_c_stick`, `Point::dot`, `gc.see` and `gc.wait_scene` in flows, and a test that never ends is stopped after two minutes.
+In Porpoise since: `level.raycast(…)` for looks and shots, `push_c_stick`, `Vec2::dot`, `gc.see` and `gc.wait_scene` in flows, and a test that never ends is stopped after two minutes.
 
-- **`slide` changes two things through `&mut`.** `level.walk(&mut self.at, self.step(), …)` does not compile when the step also reads `self.at`. Wish: `let (at, touch) = level.slide(at, step, half, SQUARE, solid)`.
+- **`move_and_slide` changes two things through `&mut`.** `level.walk(&mut self.at, self.step(), …)` does not compile when the step also reads `self.at`. Wish: `let (at, touch) = level.move_and_slide(at, step, half, SQUARE, solid)`.
 
 ## Good to know
 

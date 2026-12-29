@@ -28,7 +28,7 @@ fn in_a_flat_world() -> Play {
         play.chunks.work(&play.world);
     }
     play.ready = true;
-    play.walker = Walker::at(place(40.5, 1, 40.5));
+    play.walker = Walker::at(vec3(40.5, 1, 40.5));
     play.walker.tilt = -45.0;
     play
 }
@@ -44,12 +44,12 @@ it!("starts on the title, and makes a world a little at a time", {
 
     press(A);
     see("Making the world");
-    expect(the::<Play>().ready).to_be(false);
+    expect(current_scene::<Play>().ready).to_be(false);
 
     wait(world::WIDE as u32 * 2 + chunks::COUNT as u32);
-    expect(the::<Play>().ready).to_be(true);
+    expect(current_scene::<Play>().ready).to_be(true);
     hear(READY);
-    expect(the::<Play>().walker.foot.y).to_be_above(3);
+    expect(current_scene::<Play>().walker.foot.y).to_be_greater_than(3);
 });
 
 it!("makes noise that is smooth and stays between 0 and 1", {
@@ -57,7 +57,7 @@ it!("makes noise that is smooth and stays between 0 and 1", {
         let x = i as f32 * 0.05 - 10.0;
         let here = noise(x, 3.3, 42);
         expect((0.0..=1.0).contains(&here)).to_be(true);
-        expect((here - noise(x + 0.05, 3.3, 42)).abs()).to_be_below(0.1);
+        expect((here - noise(x + 0.05, 3.3, 42)).abs()).to_be_less_than(0.1);
     }
 });
 
@@ -96,21 +96,21 @@ it!("makes only the chunk again that changed", {
 
 it!("finds the block that somebody looks at, and the spot in front of it", {
     let world = flat_world();
-    let found = target(&world, place(5.5, 2.5, 5.5), place(0, -1, 0)).unwrap();
+    let found = target(&world, vec3(5.5, 2.5, 5.5), vec3(0, -1, 0)).unwrap();
     expect(found.block).to_be(spot(5, 0, 5));
     expect(found.before).to_be(spot(5, 1, 5));
 
-    expect(target(&world, place(5.5, 2.5, 5.5), place(0, 1, 0))).to_be(None);
-    expect(target(&world, place(5.5, 9.5, 5.5), place(0, -1, 0))).to_be(None);
+    expect(target(&world, vec3(5.5, 2.5, 5.5), vec3(0, 1, 0))).to_be(None);
+    expect(target(&world, vec3(5.5, 9.5, 5.5), vec3(0, -1, 0))).to_be(None);
 });
 
 it!("counts spots below zero the right way", {
-    expect(Spot::of(place(-0.5, 0.5, 1.5))).to_be(spot(-1, 0, 1));
+    expect(Spot::of(vec3(-0.5, 0.5, 1.5))).to_be(spot(-1, 0, 1));
 });
 
 it!("falls onto the ground and stays there", {
     let world = flat_world();
-    let mut walker = Walker::at(place(5.5, 4, 5.5));
+    let mut walker = Walker::at(vec3(5.5, 4, 5.5));
     for _ in 0..120 {
         walker.update(&world);
     }
@@ -134,35 +134,35 @@ it!("jumps onto one block, but not onto two", {
         wait(90);
         release(A);
         wait(40);
-        expect(the::<Play>().walker.foot.y).to_be(reached);
+        expect(current_scene::<Play>().walker.foot.y).to_be(reached);
     }
 });
 
 it!("cannot leave the world", {
     let mut play = in_a_flat_world();
-    play.walker.foot = place(1.5, 1, 1.5);
+    play.walker.foot = vec3(1.5, 1, 1.5);
     start(play);
     push_stick(-1, -1);
     wait(120);
-    expect(the::<Play>().walker.foot.x).to_be_above(0);
-    expect(the::<Play>().walker.foot.y).to_be(1.0);
+    expect(current_scene::<Play>().walker.foot.x).to_be_greater_than(0);
+    expect(current_scene::<Play>().walker.foot.y).to_be(1.0);
 });
 
 it!("digs with R and puts a block with L", {
     start(in_a_flat_world());
     wait(2);
-    let found = the::<Play>().target.unwrap();
+    let found = current_scene::<Play>().target.unwrap();
 
     pull_triggers(1, 0);
     wait(2);
-    expect(the::<Play>().world.get(found.before)).to_be(Some(Block::Grass));
+    expect(current_scene::<Play>().world.get(found.before)).to_be(Some(Block::Grass));
     hear(PUT);
 
     pull_triggers(0, 0);
     wait(2);
     pull_triggers(0, 1);
     wait(2);
-    expect(the::<Play>().world.get(found.before)).to_be(Some(Block::Air));
+    expect(current_scene::<Play>().world.get(found.before)).to_be(Some(Block::Air));
     hear(DIG);
 });
 
@@ -172,22 +172,22 @@ it!("puts no block into the one who walks", {
     start(play);
     pull_triggers(1, 0);
     wait(30);
-    expect(the::<Play>().world.changes.len()).to_be(0);
+    expect(current_scene::<Play>().world.changes.len()).to_be(0);
 });
 
 it!("chooses a block with the D-pad, round and round", {
     start(in_a_flat_world());
     press(LEFT);
-    expect(the::<Play>().chosen).to_be(7);
+    expect(current_scene::<Play>().chosen).to_be(7);
     press(RIGHT);
     press(RIGHT);
-    expect(the::<Play>().chosen).to_be(1);
+    expect(current_scene::<Play>().chosen).to_be(1);
 });
 
 it!("keeps the changes for the next time", {
     start(in_a_flat_world());
     wait(2);
-    let dug = the::<Play>().target.unwrap().block;
+    let dug = current_scene::<Play>().target.unwrap().block;
     pull_triggers(0, 1);
     wait(2);
     pull_triggers(0, 0);
@@ -199,13 +199,13 @@ it!("keeps the changes for the next time", {
     see("Go on in your world");
     press(A);
     wait(world::WIDE as u32 * 2 + chunks::COUNT as u32);
-    expect(the::<Play>().world.get(dug)).to_be(Some(Block::Air));
-    expect(the::<Play>().world.changes.len()).to_be(1);
+    expect(current_scene::<Play>().world.get(dug)).to_be(Some(Block::Air));
+    expect(current_scene::<Play>().world.changes.len()).to_be(1);
 });
 
 it!("says when nothing can be kept", {
     start(in_a_flat_world());
-    with_card(Card::Missing);
+    with_card(CardStatus::Missing);
     press(START);
     wait(5);
     see("No memory card");

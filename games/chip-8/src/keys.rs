@@ -20,7 +20,7 @@ pub fn keys_down() -> u16 {
     keys | stick_keys(stick())
 }
 
-fn stick_keys(stick: Point) -> u16 {
+fn stick_keys(stick: Vec2) -> u16 {
     let directions = [(-stick.y, 0x2), (-stick.x, 0x4), (stick.x, 0x6), (stick.y, 0x8)];
     directions.iter().filter(|(far, _)| *far > STICK_COUNTS).map(|(_, key)| 1 << key).sum()
 }

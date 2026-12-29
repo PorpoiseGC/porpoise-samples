@@ -6,7 +6,7 @@ from art import Canvas, tone
 
 ASSETS = HERE / 'assets'
 
-# White, because the program gives it its colour.
+# White, because the program gives it its color.
 Canvas(96).circle(48, 48, 46, '#ffffff').save(ASSETS / 'lamp.png')
 Canvas(96).circle(34, 32, 10, '#ffffffb0').save(ASSETS / 'shine.png')
 

@@ -11,30 +11,30 @@ const SPEED_UP: f32 = 40.0 / 3600.0;
 const SLOW_DOWN: f32 = 24.0 / 3600.0;
 
 pub struct Rock {
-    pub at: Place,
-    speed: Place,
+    pub at: Vec3,
+    speed: Vec3,
     pub placed: bool,
 }
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub enum Event {
-    Collected(Place),
+    Collected(Vec3),
     Hit,
     Won,
     Lost,
 }
 #[derive(Default)]
 pub struct Controls {
-    pub steer: Point,
+    pub steer: Vec2,
     pub safe: bool,
     pub take_crystal: bool,
     pub drop_rock: bool,
 }
 
 pub struct Game {
-    pub ship: Place,
-    speed: Place,
+    pub ship: Vec3,
+    speed: Vec3,
     pub heading: f32,
-    pub crystal: Place,
+    pub crystal: Vec3,
     pub rocks: Vec<Rock>,
     pub crystals: i32,
     pub score: i32,
@@ -43,10 +43,10 @@ pub struct Game {
     time: u32,
 }
 
-fn somewhere(size: f32, away_from: Place, gap: f32) -> Place {
+fn somewhere(size: f32, away_from: Vec3, gap: f32) -> Vec3 {
     let reach = FIELD - size;
     loop {
-        let at = place(random(-reach, reach), 0, random(-reach, reach));
+        let at = vec3(random(-reach, reach), 0, random(-reach, reach));
         if !at.near(away_from, gap) {
             return at;
         }
@@ -55,15 +55,15 @@ fn somewhere(size: f32, away_from: Place, gap: f32) -> Place {
 
 impl Game {
     pub fn new(difficulty: usize) -> Game {
-        random_seed(0x2F6E2B1);
-        let middle = Place::default();
+        set_random_seed(0x2F6E2B1);
+        let middle = Vec3::default();
         let pace = [2.0, 3.0, 4.0][difficulty] / 60.0;
         let rocks = (0..[24, 32, 40][difficulty])
             .map(|_| {
                 let way: f32 = random(0.0, 360.0);
                 Rock {
                     at: somewhere(ROCK, middle, 6.0),
-                    speed: place(way.cosine(), 0, way.sine()) * pace,
+                    speed: vec3(way.cos_degrees(), 0, way.sin_degrees()) * pace,
                     placed: false,
                 }
             })
@@ -109,10 +109,10 @@ impl Game {
         self.collect().or_else(|| self.crash(controls.safe))
     }
 
-    fn fly(&mut self, steer: Point) {
-        let wish = place(steer.x, 0, steer.y);
+    fn fly(&mut self, steer: Vec2) {
+        let wish = vec3(steer.x, 0, steer.y);
         let steering = wish.length() > 0.0;
-        self.speed = self.speed.towards(wish * TOP_SPEED, if steering { SPEED_UP } else { SLOW_DOWN });
+        self.speed = self.speed.move_towards(wish * TOP_SPEED, if steering { SPEED_UP } else { SLOW_DOWN });
         self.ship += self.speed;
         let reach = FIELD - SHIP;
         self.ship.x = self.ship.x.clamp(-reach, reach);

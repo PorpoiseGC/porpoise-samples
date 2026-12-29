@@ -19,7 +19,7 @@ pub fn spot(x: i32, y: i32, z: i32) -> Spot {
 
 impl Spot {
     /// The spot that a place in the world is in.
-    pub fn of(at: Place) -> Spot {
+    pub fn of(at: Vec3) -> Spot {
         spot(whole(at.x), whole(at.y), whole(at.z))
     }
 
@@ -27,8 +27,8 @@ impl Spot {
         spot(self.x + side.x, self.y + side.y, self.z + side.z)
     }
 
-    pub fn corner(self) -> Place {
-        place(self.x, self.y, self.z)
+    pub fn corner(self) -> Vec3 {
+        vec3(self.x, self.y, self.z)
     }
 
     pub fn times(self, by: i32) -> Spot {
@@ -103,14 +103,14 @@ impl World {
     }
 
     /// A place to begin: on open ground, as near to the middle as there is some.
-    pub fn start(&self) -> Place {
+    pub fn start(&self) -> Vec3 {
         let middle = WIDE / 2;
         let steps = (0..WIDE * WIDE).map(|step| (middle + step % 9 - 4, (middle + step / 9) % WIDE));
         let open = |(x, z): &(i32, i32)| {
             matches!(self.get(spot(*x, self.ground(*x, *z), *z)), Some(Block::Grass | Block::Sand))
         };
         let (x, z) = steps.into_iter().find(open).unwrap_or((middle, middle));
-        place(x, self.ground(x, z) + 1, z) + place(0.5, 0, 0.5)
+        vec3(x, self.ground(x, z) + 1, z) + vec3(0.5, 0, 0.5)
     }
 
     /// The height of the highest block in a column, or -1.

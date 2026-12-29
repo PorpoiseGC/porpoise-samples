@@ -58,23 +58,23 @@ def won(gc):
 
 
 def flow(gc):
-    gc.step('The title'); gc.play_for(1); gc.shot('title')
+    gc.step('The title'); gc.wait_seconds(1); gc.shot('title')
 
-    gc.step('Falling into a pit hurts'); gc.press('A'); gc.play_for(.5); gc.shot('start')
-    run(gc, {}, careful=False); gc.play_for(.3); gc.shot('hurt')
-    gc.play_for(1)
+    gc.step('Falling into a pit hurts'); gc.press('A'); gc.wait_seconds(.5); gc.shot('start')
+    run(gc, {}, careful=False); gc.wait_seconds(.3); gc.shot('hurt')
+    gc.wait_seconds(1)
 
-    gc.step('Pause'); gc.press('START'); gc.play_for(.3); gc.shot('pause')
-    gc.press('A'); gc.play_for(.3)
+    gc.step('Pause'); gc.press('START'); gc.wait_seconds(.3); gc.shot('pause')
+    gc.press('A'); gc.wait_seconds(.3)
 
     gc.step('The whole level')
     pictures = {900: 'on the step', 1750: 'at the flag', 2100: 'over the pit', 3000: 'near the end'}
     run(gc, pictures)
     if not won(gc):         # on a busy Mac a press can come too late, and there is one more heart for that
-        gc.play_for(1.5)
+        gc.wait_seconds(1.5)
         run(gc, pictures)
-    gc.play_for(1); gc.shot('won')
+    gc.wait_seconds(1); gc.shot('won')
     gc.expect(won(gc), 'the hero reached the golden flag')
     gc.expect(re.search(r'^flag', gc.text, re.M), 'the flag was touched')
 
-    gc.step('The best time stays'); gc.press('A'); gc.play_for(1); gc.shot('title with best time')
+    gc.step('The best time stays'); gc.press('A'); gc.wait_seconds(1); gc.shot('title with best time')

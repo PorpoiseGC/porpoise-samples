@@ -63,7 +63,7 @@ One test solves every puzzle by logic alone, and so proves that none of them nee
 ## Try this
 
 - Draw a puzzle of your own in `assets/puzzles.txt`. Then run the tests: they tell you whether it can be solved without guessing.
-- Change the colour of a filled square in `src/play.rs`.
+- Change the color of a filled square in `src/play.rs`.
 
 ## What is not checked
 

@@ -3,7 +3,7 @@ HEART = ('.#.#.', '#####', '#####', '.###.', '..#..')
 
 
 def flow(gc):
-    gc.play_for(1)
+    gc.wait_seconds(1)
     gc.step('The list')
     gc.shot('list')
 
@@ -18,7 +18,7 @@ def flow(gc):
             gc.press('D_RIGHT')
         gc.press('D_DOWN')
     gc.wait_log('solved Heart', 10)
-    gc.play_for(.3)
+    gc.wait_seconds(.3)
     gc.shot('solved')
 
     gc.step('A large one')
@@ -42,4 +42,4 @@ def flow(gc):
     gc.press('START')
     gc.shot('menu')
     gc.press('A')
-    gc.play_for(.5)
+    gc.wait_seconds(.5)

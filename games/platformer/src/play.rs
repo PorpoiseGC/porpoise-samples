@@ -9,14 +9,14 @@ use crate::{
 pub const HEARTS: i32 = 3;
 const HURT_TIME: u32 = 45; // how long the hero tumbles before they come back
 const MIDDLE: f32 = 320.0;
-const FOREST: Colour = rgb(84, 156, 136); // under the hills
+const FOREST: Color = rgb(84, 156, 136); // under the hills
 const STICK_COUNTS: f32 = 0.3; // less than this is not meant
 
 pub struct Play {
     pub level: Level,
     pub hero: Hero,
     /// Where the hero comes back after they are hurt.
-    pub home: Point,
+    pub home: Vec2,
     pub hearts: i32,
     pub coins: i32,
     pub all_coins: i32,
@@ -69,7 +69,7 @@ impl Play {
     fn get_hurt(&mut self) {
         self.hearts -= 1;
         self.hurt = HURT_TIME;
-        self.hero.speed = point(0, -7);
+        self.hero.speed = vec2(0, -7);
         play(OUCH);
         rumble(0.7, 15);
         log!("hurt, {} left", self.hearts);
@@ -91,28 +91,28 @@ impl Play {
     }
 
     /// The top left corner of what is on the screen. The hero is in the middle, except near the ends.
-    pub fn view(&self) -> Point {
+    pub fn view(&self) -> Vec2 {
         let furthest = (self.level.width() as f32 - 2.0 * MIDDLE).max(0.0);
         let x = (self.hero.at.x - MIDDLE).clamp(0.0, furthest);
-        point(x as i32, 0) // whole pixels keep the squares sharp
+        vec2(x as i32, 0) // whole pixels keep the squares sharp
     }
 
     fn draw_hero(&self) {
         let picture = HERO.frame(self.hero.frame(), 2, 1);
-        let at = self.hero.at - point(0, 2); // the picture is a little higher than the box
+        let at = self.hero.at - vec2(0, 2); // the picture is a little higher than the box
         let turn = (HURT_TIME - self.hurt) as f32 * 9.0;
         match (self.hurt > 0, self.hero.looks_left) {
-            (true, _) => draw(picture.turn(turn), at),
+            (true, _) => draw(picture.rotate(turn), at),
             (false, true) => draw(picture.mirror(), at),
             (false, false) => draw(picture, at),
         }
     }
 
     fn draw_words(&self) {
-        draw(COIN_DISC, point(50, 44));
+        draw(COIN_DISC, vec2(50, 44));
         text!(68, 32, "{} of {}", self.coins, self.all_coins);
         for i in 0..self.hearts {
-            draw(HEART, point(590 - i * 32, 44));
+            draw(HEART, vec2(590 - i * 32, 44));
         }
     }
 }
@@ -121,11 +121,11 @@ impl Play {
 fn wish() -> Wish {
     let across = stick().x + held(RIGHT) as i32 as f32 - held(LEFT) as i32 as f32;
     let run = if across.abs() < STICK_COUNTS { 0.0 } else { across.clamp(-1.0, 1.0) };
-    Wish { run, jump_now: pressed(A), jump_held: held(A) }
+    Wish { run, jump_now: just_pressed(A), jump_held: held(A) }
 }
 
 /// Clouds and hills are further away, so they move more slowly than the level.
-pub fn draw_far_away(view: Point) {
+pub fn draw_far_away(view: Vec2) {
     const CLOUDS: [(i32, i32); 5] = [(60, 120), (290, 95), (520, 135), (760, 100), (980, 125)];
     const HILLS: i32 = 9;
     const VALLEY: i32 = 389; // where the hills end
@@ -135,7 +135,7 @@ pub fn draw_far_away(view: Point) {
     }
     scroll(view * 0.4);
     for i in 0..HILLS {
-        draw(HILL, point(i * 250, VALLEY - 60));
+        draw(HILL, vec2(i * 250, VALLEY - 60));
     }
     scroll((0, 0));
     rectangle(0, VALLEY, 640, 480 - VALLEY, FOREST);
@@ -144,11 +144,11 @@ pub fn draw_far_away(view: Point) {
 impl Scene for Play {
     fn enter(&mut self) {
         background(DAY);
-        music(TUNE);
+        play_music(TUNE);
     }
 
     fn update(&mut self) {
-        if pressed(START) {
+        if just_pressed(START) {
             open(Pause);
             return;
         }

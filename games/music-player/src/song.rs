@@ -15,7 +15,7 @@ pub struct Song {
     path: String,
     head: HeadReader,
     wav: Option<Wav>,
-    reading: Reading,
+    reading: Pending,
     /// Read from the card, and not yet in the stream.
     samples: VecDeque<[i16; 2]>,
     /// How many bytes of the samples were asked for.
@@ -88,7 +88,7 @@ impl Song {
     fn feed_stream(&mut self) {
         let is_last = self.is_all_read();
         let Some(stream) = &mut self.stream else { return };
-        let many = stream.room().min(self.samples.len());
+        let many = stream.free_samples().min(self.samples.len());
         let samples = &self.samples.make_contiguous()[..many];
         stream.push_stereo(samples);
         self.loudness.add(samples);
@@ -100,7 +100,7 @@ impl Song {
     }
 
     pub fn is_over(&self) -> bool {
-        self.all_sent && self.stream.as_ref().is_some_and(Stream::is_over)
+        self.all_sent && self.stream.as_ref().is_some_and(Stream::is_finished)
     }
 
     /// Goes on or stops, and keeps its place.
@@ -117,7 +117,7 @@ impl Song {
         stream.clear();
         let place = self.heard() as i64 + seconds as i64 * wav.rate as i64;
         let place = place.clamp(0, wav.moments() as i64) as u32;
-        self.reading = Reading::default(); // what is still on its way is from the old place
+        self.reading = Pending::default(); // what is still on its way is from the old place
         self.samples.clear();
         self.asked = place * wav.step();
         self.began = place;
@@ -128,7 +128,7 @@ impl Song {
     /// Which moment of the song comes out of the TV now.
     pub fn heard(&self) -> u32 {
         let end = self.wav.map_or(0, |wav| wav.moments());
-        let heard = self.stream.as_ref().map_or(0, Stream::heard);
+        let heard = self.stream.as_ref().map_or(0, Stream::samples_played);
         (self.began + heard).min(end)
     }
 
@@ -155,10 +155,10 @@ impl Song {
     }
 }
 
-pub fn explain(why: NoFile) -> &'static str {
+pub fn explain(why: FileError) -> &'static str {
     match why {
-        NoFile::NoCard => "No SD card was found",
-        NoFile::Missing => "It is not on the card any more",
+        FileError::NoCard => "No SD card was found",
+        FileError::NotFound => "It is not on the card any more",
         _ => "The card could not be read",
     }
 }

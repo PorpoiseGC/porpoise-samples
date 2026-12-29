@@ -12,7 +12,7 @@ struct Title;
 
 impl Scene for Title {
     fn update(&mut self) {
-        if pressed(A) {
+        if just_pressed(A) {
             go(Play::default());
         }
     }
@@ -25,16 +25,16 @@ impl Scene for Title {
 }
 
 struct Play {
-    ship: Point,
-    stars: Vec<Point>,
-    rocks: Vec<Point>,
+    ship: Vec2,
+    stars: Vec<Vec2>,
+    rocks: Vec<Vec2>,
     score: i32,
     lives: i32,
 }
 
 impl Default for Play {
     fn default() -> Self {
-        Play { ship: point(320, 400), stars: vec![], rocks: vec![], score: 0, lives: 3 }
+        Play { ship: vec2(320, 400), stars: vec![], rocks: vec![], score: 0, lives: 3 }
     }
 }
 
@@ -44,10 +44,10 @@ impl Scene for Play {
         self.ship.keep_on_screen();
 
         if every(30) {
-            self.stars.push(point(random(20, 620), -20));
+            self.stars.push(vec2(random(20, 620), -20));
         }
         if every(50) {
-            self.rocks.push(point(random(20, 620), -20));
+            self.rocks.push(vec2(random(20, 620), -20));
         }
         for star in &mut self.stars {
             star.y += 3.0;
@@ -91,7 +91,7 @@ impl Scene for Play {
 
         text!(40, 30, "Stars {}", self.score);
         for i in 0..self.lives {
-            draw(HEART, point(600 - i * 30, 40));
+            draw(HEART, vec2(600 - i * 30, 40));
         }
     }
 }
@@ -103,7 +103,7 @@ struct GameOver {
 
 impl Scene for GameOver {
     fn update(&mut self) {
-        if pressed(A) {
+        if just_pressed(A) {
             go(Title);
         }
     }

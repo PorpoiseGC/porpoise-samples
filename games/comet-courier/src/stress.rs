@@ -22,30 +22,33 @@ impl Scene for Stress {
         self.say();
     }
     fn update(&mut self) {
-        if pressed(A) {
+        if just_pressed(A) {
             self.sprites += 100;
             self.say();
         }
-        if pressed(X) {
+        if just_pressed(X) {
             self.models += 50;
             self.say();
         }
-        if pressed(B) {
+        if just_pressed(B) {
             fade_to(Title::default());
         }
     }
     fn draw(&self) {
-        let now = time() as f32;
-        camera(Camera::new(place(0, 14, 24), place(0, 0, 0)));
+        let now = update_count() as f32;
+        camera(Camera::new(vec3(0, 14, 24), vec3(0, 0, 0)));
         for i in 0..self.models {
             let around = i as f32 * 137.5 + now * 0.3;
             let far = 2.0 + (i % 25) as f32 * 0.5;
-            let at = place(around.cosine() * far, (i / 25) as f32 - 2.0, around.sine() * far);
-            draw([SHIP, CRYSTAL, ROCK][i % 3].scale(0.6).turn(now * 2.0 + around), at);
+            let at = vec3(around.cos_degrees() * far, (i / 25) as f32 - 2.0, around.sin_degrees() * far);
+            draw([SHIP, CRYSTAL, ROCK][i % 3].scale(0.6).rotate(now * 2.0 + around), at);
         }
         for i in 0..self.sprites {
             let way = i as f32 * 29.0;
-            let at = point(320.0 + (now * 0.7 + way).sine() * 300.0, 240.0 + (now * 0.9 + way * 1.7).cosine() * 220.0);
+            let at = vec2(
+                320.0 + (now * 0.7 + way).sin_degrees() * 300.0,
+                240.0 + (now * 0.9 + way * 1.7).cos_degrees() * 220.0,
+            );
             draw(if i % 2 == 0 { GEM } else { SPARK }, at);
         }
         text!(30, 20, "{} models, {} pictures", self.models, self.sprites);

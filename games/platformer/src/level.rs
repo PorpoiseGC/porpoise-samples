@@ -20,19 +20,19 @@ const SPIKE_MARGIN: f32 = 5.0; // and not the sides
 pub struct Found {
     pub coins: i32,
     pub hurt: bool,
-    pub flag: Option<Point>,
+    pub flag: Option<Vec2>,
     pub goal: bool,
 }
 
 pub struct Level {
     squares: Grid<char>,
-    pub start: Point,
+    pub start: Vec2,
 }
 
 impl Level {
     pub fn from_text(text: &str) -> Level {
         let mut squares = Grid::from_text(text);
-        let start = squares.each().find(|(_, _, square)| **square == START).map(|(x, y, _)| (x, y));
+        let start = squares.iter().find(|(_, _, square)| **square == START).map(|(x, y, _)| (x, y));
         let (x, y) = start.expect("the level needs an @ where the hero starts");
         squares.set(x, y, NOTHING);
         Level { squares, start: feet_on(x, y) }
@@ -47,16 +47,16 @@ impl Level {
     }
 
     pub fn coins(&self) -> i32 {
-        self.squares.each().filter(|(_, _, square)| **square == COIN).count() as i32
+        self.squares.iter().filter(|(_, _, square)| **square == COIN).count() as i32
     }
 
     /// Moves a box and stops it at walls.
-    pub fn slide(&self, at: &mut Point, speed: &mut Point, half: Point) -> Touch {
-        self.squares.slide(at, speed, half, SIDE, |square| is_wall(*square))
+    pub fn slide(&self, at: &mut Vec2, speed: &mut Vec2, half: Vec2) -> Contacts {
+        self.squares.move_and_slide(at, speed, half, SIDE, |square| is_wall(*square))
     }
 
     /// Looks at every square that the box touches, and takes the coins out.
-    pub fn find(&mut self, at: Point, half: Point) -> Found {
+    pub fn find(&mut self, at: Vec2, half: Vec2) -> Found {
         let mut found = Found::default();
         let mut taken = Vec::new();
         for (x, y, square) in self.squares.touching(at, half, SIDE) {
@@ -76,19 +76,19 @@ impl Level {
     }
 
     /// `home` is where the hero comes back; the flag there is green.
-    pub fn draw(&self, view: Point, home: Point) {
-        for (x, y, square) in self.squares.on_screen(view, SIDE) {
-            let corner = point(x * SIDE, y * SIDE);
-            let middle = corner + point(SIDE / 2, SIDE / 2);
+    pub fn draw(&self, view: Vec2, home: Vec2) {
+        for (x, y, square) in self.squares.cells_on_screen(view, SIDE) {
+            let corner = vec2(x * SIDE, y * SIDE);
+            let middle = corner + vec2(SIDE / 2, SIDE / 2);
             match *square {
-                EARTH if self.is_open_above(x, y) => draw(GRASS.corner(), corner),
-                EARTH => draw(SOIL.corner(), corner),
-                BRICKS => draw(BRICK.corner(), corner),
+                EARTH if self.is_open_above(x, y) => draw(GRASS.anchor_top_left(), corner),
+                EARTH => draw(SOIL.anchor_top_left(), corner),
+                BRICKS => draw(BRICK.anchor_top_left(), corner),
                 COIN => draw_coin(middle),
-                SPIKE => draw(SPIKES.corner(), corner),
-                FLAG if feet_on(x, y) == home => draw(FLAG_UP, corner + point(16, 0)),
-                FLAG => draw(FLAG_DOWN, corner + point(16, 0)),
-                GOAL_FLAG => draw(GOAL, corner + point(16, 0)),
+                SPIKE => draw(SPIKES.anchor_top_left(), corner),
+                FLAG if feet_on(x, y) == home => draw(FLAG_UP, corner + vec2(16, 0)),
+                FLAG => draw(FLAG_DOWN, corner + vec2(16, 0)),
+                GOAL_FLAG => draw(GOAL, corner + vec2(16, 0)),
                 _ => {}
             }
         }
@@ -104,19 +104,19 @@ fn is_wall(square: char) -> bool {
 }
 
 /// Where the middle of the hero is when they stand in this square.
-fn feet_on(x: i32, y: i32) -> Point {
-    point(x * SIDE + SIDE / 2, (y + 1) * SIDE) - point(0, hero::HALF.y)
+fn feet_on(x: i32, y: i32) -> Vec2 {
+    vec2(x * SIDE + SIDE / 2, (y + 1) * SIDE) - vec2(0, hero::HALF.y)
 }
 
-fn touches_spikes(low: Point, high: Point, x: i32, y: i32) -> bool {
+fn touches_spikes(low: Vec2, high: Vec2, x: i32, y: i32) -> bool {
     let (left, right) = ((x * SIDE) as f32 + SPIKE_MARGIN, ((x + 1) * SIDE) as f32 - SPIKE_MARGIN);
     let top = ((y + 1) * SIDE) as f32 - SPIKE_HEIGHT;
     high.x > left && low.x < right && high.y > top
 }
 
 /// A coin turns: it gets narrow and wide again.
-fn draw_coin(at: Point) {
+fn draw_coin(at: Vec2) {
     const DEGREES_A_STEP: f32 = 4.0;
-    let turn = (time() as f32 * DEGREES_A_STEP).cosine().abs();
+    let turn = (update_count() as f32 * DEGREES_A_STEP).cos_degrees().abs();
     draw(COIN_DISC.size(4.0 + 20.0 * turn, 24.0), at);
 }

@@ -41,7 +41,7 @@ impl FileMenu {
 
 impl Scene for FileMenu {
     fn update(&mut self) {
-        if pressed(B) {
+        if just_pressed(B) {
             close();
         }
     }
@@ -59,7 +59,7 @@ struct Question {
 
 impl Scene for Question {
     fn update(&mut self) {
-        if pressed(B) {
+        if just_pressed(B) {
             close();
         }
     }
@@ -77,23 +77,23 @@ impl Scene for Question {
 
 impl Question {
     fn work(&self) {
-        go(Working { work: self.work.clone(), answer: Reading::default() });
+        go(Working { work: self.work.clone(), answer: Pending::default() });
     }
 }
 
 /// Waits for the card. No button does anything here.
 struct Working {
     work: Work,
-    answer: Reading<()>,
+    answer: Pending<()>,
 }
 
 impl Working {
-    fn notice(&self, answer: Result<(), NoFile>) -> Notice {
+    fn notice(&self, answer: Result<(), FileError>) -> Notice {
         let done = if self.work.action == Action::Copy { "copied" } else { "deleted" };
         match answer {
             Ok(()) if self.work.action == Action::Copy => Notice::Good("Copied"),
             Ok(()) => Notice::Good("Deleted"),
-            Err(why) => Notice::Bad(format!("It could not be {done}. {}", why.words())),
+            Err(why) => Notice::Bad(format!("It could not be {done}. {}", why.message())),
         }
     }
 }

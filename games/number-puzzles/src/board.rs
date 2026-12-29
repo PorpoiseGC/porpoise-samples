@@ -56,12 +56,12 @@ impl Board {
     }
 
     pub fn save(&self) {
-        let values: Vec<u8> = self.marks.each().map(|(_, _, mark)| *mark as u8).collect();
+        let values: Vec<u8> = self.marks.iter().map(|(_, _, mark)| *mark as u8).collect();
         save(&self.name, values);
     }
 
     pub fn each(&self) -> impl Iterator<Item = (i32, i32, &Mark)> {
-        self.marks.each()
+        self.marks.iter()
     }
 
     pub fn get(&self, x: i32, y: i32) -> Mark {

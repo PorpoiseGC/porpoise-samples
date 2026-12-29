@@ -71,7 +71,7 @@ def cross(a, b):
     return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
 
 
-def obj(name, tris, colour):
+def obj(name, tris, color):
     """Flat-shaded triangles, counter-clockwise from outside, with a plain material."""
     v, n, f = [], [], []
     for t in tris:
@@ -80,7 +80,7 @@ def obj(name, tris, colour):
         for p in t: v.append('v %.4f %.4f %.4f' % tuple(p))
         i = len(v) - 2
         f.append(f'f {i}/1/{len(n)} {i + 1}/1/{len(n)} {i + 2}/1/{len(n)}')
-    (OUT / f'{name}.mtl').write_text(f'newmtl {name}\nKd %.3f %.3f %.3f\n' % colour)
+    (OUT / f'{name}.mtl').write_text(f'newmtl {name}\nKd %.3f %.3f %.3f\n' % color)
     (OUT / f'{name}.obj').write_text('\n'.join([f'mtllib {name}.mtl', f'o {name}', *v, 'vt 0.5 0.5', *n, f'usemtl {name}', *f, '']))
 
 

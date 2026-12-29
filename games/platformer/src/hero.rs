@@ -3,7 +3,7 @@ use crate::level::Level;
 use porpoise::prelude::*;
 
 /// Half as wide and half as high as the box that touches walls. The picture is a little larger.
-pub const HALF: Point = Point { x: 9.0, y: 18.0 };
+pub const HALF: Vec2 = Vec2 { x: 9.0, y: 18.0 };
 
 const TOP_SPEED: f32 = 3.6; // pixels for each update
 const SPEEDING_UP: f32 = 0.4;
@@ -28,8 +28,8 @@ pub struct Wish {
 
 #[derive(Clone)]
 pub struct Hero {
-    pub at: Point,
-    pub speed: Point,
+    pub at: Vec2,
+    pub speed: Vec2,
     pub on_ground: bool,
     pub looks_left: bool,
     coyote: u32,
@@ -38,8 +38,8 @@ pub struct Hero {
 }
 
 impl Hero {
-    pub fn new(at: Point) -> Hero {
-        Hero { at, speed: point(0, 0), on_ground: false, looks_left: false, coyote: 0, early: 0, steps: 0.0 }
+    pub fn new(at: Vec2) -> Hero {
+        Hero { at, speed: vec2(0, 0), on_ground: false, looks_left: false, coyote: 0, early: 0, steps: 0.0 }
     }
 
     /// One update. Says whether a jump began.
@@ -53,7 +53,7 @@ impl Hero {
     }
 
     fn run(&mut self, wish: f32) {
-        self.speed.x = self.speed.x.towards(wish * TOP_SPEED, SPEEDING_UP);
+        self.speed.x = self.speed.x.move_towards(wish * TOP_SPEED, SPEEDING_UP);
         if wish != 0.0 {
             self.looks_left = wish < 0.0;
         }

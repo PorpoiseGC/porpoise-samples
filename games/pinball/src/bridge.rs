@@ -13,9 +13,9 @@ pub struct Ride {
 pub enum Rolls {
     On,
     /// Over the bridge, at this speed.
-    Across(Point),
+    Across(Vec2),
     /// It was too slow, and comes out where it went in.
-    Back(Point),
+    Back(Vec2),
 }
 
 impl Ride {
@@ -23,7 +23,7 @@ impl Ride {
         Ride { along: 0.0, speed }
     }
 
-    pub fn update(&mut self, way: &[Point]) -> Rolls {
+    pub fn update(&mut self, way: &[Vec2]) -> Rolls {
         let whole = length_of(way);
         self.speed += if self.along < whole * TOP { -STEEP } else { STEEP };
         self.along += self.speed;
@@ -38,12 +38,12 @@ impl Ride {
         }
     }
 
-    pub fn place(&self, way: &[Point]) -> Point {
+    pub fn place(&self, way: &[Vec2]) -> Vec2 {
         let mut left = self.along;
         for ends in way.windows(2) {
             let length = (ends[1] - ends[0]).length();
             if left <= length {
-                return ends[0].mix(ends[1], (left / length).max(0.0));
+                return ends[0].lerp(ends[1], (left / length).max(0.0));
             }
             left -= length;
         }
@@ -51,6 +51,6 @@ impl Ride {
     }
 }
 
-fn length_of(way: &[Point]) -> f32 {
+fn length_of(way: &[Vec2]) -> f32 {
     way.windows(2).map(|ends| (ends[1] - ends[0]).length()).sum()
 }

@@ -6,12 +6,12 @@ pub struct Pause {
 }
 
 impl Scene for Pause {
-    fn see_through(&self) -> bool {
+    fn is_overlay(&self) -> bool {
         true
     }
 
     fn update(&mut self) {
-        if pressed(START) || pressed(B) {
+        if just_pressed(START) || just_pressed(B) {
             close();
         }
     }

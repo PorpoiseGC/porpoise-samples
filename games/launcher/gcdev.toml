@@ -5,5 +5,5 @@ build = "true"
 # What one picture may cost. `porpoise perf` fails above it.
 [budget.default]
 draws = 30
-corners = 10000
+all_vertices = 10000
 overdraw = 3.0

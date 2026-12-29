@@ -3,7 +3,7 @@ use porpoise::testing::*;
 use seen::{BUTTONS, PARTS};
 
 fn count_of(number: usize) -> usize {
-    the::<Tester>().seen[number - 1].count()
+    current_scene::<Tester>().seen[number - 1].count()
 }
 
 fn start_tester() {
@@ -54,12 +54,12 @@ it!("shakes only the controller whose A is held", {
     controller(2).hold(A);
     wait(2);
     hear(CLICK);
-    expect(controller(2).shakes()).to_be(true);
-    expect(controller(1).shakes()).to_be(false);
+    expect(controller(2).is_rumbling()).to_be(true);
+    expect(controller(1).is_rumbling()).to_be(false);
 
     controller(2).release(A);
     wait(4);
-    expect(controller(2).shakes()).to_be(false);
+    expect(controller(2).is_rumbling()).to_be(false);
 });
 
 it!("shows where the stick is", {

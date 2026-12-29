@@ -227,7 +227,7 @@ it!("stops at mistakes instead of breaking", {
 });
 
 it!("runs any bytes without breaking", {
-    random_seed(7);
+    set_random_seed(7);
     for _ in 0..200 {
         let noise: Vec<u8> = (0..400).map(|_| random(0, 255) as u8).collect();
         let mut chip = Chip::with(&noise);
@@ -241,7 +241,7 @@ it!("runs any bytes without breaking", {
 
 it!("lights up at once and fades slowly", {
     expect(next_light(0, true)).to_be(255);
-    expect(next_light(255, false)).to_be_above(150);
+    expect(next_light(255, false)).to_be_greater_than(150);
     expect(next_light(10, false)).to_be(0);
 });
 
@@ -260,30 +260,30 @@ it!("plays Bounce: the ball moves and beeps", {
     start(Runner::new("Bounce", BOUNCE));
     see("Bounce");
     let place = |runner: &Runner| (runner.chip.v[0], runner.chip.v[1]);
-    let before = place(the::<Runner>());
+    let before = place(current_scene::<Runner>());
     wait(30);
-    expect(place(the::<Runner>()) == before).to_be(false);
+    expect(place(current_scene::<Runner>()) == before).to_be(false);
     let beeped = (0..200).any(|_| {
         wait(1);
-        the::<Runner>().chip.beep > 0
+        current_scene::<Runner>().chip.beep > 0
     });
     expect(beeped).to_be(true);
-    expect(the::<Runner>().trouble).to_be(None);
+    expect(current_scene::<Runner>().trouble).to_be(None);
 });
 
 it!("plays Catch: the paddle goes left, and it ends after three misses", {
     start(Runner::new("Catch", CATCH));
     wait(30);
     let place = |runner: &Runner| runner.chip.v[6];
-    expect(place(the::<Runner>())).to_be(28);
+    expect(place(current_scene::<Runner>())).to_be(28);
     push_stick(-1, 0);
     wait(20);
-    expect(place(the::<Runner>())).to_be_below(28);
+    expect(place(current_scene::<Runner>())).to_be_less_than(28);
     wait(60);
-    expect(place(the::<Runner>())).to_be(0);
+    expect(place(current_scene::<Runner>())).to_be(0);
     for _ in 0..60 {
         wait(60);
-        if the::<Runner>().chip.is_waiting_for_key() {
+        if current_scene::<Runner>().chip.is_waiting_for_key() {
             break;
         }
     }
@@ -293,17 +293,17 @@ it!("plays Catch: the paddle goes left, and it ends after three misses", {
     press(A);
     wait(10);
     dont_see("waits for a button");
-    expect(the::<Runner>().trouble).to_be(None);
+    expect(current_scene::<Runner>().trouble).to_be(None);
 });
 
 it!("counts a caught drop", {
     start(Runner::new("Catch", CATCH));
     for _ in 0..60 * 60 {
-        let chip = &the::<Runner>().chip;
+        let chip = &current_scene::<Runner>().chip;
         let (paddle, drop) = (chip.v[6] as i32 + 3, chip.v[7] as i32);
         push_stick((drop - paddle).signum(), 0);
         wait(1);
-        if the::<Runner>().chip.v[9] == 3 {
+        if current_scene::<Runner>().chip.v[9] == 3 {
             return;
         }
     }
@@ -315,11 +315,11 @@ it!("maps buttons to keys, and Z gives the others", {
     hold(A);
     hold(LEFT);
     wait(1);
-    expect(the::<Runner>().chip.keys).to_be(1 << 5 | 1 << 4);
+    expect(current_scene::<Runner>().chip.keys).to_be(1 << 5 | 1 << 4);
     release(LEFT);
     hold(Z);
     wait(1);
-    expect(the::<Runner>().chip.keys).to_be(1 << 0xA);
+    expect(current_scene::<Runner>().chip.keys).to_be(1 << 0xA);
 });
 
 it!("says why a program stopped", {
@@ -336,7 +336,7 @@ it!("pauses, and starts again", {
     press(DOWN);
     press(DOWN);
     press(A);
-    expect(scene()).to_be("Runner");
+    expect(scene_name()).to_be("Runner");
     see("Bounce");
 });
 
@@ -358,7 +358,7 @@ it!("reads a program from the SD card", {
     press(A);
     wait(5);
     see("loop");
-    expect(scene()).to_be("Runner");
+    expect(scene_name()).to_be("Runner");
 });
 
 it!("scrolls through many files", {

@@ -47,7 +47,7 @@ it!("says that it is reading, and when there is no card", {
     wait(LONG_WAIT);
     see("There is no memory card in this slot");
     press(A);
-    expect(scene()).to_be("Browse");
+    expect(scene_name()).to_be("Browse");
 });
 
 it!("says when a card is empty", {
@@ -72,12 +72,12 @@ it!("deletes only after a yes", {
     press(DOWN);
     press(A);
     see("Delete this from slot A?");
-    expect(card_work().len()).to_be(0);
+    expect(card_operations().len()).to_be(0);
 
     press(DOWN);
     press(A);
     wait(LONG_WAIT);
-    expect(card_work()).to_be(vec!["Delete ADKITHBkites"]);
+    expect(card_operations()).to_be(vec!["Delete ADKITHBkites"]);
     see("Deleted");
     dont_see("Paper Kites");
     see("56 of 59 blocks free");
@@ -97,8 +97,8 @@ it!("keeps the file when the first answer is taken, or B is pressed", {
     see("Delete this");
     press(B);
     press(B);
-    expect(scene()).to_be("Browse");
-    expect(card_work().len()).to_be(0);
+    expect(scene_name()).to_be("Browse");
+    expect(card_operations().len()).to_be(0);
 });
 
 it!("copies after a yes", {
@@ -106,11 +106,11 @@ it!("copies after a yes", {
     choose_kites();
     press(A);
     see("Copy this to slot B?");
-    expect(card_work().len()).to_be(0);
+    expect(card_operations().len()).to_be(0);
     press(DOWN);
     press(A);
     wait(LONG_WAIT);
-    expect(card_work()).to_be(vec!["Copy ADKITHBkites"]);
+    expect(card_operations()).to_be(vec!["Copy ADKITHBkites"]);
     see("Copied");
     press(R);
     see("Paper Kites");
@@ -118,7 +118,7 @@ it!("copies after a yes", {
 
 it!("says why a copy failed", {
     start_with_two_cards();
-    with_card_work_failing(NoFile::Full);
+    with_card_work_failing(FileError::StorageFull);
     choose_kites();
     press(A);
     press(DOWN);
@@ -142,7 +142,7 @@ it!("knows when a copy is not possible", {
 
     expect(copy_trouble(&kites, Some(&card(1, vec![])))).to_be(None);
     expect(copy_trouble(&kites, Some(&card(0, vec![])))).to_be(Some("not enough room on the other card"));
-    expect(copy_trouble(&kites, Some(&Err(NoFile::NoCard)))).to_be(Some("no card in the other slot"));
+    expect(copy_trouble(&kites, Some(&Err(FileError::NoCard)))).to_be(Some("no card in the other slot"));
     expect(copy_trouble(&kites, None)).to_be(Some("the other card is still being read"));
 
     let of_another_game = file("DFERHB", "kites", 3);

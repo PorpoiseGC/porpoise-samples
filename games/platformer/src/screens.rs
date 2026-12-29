@@ -1,8 +1,8 @@
 //! The screens around the game: title, pause, won, and lost.
 use crate::{play::draw_far_away, *};
 
-pub const DAY: Colour = rgb(98, 170, 224);
-const SHADE: Colour = rgb(24, 44, 78);
+pub const DAY: Color = rgb(98, 170, 224);
+const SHADE: Color = rgb(24, 44, 78);
 const UPDATES_A_SECOND: u32 = 60;
 pub const BEST_TIME: Saved<u32> = Saved::new("best time", 0); // in updates
 
@@ -16,13 +16,13 @@ impl Scene for Title {
     }
 
     fn update(&mut self) {
-        if pressed(A) || pressed(START) {
+        if just_pressed(A) || just_pressed(START) {
             go(Play::default());
         }
     }
 
     fn draw(&self) {
-        draw_far_away(point(0, 0));
+        draw_far_away(vec2(0, 0));
         draw_floor();
         panel(90, 290);
         title!(110, "COIN RUN");
@@ -32,7 +32,7 @@ impl Scene for Title {
         }
         center!(230, "Run with the stick");
         center!(260, "Jump with A, and hold it to jump higher");
-        ink(GOLD);
+        text_color(GOLD);
         center!(320, "Press A to start");
     }
 }
@@ -41,12 +41,12 @@ impl Scene for Title {
 pub struct Pause;
 
 impl Scene for Pause {
-    fn see_through(&self) -> bool {
+    fn is_overlay(&self) -> bool {
         true
     }
 
     fn update(&mut self) {
-        if pressed(START) {
+        if just_pressed(START) {
             close();
         }
     }
@@ -94,23 +94,23 @@ impl Scene for Won {
     }
 
     fn update(&mut self) {
-        if pressed(A) {
+        if just_pressed(A) {
             go(Title);
         }
     }
 
     fn draw(&self) {
-        draw_far_away(point(0, 0));
+        draw_far_away(vec2(0, 0));
         draw_floor();
         panel(90, 270);
         title!(110, "YOU MADE IT");
         center!(180, "Coins {} of {}", self.coins, self.all_coins);
         center!(215, "Time {}", clock(self.updates));
         if self.is_best {
-            ink(GREEN);
+            text_color(GREEN);
             center!(250, "Your best time so far");
         }
-        ink(GOLD);
+        text_color(GOLD);
         center!(310, "Press A");
     }
 }
@@ -126,21 +126,21 @@ impl Scene for TryAgain {
     }
 
     fn update(&mut self) {
-        if pressed(A) {
+        if just_pressed(A) {
             go(Play::default());
         }
-        if pressed(B) {
+        if just_pressed(B) {
             go(Title);
         }
     }
 
     fn draw(&self) {
-        draw_far_away(point(0, 0));
+        draw_far_away(vec2(0, 0));
         draw_floor();
         panel(90, 240);
         title!(110, "NO HEARTS LEFT");
         center!(190, "You had {} coins", self.coins);
-        ink(GOLD);
+        text_color(GOLD);
         center!(270, "A: try again    B: title");
     }
 }
@@ -153,9 +153,9 @@ fn panel(top: i32, height: i32) {
 fn draw_floor() {
     const HALF_A_SQUARE: i32 = level::SIDE / 2;
     for x in 0..20 {
-        draw(GRASS, point(x * level::SIDE + HALF_A_SQUARE, 400));
-        draw(SOIL, point(x * level::SIDE + HALF_A_SQUARE, 432));
-        draw(SOIL, point(x * level::SIDE + HALF_A_SQUARE, 464));
+        draw(GRASS, vec2(x * level::SIDE + HALF_A_SQUARE, 400));
+        draw(SOIL, vec2(x * level::SIDE + HALF_A_SQUARE, 432));
+        draw(SOIL, vec2(x * level::SIDE + HALF_A_SQUARE, 464));
     }
 }
 

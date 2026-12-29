@@ -35,23 +35,23 @@ def flow(gc):
 
 def play(gc):
     gc.step('The console joins the network')
-    gc.play_for(.5)
+    gc.wait_seconds(.5)
     gc.shot('looking')
     gc.until('an address', lambda: network.address, 30)
 
     gc.step('A browser opens the page')
     page = ask('/')
-    gc.frames_(5)
+    gc.wait_frames(5)
     gc.shot('ready')
     gc.expect('GameCube panel' in page and page.rstrip().endswith('</html>'), 'the whole page came')
     (gc.dir / 'page.html').write_text(page)
 
     gc.step('It switches the lamp and sends words')
-    ask('/lamp', 'colour=green')
+    ask('/lamp', 'color=green')
     gc.wait_log('lamp green', 5)
     ask('/message', 'words=Dinner+is+ready%21+Bring+the+%3Cbig%3E+spoon%2C+please.')
     gc.see('Dinner is ready! Bring the')
-    gc.frames_(5)
+    gc.wait_frames(5)
     gc.shot('lamp and words')
 
     gc.step('The player answers')

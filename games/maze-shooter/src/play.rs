@@ -9,7 +9,7 @@ use crate::{
 };
 use porpoise::prelude::*;
 
-const DARK: Colour = rgb(20, 16, 28);
+const DARK: Color = rgb(20, 16, 28);
 const RELOAD: u32 = 16; // updates between two shots
 const REACH: f32 = 2.2; // how near something must be to pick it up
 const GATE_REACH: f32 = 5.0;
@@ -26,12 +26,12 @@ pub struct Play {
     pub level: Level,
     pub player: Player,
     pub creatures: Vec<Creature>,
-    pub things: Vec<(Thing, Point)>,
+    pub things: Vec<(Thing, Vec2)>,
     pub map: Map,
     pub updates: u32,
     /// Counts down after a shot.
     reload: u32,
-    sparks: Sparks,
+    sparks: Particles,
     /// Something to say, and for how long.
     words: (&'static str, u32),
 }
@@ -58,7 +58,7 @@ impl Play {
             level,
             updates: 0,
             reload: 0,
-            sparks: Sparks::new(SPARK),
+            sparks: Particles::new(SPARK),
             words: ("Find the key", 180),
         }
     }
@@ -69,7 +69,7 @@ impl Play {
 
     fn shoot(&mut self) {
         self.reload = self.reload.saturating_sub(1);
-        if !pressed(A) || self.reload > 0 {
+        if !just_pressed(A) || self.reload > 0 {
             return;
         }
         if self.player.crystals == 0 {
@@ -86,11 +86,11 @@ impl Play {
         }
     }
 
-    fn hit(&mut self, number: usize, direction: Point) {
+    fn hit(&mut self, number: usize, direction: Vec2) {
         let creature = &mut self.creatures[number];
         creature.hit(&self.level, direction);
         let dead = creature.lives == 0;
-        if let Some(at) = on_screen(creature.foot() + place(0, 1, 0)) {
+        if let Some(at) = world_to_screen(creature.foot() + vec3(0, 1, 0)) {
             self.sparks.burst(if dead { 40 } else { 12 }, at, if dead { GREEN } else { SKY });
         }
         if dead {
@@ -137,7 +137,7 @@ impl Play {
             self.say("The gate is locked. Find the key");
         }
         if self.level.open > 0.0 || (near && self.player.has_key) {
-            self.level.open = self.level.open.towards(1, 0.01);
+            self.level.open = self.level.open.move_towards(1, 0.01);
         }
     }
 
@@ -155,32 +155,32 @@ impl Play {
                 Thing::Heart => HEART,
                 Thing::Crystal => CRYSTAL,
             };
-            let height = 0.6 + 0.2 * (time() as f32 * 3.0).sine();
-            draw(picture.standing(1.2), place(at.x, height, at.y));
+            let height = 0.6 + 0.2 * (update_count() as f32 * 3.0).sin_degrees();
+            draw(picture.billboard(1.2), vec3(at.x, height, at.y));
         }
         for at in &self.level.exits {
-            draw(DAYLIGHT.standing(3.6), place(at.x, 0, at.y));
+            draw(DAYLIGHT.billboard(3.6), vec3(at.x, 0, at.y));
         }
     }
 
     fn draw_wand(&self) {
-        let swing = (self.player.walked * 70.0).sine() * 8.0;
+        let swing = (self.player.walked * 70.0).sin_degrees() * 8.0;
         let kick = self.reload as f32 * 2.0;
-        let tip = point(415.0 + swing, 340.0 + swing.abs() + kick);
-        draw(WAND.scale(1.7), tip + point(35, 60));
+        let tip = vec2(415.0 + swing, 340.0 + swing.abs() + kick);
+        draw(WAND.scale(1.7), tip + vec2(35, 60));
         if self.reload > RELOAD / 2 {
-            draw(SPARK.scale(9.0).tint(SKY).glow(), tip + point(26, -20));
+            draw(SPARK.scale(9.0).tint(SKY).glow(), tip + vec2(26, -20));
         }
     }
 
     fn draw_numbers(&self) {
         for i in 0..self.player.lives {
-            draw(HEART, point(52 + i * 32, 50));
+            draw(HEART, vec2(52 + i * 32, 50));
         }
-        draw(CRYSTAL, point(52, 88));
+        draw(CRYSTAL, vec2(52, 88));
         text!(74, 76, "{}", self.player.crystals);
         if self.player.has_key {
-            draw(KEY, point(52, 126));
+            draw(KEY, vec2(52, 126));
         }
         if self.words.1 > 0 {
             center!(420, "{}", self.words.0);
@@ -190,7 +190,7 @@ impl Play {
 
 impl Scene for Play {
     fn update(&mut self) {
-        if pressed(START) {
+        if just_pressed(START) {
             open(Pause);
         }
         self.updates += 1;
@@ -215,8 +215,8 @@ impl Scene for Play {
         }
         self.sparks.draw();
         self.draw_wand();
-        line(point(312, 240), point(328, 240), 2, WHITE.fade(0.6));
-        line(point(320, 232), point(320, 248), 2, WHITE.fade(0.6));
+        line(vec2(312, 240), vec2(328, 240), 2, OFF_WHITE.fade(0.6));
+        line(vec2(320, 232), vec2(320, 248), 2, OFF_WHITE.fade(0.6));
         if self.player.pain() > 0.0 {
             rectangle(0, 0, 640, 480, RED.fade(self.player.pain() * 0.5));
         }

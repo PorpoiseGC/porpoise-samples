@@ -8,10 +8,10 @@ const ROWS: usize = 8; // on the screen at once
 const OUR_OWN: [(&str, &[u8]); 2] = [("Catch", CATCH), ("Bounce", BOUNCE)];
 
 pub struct Picker {
-    names: Reading<Vec<String>>,
+    names: Pending<Vec<String>>,
     files: Vec<String>,
     /// The file that is being read, and its name.
-    file: Reading,
+    file: Pending,
     wanted: String,
     /// What to tell about the card.
     note: String,
@@ -22,7 +22,7 @@ impl Default for Picker {
         Picker {
             names: read_folder(FOLDER),
             files: vec![],
-            file: Reading::default(),
+            file: Pending::default(),
             wanted: String::new(),
             note: "Looking at the SD card...".to_owned(),
         }
@@ -30,18 +30,18 @@ impl Default for Picker {
 }
 
 impl Picker {
-    fn receive_names(&mut self, answer: Result<Vec<String>, NoFile>) {
+    fn receive_names(&mut self, answer: Result<Vec<String>, FileError>) {
         self.files = programs_in(answer.as_deref().unwrap_or_default());
         self.note = match answer {
-            Err(NoFile::NoCard) => "No SD card. More programs can come from one".to_owned(),
-            Err(NoFile::Failed) => "The SD card cannot be read".to_owned(),
+            Err(FileError::NoCard) => "No SD card. More programs can come from one".to_owned(),
+            Err(FileError::Failed) => "The SD card cannot be read".to_owned(),
             _ if self.files.is_empty() => format!("Put files that end in .ch8 in the folder {FOLDER} of the card"),
             _ => format!("From the SD card: {} programs", self.files.len()),
         };
         log!("files {}", self.files.len());
     }
 
-    fn receive_program(&mut self, answer: Result<Vec<u8>, NoFile>) {
+    fn receive_program(&mut self, answer: Result<Vec<u8>, FileError>) {
         match answer {
             Ok(program) => match refuse(&program) {
                 Some(why) => self.note = why,
@@ -70,13 +70,13 @@ impl Scene for Picker {
 
     fn menu(&mut self, menu: &mut Menu) {
         menu.top(140);
-        menu.show(ROWS);
+        menu.visible_rows(ROWS);
         for (name, program) in OUR_OWN {
             if menu.button(name) {
                 go(Runner::new(name, program));
             }
         }
-        menu.note(&self.note);
+        menu.text(&self.note);
         for file in &self.files {
             if menu.button(name_of(file)) {
                 self.file = read_file(&format!("{FOLDER}{file}"));
@@ -87,7 +87,7 @@ impl Scene for Picker {
 
     fn draw(&self) {
         title!(30, "CHIP-8");
-        ink(GREY);
+        text_color(GRAY);
         center!(98, "Choose a program with the stick, and press A");
     }
 }

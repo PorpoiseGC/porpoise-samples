@@ -8,7 +8,7 @@ pub const BEST: Saved<i32> = Saved::new("best", 0);
 const TABLE_ON_CARD: &str = "storm-harbour/layout.txt";
 
 pub struct Title {
-    reading: Reading,
+    reading: Pending,
     table: Table,
     /// What is wrong with the table on the card.
     trouble: Option<String>,
@@ -43,17 +43,17 @@ impl Scene for Title {
         background(NIGHT);
         title!(44, "STORM HARBOUR");
         for number in 0..SHIPS as u32 {
-            let is_lit = time() / 20 % SHIPS as u32 == number;
-            draw(SHIP.scale(1.5).tint(if is_lit { GOLD } else { WHITE }), point(170 + number * 60, 160));
+            let is_lit = update_count() / 20 % SHIPS as u32 == number;
+            draw(SHIP.scale(1.5).tint(if is_lit { GOLD } else { OFF_WHITE }), vec2(170 + number * 60, 160));
         }
-        ink(GREY);
+        text_color(GRAY);
         center!(278, "L and R: flippers        START: pause");
         center!(304, "Hold A and let go: launch the ball");
         center!(330, "B, left and right: push the table, but gently");
-        ink(GOLD);
+        text_color(GOLD);
         center!(376, "Best score {}", BEST.load());
         if let Some(trouble) = &self.trouble {
-            ink(RED);
+            text_color(RED);
             paragraph(60, 410, 520, trouble);
         }
     }
@@ -63,7 +63,7 @@ impl Scene for Title {
 pub struct Pause;
 
 impl Scene for Pause {
-    fn see_through(&self) -> bool {
+    fn is_overlay(&self) -> bool {
         true
     }
 
@@ -109,7 +109,7 @@ impl Scene for Over {
     fn draw(&self) {
         background(NIGHT);
         title!(90, "GAME OVER");
-        draw(BALL.scale(1.6), point(320, 175));
+        draw(BALL.scale(1.6), vec2(320, 175));
         center!(210, "{} points", self.score);
         center!(240, "Best score {}", BEST.load());
     }

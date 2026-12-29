@@ -66,8 +66,8 @@ def flipper():
     canvas.save(ASSETS / 'flipper.png')
 
 
-def buoy(name, colour, edge):
-    Canvas(12, 26).box(0, 0, 12, 26, edge, round=3).box(2, 2, 8, 22, colour, round=2).save(ASSETS / f'{name}.png')
+def buoy(name, color, edge):
+    Canvas(12, 26).box(0, 0, 12, 26, edge, round=3).box(2, 2, 8, 22, color, round=2).save(ASSETS / f'{name}.png')
 
 
 def spark():

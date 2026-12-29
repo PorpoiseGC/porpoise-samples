@@ -2,7 +2,7 @@
 use crate::*;
 
 /// What came back from a card: its files, or why there are none.
-pub type Answer = Result<CardList, NoFile>;
+pub type Answer = Result<CardList, FileError>;
 
 pub fn other(slot: Slot) -> Slot {
     match slot {
@@ -33,9 +33,9 @@ fn is_same_file(a: &CardFile, b: &CardFile) -> bool {
 }
 
 /// Why a card shows no files.
-pub fn explain(problem: NoFile) -> &'static str {
+pub fn explain(problem: FileError) -> &'static str {
     match problem {
-        NoFile::NoCard => "There is no memory card in this slot",
+        FileError::NoCard => "There is no memory card in this slot",
         _ => "This card cannot be read",
     }
 }

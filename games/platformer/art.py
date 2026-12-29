@@ -53,8 +53,8 @@ def things():
         spikes.polygon([(x, 32), (x + 5, 10), (x + 10, 32)], '#c8d0dc').polygon([(x + 5, 10), (x + 10, 32), (x + 6, 32)], '#8b94a6')
     spikes.save(ASSETS / 'spikes.png')
     Canvas(28).circle(8.5, 9.5, 7, '#ff5c7a').circle(19.5, 9.5, 7, '#ff5c7a').polygon([(2.4, 13), (25.6, 13), (14, 26)], '#ff5c7a').save(ASSETS / 'heart.png')
-    for name, colour in (('flag_down', '#9aa4b8'), ('flag_up', '#5fc45a'), ('goal', '#ffd84a')):
-        flag = Canvas(32, 64).box(5, 2, 4, 62, '#e8ecf4', round=2).polygon([(9, 5), (31, 14), (9, 24)], colour)
+    for name, color in (('flag_down', '#9aa4b8'), ('flag_up', '#5fc45a'), ('goal', '#ffd84a')):
+        flag = Canvas(32, 64).box(5, 2, 4, 62, '#e8ecf4', round=2).polygon([(9, 5), (31, 14), (9, 24)], color)
         flag.save(ASSETS / f'{name}.png')
     Canvas(256, 120).circle(98, 130, 95, '#7cc4b0').circle(180, 140, 75, '#6cb8a4').save(ASSETS / 'hill.png')
     Canvas(96, 40).circle(26, 26, 13, '#f4faff').circle(48, 18, 17, '#f4faff').circle(70, 26, 13, '#f4faff').box(26, 24, 44, 15, '#f4faff').save(ASSETS / 'cloud.png')

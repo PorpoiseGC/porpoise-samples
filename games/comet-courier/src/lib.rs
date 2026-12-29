@@ -1,7 +1,7 @@
 //! Comet Courier: collect ten crystals before the time runs out, and mind the rocks.
 use porpoise::{
     prelude::*,
-    save::{Card, card, card_is_busy, read_again, save_again},
+    save::{CardStatus, card_is_busy, card_status, read_again, save_again},
 };
 
 mod play;
@@ -28,12 +28,12 @@ const LEVELS: [&str; 3] = ["Easy", "Normal", "Hard"];
 fn say_card() {
     log!(
         "COMET save {}",
-        match card() {
-            Card::Fine => "ok",
-            Card::Missing | Card::NotACard => "none",
-            Card::NoSave => "new",
-            Card::Full => "full",
-            Card::Damaged => "damaged",
+        match card_status() {
+            CardStatus::Ready => "ok",
+            CardStatus::Missing | CardStatus::WrongDevice => "none",
+            CardStatus::NoSave => "new",
+            CardStatus::Full => "full",
+            CardStatus::Damaged => "damaged",
             _ => "failed",
         }
     );
@@ -50,8 +50,8 @@ fn set_volumes() {
 }
 /// The ship on the title and behind the menus.
 fn show_ship() {
-    camera(Camera::new(place(0, 1.6, 5), place(0, 0.4, 0)));
-    draw(SHIP.turn(time() as f32 * 0.6), place(0, 0.9, 0));
+    camera(Camera::new(vec3(0, 1.6, 5), vec3(0, 0.4, 0)));
+    draw(SHIP.rotate(update_count() as f32 * 0.6), vec3(0, 0.9, 0));
 }
 
 #[derive(Default)]
@@ -65,7 +65,7 @@ impl Scene for Boot {
         say_card();
         log!("COMET best {}", BEST.load());
         set_volumes();
-        music(MUSIC);
+        play_music(MUSIC);
     }
     fn update(&mut self) {
         self.shown += 1;
@@ -74,7 +74,7 @@ impl Scene for Boot {
         }
     }
     fn draw(&self) {
-        draw(LOGO, point(320, 240));
+        draw(LOGO, vec2(320, 240));
     }
 }
 
@@ -116,7 +116,7 @@ impl Scene for Title {
         say_row(menu, &mut self.row);
     }
     fn draw(&self) {
-        draw(LOGO, point(320, 90));
+        draw(LOGO, vec2(320, 90));
         show_ship();
         center!(436, "Best score {}", BEST.load());
     }
@@ -134,7 +134,7 @@ impl Scene for Options {
     }
 
     fn update(&mut self) {
-        if pressed(B) {
+        if just_pressed(B) {
             self.leaving = true;
             save_again();
         }
@@ -157,7 +157,7 @@ impl Scene for Options {
         if menu.toggle("Rumble", RUMBLE_ON) {
             log!("COMET option rumble {}", RUMBLE_ON.load() as i32);
         }
-        if menu.pick("Difficulty", LEVEL, &LEVELS) {
+        if menu.select("Difficulty", LEVEL, &LEVELS) {
             log!("COMET option difficulty {}", LEVEL.load());
         }
         say_row(menu, &mut self.row);

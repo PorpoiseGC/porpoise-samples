@@ -31,7 +31,7 @@ impl Axis {
 }
 
 /// Follows a look from block to block until it meets one. `ahead` is one long.
-pub fn target(world: &World, eye: Place, ahead: Place) -> Option<Target> {
+pub fn target(world: &World, eye: Vec3, ahead: Vec3) -> Option<Target> {
     let mut block = Spot::of(eye);
     let mut x = Axis::new(eye.x, block.x, ahead.x);
     let mut y = Axis::new(eye.y, block.y, ahead.y);
@@ -59,19 +59,19 @@ pub fn target(world: &World, eye: Place, ahead: Place) -> Option<Target> {
 }
 
 /// Thin bars along the twelve edges of a block. Built once, and drawn around the target.
-pub fn frame() -> Solid {
+pub fn frame() -> Mesh {
     const THICK: f32 = 0.02;
     const EDGE: [f32; 2] = [-0.005, 1.005];
-    let mut mesh = Mesh::new().unlit();
+    let mut mesh = MeshBuilder::new().unlit();
     for a in EDGE {
         for b in EDGE {
-            let mut bar = |low: Place, high: Place| {
-                let thick = place(THICK, THICK, THICK);
+            let mut bar = |low: Vec3, high: Vec3| {
+                let thick = vec3(THICK, THICK, THICK);
                 mesh.block(low - thick, high + thick, rgb(30, 30, 40));
             };
-            bar(place(0, a, b), place(1, a, b));
-            bar(place(a, 0, b), place(a, 1, b));
-            bar(place(a, b, 0), place(a, b, 1));
+            bar(vec3(0, a, b), vec3(1, a, b));
+            bar(vec3(a, 0, b), vec3(a, 1, b));
+            bar(vec3(a, b, 0), vec3(a, b, 1));
         }
     }
     mesh.build()

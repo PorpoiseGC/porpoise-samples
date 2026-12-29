@@ -1,10 +1,10 @@
 """The screens must look like the approved pictures."""
-ARGS = {'still': '60', 'seed': '1'}
+ARGS = {'pause_after': '60', 'seed': '1'}
 
 
 def flow(gc):
-    gc.look('title')
-    gc.tap('A'); gc.look('start')
-    gc.lean(0, -1); gc.look('walked')
-    gc.tap('D_RIGHT', 'A'); gc.look('turned, with a shot')
-    gc.tap('START'); gc.look('pause')
+    gc.match_screenshot('title')
+    gc.tap('A'); gc.match_screenshot('start')
+    gc.tilt_stick(0, -1); gc.match_screenshot('walked')
+    gc.tap('D_RIGHT', 'A'); gc.match_screenshot('turned, with a shot')
+    gc.tap('START'); gc.match_screenshot('pause')

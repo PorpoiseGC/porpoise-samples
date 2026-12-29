@@ -33,8 +33,8 @@ It turns by one degree in each update, so it moves by itself. The stick adds up 
 
 ```rust
 fn draw(&self) {
-    camera(Camera::new(place(0, 2, 6), place(0, 0, 0)));
-    draw(CUBE.turn(self.turn).tilt(self.tilt), place(0, 0, 0));
+    camera(Camera::new(vec3(0, 2, 6), vec3(0, 0, 0)));
+    draw(CUBE.rotate(self.turn).tilt(self.tilt), vec3(0, 0, 0));
     center!(430, "Turn the cube with the stick");
 }
 ```
@@ -47,7 +47,7 @@ One test lets a second pass and asks how far the cube has turned. Then it pushes
 
 ## Try this
 
-- Move the camera: change `place(0, 2, 6)` and save while it runs.
+- Move the camera: change `vec3(0, 2, 6)` and save while it runs.
 - Draw a second cube beside the first one.
 - Put an `.obj` file into a folder `assets`, and draw that.
 

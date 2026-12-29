@@ -7,15 +7,15 @@ use crate::{
 };
 
 const BOARD_SIZE: f32 = 280.0; // every board is this wide, so small ones have large squares
-const BOARD: Point = Point { x: 146.0, y: 150.0 }; // its top left corner, with room for the numbers
+const BOARD: Vec2 = Vec2 { x: 146.0, y: 150.0 }; // its top left corner, with room for the numbers
 const NUMBER_HEIGHT: f32 = 23.0;
 const SIDE: i32 = 446; // where the words beside the board start
 const SIDE_WIDTH: i32 = 176;
 const SAVE_AFTER: u32 = 120; // updates without a change, so that not every square goes to the card
 
-const PAPER: Colour = rgb(38, 44, 72);
-const STRIPE: Colour = rgb(24, 28, 48);
-const LINES: Colour = rgb(84, 92, 128);
+const PAPER: Color = rgb(38, 44, 72);
+const STRIPE: Color = rgb(24, 28, 48);
+const LINES: Color = rgb(84, 92, 128);
 
 pub struct Play {
     number: usize,
@@ -68,7 +68,7 @@ impl Play {
             self.brush = None;
         }
         for (button, mark) in [(A, Mark::Filled), (B, Mark::Crossed)] {
-            if pressed(button) {
+            if just_pressed(button) {
                 let is_there = self.board.get(self.x, self.y) == mark;
                 self.brush = Some(if is_there { Mark::Empty } else { mark });
             }
@@ -102,9 +102,9 @@ impl Play {
 impl Scene for Play {
     fn update(&mut self) {
         if self.solved {
-            if pressed(A) || pressed(START) {
+            if just_pressed(A) || just_pressed(START) {
                 go(Title::at(self.number));
-            } else if pressed(X) {
+            } else if just_pressed(X) {
                 go(Play::from_the_start(self.number));
             }
             return;
@@ -119,7 +119,7 @@ impl Scene for Play {
             self.save_now();
             log!("solved {}", self.puzzle.name);
             play(SOLVED);
-        } else if pressed(START) {
+        } else if just_pressed(START) {
             self.save_now();
             open(Pause { number: self.number });
         }
@@ -146,13 +146,13 @@ impl Play {
         BOARD_SIZE / self.puzzle.width() as f32
     }
 
-    fn size(&self) -> Point {
-        point(self.puzzle.width(), self.puzzle.height()) * self.square()
+    fn size(&self) -> Vec2 {
+        vec2(self.puzzle.width(), self.puzzle.height()) * self.square()
     }
 
     /// The top left corner of a square.
-    fn corner(&self, x: i32, y: i32) -> Point {
-        BOARD + point(x, y) * self.square()
+    fn corner(&self, x: i32, y: i32) -> Vec2 {
+        BOARD + vec2(x, y) * self.square()
     }
 
     /// Lighter bands lead from the cursor to its numbers.
@@ -205,11 +205,11 @@ impl Play {
     fn draw_numbers(&self) {
         let square = self.square();
         for (y, words) in self.puzzle.row_words.iter().enumerate() {
-            ink(colour_of(self.board.rows[y]));
+            text_color(color_of(self.board.rows[y]));
             right!(BOARD.x - 10.0, BOARD.y + (y as f32 + 0.5) * square - 14.0, "{words}");
         }
         for (x, clue) in self.puzzle.columns.iter().enumerate() {
-            ink(colour_of(self.board.columns[x]));
+            text_color(color_of(self.board.columns[x]));
             for (above, number) in numbers_of(clue).iter().rev().enumerate() {
                 let middle = BOARD.x + (x as f32 + 0.5) * square;
                 center_at!(middle, BOARD.y - 28.0 - above as f32 * NUMBER_HEIGHT, "{number}");
@@ -220,7 +220,7 @@ impl Play {
     /// The buttons, and in words what the row and the column of the cursor ask for.
     fn draw_help(&self) {
         text!(SIDE, 24, "Puzzle {}", self.number + 1);
-        ink(GREY);
+        text_color(GRAY);
         text!(SIDE, 60, "A  fill");
         text!(SIDE, 86, "B  cross: empty");
         text!(SIDE, 112, "START  menu");
@@ -233,45 +233,45 @@ impl Play {
             self.puzzle.height(),
             self.board.columns[column],
         );
-        ink(GREY);
+        text_color(GRAY);
         paragraph(SIDE, 350, SIDE_WIDTH, "Make all numbers green, and you see the picture.");
     }
 
     fn explain(&self, y: i32, which: &str, clue: &Clue, squares: i32, line: Line) {
-        ink(GREY);
+        text_color(GRAY);
         text!(SIDE, y, "{which}");
-        ink(colour_of(line));
+        text_color(color_of(line));
         paragraph(SIDE, y + 26, SIDE_WIDTH, &words_for(clue, squares, line));
     }
 
     fn draw_picture(&self) {
         let square = self.square();
         title!(34, "{}", self.puzzle.name);
-        let start = point(320, 260) - self.size() * 0.5;
+        let start = vec2(320, 260) - self.size() * 0.5;
         for (x, y, mark) in self.board.each() {
             if *mark == Mark::Filled {
-                let at = start + point(x, y) * square;
+                let at = start + vec2(x, y) * square;
                 rectangle(at.x, at.y, square, square, GOLD);
             }
         }
-        ink(GREY);
+        text_color(GRAY);
         center!(420, "Solved!  A  other puzzles    X  play again");
     }
 }
 
-fn draw_cross(at: Point, square: f32) {
+fn draw_cross(at: Vec2, square: f32) {
     let (near, far) = (square * 0.3, square * 0.75);
-    line(at + point(near, near), at + point(far, far), 2, GREY);
-    line(at + point(far, near), at + point(near, far), 2, GREY);
+    line(at + vec2(near, near), at + vec2(far, far), 2, GRAY);
+    line(at + vec2(far, near), at + vec2(near, far), 2, GRAY);
 }
 
 fn thickness(line: i32) -> f32 {
     if line % 5 == 0 { 2.0 } else { 1.0 }
 }
 
-fn colour_of(line: Line) -> Colour {
+fn color_of(line: Line) -> Color {
     match line {
-        Line::Open => WHITE,
+        Line::Open => OFF_WHITE,
         Line::Done => GREEN,
         Line::Wrong => RED,
     }

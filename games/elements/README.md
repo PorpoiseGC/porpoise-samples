@@ -2,7 +2,7 @@
 
 Everything that a screen made of tags can have, on four pages: buttons, values, layout and lists. It is a place to look around, and to copy from.
 
-![A page named Buttons with five of them, one of them chosen and one grey](flows/approved/looks/buttons.png)
+![A page named Buttons with five of them, one of them chosen and one gray](flows/approved/looks/buttons.png)
 
 **Source code:** [the program](src), [its tests](src/tests.rs), [its screens](views), [the scripts that play it](flows)
 
@@ -25,7 +25,7 @@ porpoise dev elements
 ```blade
 <toggle :value="MUSIC_ON" @change="log!('music')">Music</toggle>
 <slider :value="&mut self.volume" min="0" max="10">Volume</slider>
-<pick :value="&mut self.level" :options="&LEVELS">Level</pick>
+<select :value="&mut self.level" :options="&LEVELS">Level</select>
 ```
 
 `MUSIC_ON` is a `Saved` value, so the memory card remembers it. There is no other code for that.
@@ -47,10 +47,10 @@ impl Card {
 </column>
 ```
 
-**A view can keep a place free.** The four coloured bars on the page Layout are not tags. The view has a `<space>` with a name, and `draw` asks where it is.
+**A view can keep a place free.** The four colored bars on the page Layout are not tags. The view has a `<space>` with a name, and `draw` asks where it is.
 
 ```rust
-let place = area("own drawing");
+let place = element_rect("own drawing");
 ```
 
 [Views](https://gamecube.guide/porpoise/docs/views/) has every tag and every class.

@@ -9,7 +9,7 @@ const PAGE: i32 = 5;
 pub struct Folder {
     /// Empty for the card itself; otherwise it ends in `/`.
     path: String,
-    reading: Reading<Vec<String>>,
+    reading: Pending<Vec<String>>,
     names: Vec<String>,
     chosen: usize,
     problem: Option<&'static str>,
@@ -69,25 +69,25 @@ impl Folder {
         let chosen_y = FIRST_ROW + (self.chosen - first) as i32 * ROW_HEIGHT;
         let rows = || (0..ROWS as i32).map(|row| FIRST_ROW + row * ROW_HEIGHT).zip(&self.names[first..]);
         if !self.names.is_empty() {
-            rectangle(40, chosen_y - 2, 560, ROW_HEIGHT - 2, WHITE.fade(0.12));
+            rectangle(40, chosen_y - 2, 560, ROW_HEIGHT - 2, OFF_WHITE.fade(0.12));
         }
         for (y, name) in rows() {
-            draw(if is_folder(name) { FOLDER } else { NOTE }, point(60, y + 12));
+            draw(if is_folder(name) { FOLDER } else { NOTE }, vec2(60, y + 12));
         }
         self.draw_more_marks(first);
         for (y, name) in rows() {
-            ink(if y == chosen_y { ACCENT } else { WHITE });
-            text!(82, y, "{}", cut(name.trim_end_matches('/'), 500));
+            text_color(if y == chosen_y { ACCENT } else { OFF_WHITE });
+            text!(82, y, "{}", truncate(name.trim_end_matches('/'), 500));
         }
     }
 
     /// Small marks say that the list goes on.
     fn draw_more_marks(&self, first: usize) {
         if first > 0 {
-            draw(MORE.turn(180.0), point(320, FIRST_ROW - 12));
+            draw(MORE.rotate(180.0), vec2(320, FIRST_ROW - 12));
         }
         if first + ROWS < self.names.len() {
-            draw(MORE, point(320, FIRST_ROW + ROWS as i32 * ROW_HEIGHT + 6));
+            draw(MORE, vec2(320, FIRST_ROW + ROWS as i32 * ROW_HEIGHT + 6));
         }
     }
 }
@@ -104,22 +104,22 @@ impl Scene for Folder {
             None => {}
         }
         self.move_by(menu_y() + menu_x() * PAGE);
-        if pressed(A) {
+        if just_pressed(A) {
             self.open_chosen();
         }
-        if pressed(B) && !self.path.is_empty() {
+        if just_pressed(B) && !self.path.is_empty() {
             close();
         }
-        if pressed(Y) {
+        if just_pressed(Y) {
             self.read();
         }
     }
 
     fn draw(&self) {
-        ink(SKY);
-        text!(40, 34, "{}", cut(&format!("SD card / {}", self.path.replace('/', " / ")), 560));
-        rectangle(40, 66, 560, 2, GREY.fade(0.5));
-        ink(WHITE);
+        text_color(SKY);
+        text!(40, 34, "{}", truncate(&format!("SD card / {}", self.path.replace('/', " / ")), 560));
+        rectangle(40, 66, 560, 2, GRAY.fade(0.5));
+        text_color(OFF_WHITE);
         if let Some(problem) = self.problem {
             center!(200, "{problem}");
             center!(240, "Press Y to look again");
@@ -129,7 +129,7 @@ impl Scene for Folder {
             center!(200, "There are no WAV files here");
         }
         self.draw_rows();
-        ink(GREY);
+        text_color(GRAY);
         text!(40, 424, "A open    B back    Y read again");
     }
 }

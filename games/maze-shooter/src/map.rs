@@ -19,7 +19,7 @@ impl Map {
         Map { seen: Grid::new(level.squares.width(), level.squares.height(), false) }
     }
 
-    pub fn look_around(&mut self, at: Point) {
+    pub fn look_around(&mut self, at: Vec2) {
         let (x, y) = square_of(at);
         for down in -SEEN..=SEEN {
             for right in -SEEN..=SEEN {
@@ -34,22 +34,22 @@ impl Map {
 
     pub fn draw(&self, level: &Level, player: &Player) {
         rectangle(LEFT - 4, TOP - 4, self.seen.width() * SIZE + 8, self.seen.height() * SIZE + 8, BLACK.fade(0.45));
-        for (x, y, square) in level.squares.each() {
+        for (x, y, square) in level.squares.iter() {
             if self.has(x, y) {
-                rectangle(LEFT + x * SIZE, TOP + y * SIZE, SIZE, SIZE, colour(*square));
+                rectangle(LEFT + x * SIZE, TOP + y * SIZE, SIZE, SIZE, color(*square));
             }
         }
-        let at = point(LEFT, TOP) + player.at * (SIZE as f32 / crate::level::SQUARE);
+        let at = vec2(LEFT, TOP) + player.at * (SIZE as f32 / crate::level::SQUARE);
         line(at, at + player.ahead() * 7, 2, GOLD);
         rectangle(at.x - 2.0, at.y - 2.0, 4, 4, GOLD);
     }
 }
 
-fn colour(square: char) -> Colour {
+fn color(square: char) -> Color {
     match square {
         'G' => ORANGE,
-        'E' => WHITE,
-        wall if is_wall(wall) => GREY,
-        _ => NIGHT.mix(GREY, 0.3),
+        'E' => OFF_WHITE,
+        wall if is_wall(wall) => GRAY,
+        _ => NIGHT.mix(GRAY, 0.3),
     }
 }

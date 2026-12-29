@@ -57,7 +57,7 @@ impl Scene for Title {
 
     fn draw(&self) {
         title!(40, "NUMBER PUZZLES");
-        ink(GREY);
+        text_color(GRAY);
         center!(112, "Fill the squares that the numbers ask for");
         center!(410, "Up and down to choose, A to play");
     }

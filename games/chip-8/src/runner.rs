@@ -54,7 +54,7 @@ impl Runner {
     fn sound(&mut self) {
         let wanted = self.chip.beep > 0 && self.trouble.is_none();
         if wanted && !self.beeps {
-            music(BEEP);
+            play_music(BEEP);
         } else if !wanted && self.beeps {
             stop_music();
         }
@@ -69,7 +69,7 @@ impl Runner {
 
 impl Scene for Runner {
     fn update(&mut self) {
-        if pressed(START) {
+        if just_pressed(START) {
             self.silence();
             open(Pause::over(self));
             return;
@@ -83,17 +83,17 @@ impl Scene for Runner {
     }
 
     fn draw(&self) {
-        ink(SKY);
+        text_color(SKY);
         center!(28, "{}", self.name);
-        self.screen.draw(point(320, 216));
+        self.screen.draw(vec2(320, 216));
         if let Some(trouble) = self.trouble {
-            ink(ORANGE);
+            text_color(ORANGE);
             center!(382, "{}", explain(trouble));
-            ink(WHITE);
+            text_color(OFF_WHITE);
             center!(416, "Press START");
             return;
         }
-        ink(GREY);
+        text_color(GRAY);
         if self.chip.is_waiting_for_key() {
             center!(382, "The program waits for a button");
         } else {
@@ -134,7 +134,7 @@ impl Pause {
 }
 
 impl Scene for Pause {
-    fn see_through(&self) -> bool {
+    fn is_overlay(&self) -> bool {
         true
     }
 
@@ -142,7 +142,7 @@ impl Scene for Pause {
         if menu.button("Go on") {
             close();
         }
-        menu.pick("Speed", SPEED, &SPEEDS);
+        menu.select("Speed", SPEED, &SPEEDS);
         if menu.button("Start again") {
             go(Runner::new(&self.name, &self.program));
         }
@@ -152,7 +152,7 @@ impl Scene for Pause {
     }
 
     fn update(&mut self) {
-        if pressed(START) || pressed(B) {
+        if just_pressed(START) || just_pressed(B) {
             close();
         }
     }

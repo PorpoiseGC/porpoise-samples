@@ -9,12 +9,12 @@ use crate::{
 use porpoise::prelude::*;
 
 const GLOW: u32 = 12; // updates that something stays lit after a touch
-const RAIL: Colour = rgb(150, 178, 196);
-const BRIDGE_COLOUR: Colour = rgb(232, 150, 84);
+const RAIL: Color = rgb(150, 178, 196);
+const BRIDGE_COLOR: Color = rgb(232, 150, 84);
 const SPIN: f32 = 34.0; // degrees in an update, just after a ball went through
 const SLOWS_DOWN: f32 = 0.985;
 const STANDS_STILL: f32 = 4.0;
-const LAMP: Point = Point { x: 309.0, y: 286.0 };
+const LAMP: Vec2 = Vec2 { x: 309.0, y: 286.0 };
 const BEAM: f32 = 150.0;
 const LEFT_SIDE: i32 = 18; // where the numbers start
 const RIGHT_SIDE: i32 = 514;
@@ -30,8 +30,8 @@ pub struct Lights {
     half_turns: i32,
     /// Degrees. The lamp looks at what the player should hit.
     beam: f32,
-    pub lamp: Point,
-    pub shake: Point,
+    pub lamp: Vec2,
+    pub shake: Vec2,
 }
 
 impl Default for Lights {
@@ -44,7 +44,7 @@ impl Default for Lights {
             half_turns: 0,
             beam: 0.0,
             lamp: LAMP,
-            shake: Point::default(),
+            shake: Vec2::default(),
         }
     }
 }
@@ -103,7 +103,7 @@ fn shortest_turn(from: f32, to: f32) -> f32 {
 }
 
 /// Where the lamp should point: at what the task wants, or at the harbour, which gives the next one.
-fn aim_of(table: &Table, rules: &Rules) -> Option<Point> {
+fn aim_of(table: &Table, rules: &Rules) -> Option<Vec2> {
     if rules.storm {
         return None;
     }
@@ -115,7 +115,7 @@ impl Play {
     pub fn draw_everything(&self) {
         background(NIGHT);
         scroll(self.lights.shake);
-        draw(TABLE, point(TABLE.width() / 2.0 + 147.0, TABLE.height() / 2.0 + 16.0));
+        draw(TABLE, vec2(TABLE.width() / 2.0 + 147.0, TABLE.height() / 2.0 + 16.0));
         self.draw_beam();
         self.draw_ships();
         self.draw_lines();
@@ -125,7 +125,7 @@ impl Play {
         self.draw_bridge();
         self.draw_balls(true);
         self.sparks.draw();
-        scroll(point(0, 0));
+        scroll(vec2(0, 0));
         self.draw_numbers();
         self.draw_task();
         self.draw_words();
@@ -133,18 +133,18 @@ impl Play {
 
     fn draw_beam(&self) {
         let lamp = self.lights.lamp;
-        let end = |side: f32| lamp + point(BEAM, 0).turned(self.lights.beam + side);
+        let end = |side: f32| lamp + vec2(BEAM, 0).rotated(self.lights.beam + side);
         let (light, dark) = (GOLD.fade(0.45), GOLD.fade(0.0));
-        blend([lamp, end(-13.0), end(13.0), lamp], [light, dark, dark, light]);
+        quad_gradient([lamp, end(-13.0), end(13.0), lamp], [light, dark, dark, light]);
         circle(lamp, 7, GOLD);
     }
 
     /// The ships that are home lie around the lighthouse.
     fn draw_ships(&self) {
         for ship in 0..SHIPS {
-            let at = self.lights.lamp + point(0, 46).turned(ship as f32 * 34.0 - 85.0);
+            let at = self.lights.lamp + vec2(0, 46).rotated(ship as f32 * 34.0 - 85.0);
             let is_home = ship < self.rules.ships || self.rules.storm;
-            draw(SHIP.tint(if is_home { WHITE } else { WHITE.fade(0.22) }), at);
+            draw(SHIP.tint(if is_home { OFF_WHITE } else { OFF_WHITE.fade(0.22) }), at);
         }
     }
 
@@ -172,18 +172,18 @@ impl Play {
 
     fn draw_places(&self) {
         for (number, at) in self.table.letters.iter().enumerate() {
-            ink(if self.rules.letters[number] { GOLD } else { WHITE.fade(0.35) });
+            text_color(if self.rules.letters[number] { GOLD } else { OFF_WHITE.fade(0.35) });
             center_at!(at.x, at.y - 12.0, "{}", ["S", "E", "A"][number]);
         }
         circle(self.table.harbour, 14, RAIL);
         circle(self.table.harbour, 11, BLACK);
         // It turns about the line across the lane, so it looks lower and higher again.
-        let high = 13.0 * point(1, 0).turned(self.lights.spinner).x.abs() + 2.0;
+        let high = 13.0 * vec2(1, 0).rotated(self.lights.spinner).x.abs() + 2.0;
         let spinner = self.table.spinner;
         rectangle(spinner.x - 11.0, spinner.y - high / 2.0, 22, high, SKY);
         if self.rules.left_is_safe {
-            let arrow = point(self.table.walls[0][0].x + 14.0, 440);
-            polygon(&[arrow + point(0, -9), arrow + point(8, 5), arrow + point(-8, 5)], GREEN);
+            let arrow = vec2(self.table.walls[0][0].x + 14.0, 440);
+            polygon(&[arrow + vec2(0, -9), arrow + vec2(8, 5), arrow + vec2(-8, 5)], GREEN);
         }
     }
 
@@ -196,7 +196,7 @@ impl Play {
             draw(if self.rules.buoys[number] { BUOY_LIT } else { BUOY }, *at);
         }
         for (side, pivot) in self.table.flippers.iter().enumerate() {
-            draw(FLIPPER.scale(0.93).turn(self.physics.angle(side)), *pivot);
+            draw(FLIPPER.scale(0.93).rotate(self.physics.angle(side)), *pivot);
         }
     }
 
@@ -210,37 +210,37 @@ impl Play {
     fn draw_bridge(&self) {
         for ends in self.table.bridge.windows(2) {
             let along = (ends[1] - ends[0]).direction() * 9.0;
-            let aside = point(-along.y, along.x);
-            line(ends[0] + aside, ends[1] + aside, 2, BRIDGE_COLOUR);
-            line(ends[0] - aside, ends[1] - aside, 2, BRIDGE_COLOUR);
+            let aside = vec2(-along.y, along.x);
+            line(ends[0] + aside, ends[1] + aside, 2, BRIDGE_COLOR);
+            line(ends[0] - aside, ends[1] - aside, 2, BRIDGE_COLOR);
         }
     }
 
     fn draw_numbers(&self) {
-        ink(GREY);
+        text_color(GRAY);
         text!(LEFT_SIDE, 40, "Score");
         text!(LEFT_SIDE, 110, "Balls");
         text!(LEFT_SIDE, 180, "Counts");
         text!(RIGHT_SIDE, 40, "Best");
-        ink(WHITE);
+        text_color(OFF_WHITE);
         text!(LEFT_SIDE, 66, "{}", self.rules.score);
         text!(LEFT_SIDE, 206, "times {}", self.rules.times * if self.rules.storm { 2 } else { 1 });
         text!(RIGHT_SIDE, 66, "{}", BEST.load().max(self.rules.score));
         for ball in 0..self.balls {
-            draw(BALL, point(LEFT_SIDE + 10 + ball * 26, 150));
+            draw(BALL, vec2(LEFT_SIDE + 10 + ball * 26, 150));
         }
     }
 
     /// What to do next, in words. The lamp shows where.
     fn draw_task(&self) {
-        ink(GOLD);
+        text_color(GOLD);
         if self.physics.waits() {
             paragraph(RIGHT_SIDE, 330, SIDE_WIDTH, "Hold A, then let go");
         }
         match self.rules.task() {
             Some(task) => {
                 paragraph(RIGHT_SIDE, 120, SIDE_WIDTH, task.words);
-                ink(WHITE);
+                text_color(OFF_WHITE);
                 text!(RIGHT_SIDE, 250, "{} to go", self.rules.left);
                 text!(RIGHT_SIDE, 276, "{} s", self.rules.time / 60);
             }
@@ -255,7 +255,7 @@ impl Play {
 
     fn draw_words(&self) {
         if self.words.1 > 0 {
-            ink(GOLD);
+            text_color(GOLD);
             center_at!(self.table.middle(), 366, "{}", self.words.0);
         }
     }

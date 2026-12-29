@@ -2,7 +2,7 @@
 
 
 def flow(gc):
-    gc.play_for(2.5)
-    gc.stick(1, 0); gc.play_for(1.5); gc.stick(0, 0); gc.play_for(.7)
-    gc.stick(0, 1); gc.play_for(1.5); gc.stick(0, 0); gc.play_for(.7)
-    gc.stick(-.7, -.7); gc.play_for(2); gc.stick(0, 0); gc.play_for(2)
+    gc.wait_seconds(2.5)
+    gc.stick(1, 0); gc.wait_seconds(1.5); gc.stick(0, 0); gc.wait_seconds(.7)
+    gc.stick(0, 1); gc.wait_seconds(1.5); gc.stick(0, 0); gc.wait_seconds(.7)
+    gc.stick(-.7, -.7); gc.wait_seconds(2); gc.stick(0, 0); gc.wait_seconds(2)

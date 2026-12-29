@@ -37,18 +37,18 @@ it!("sends the page with everything filled in", {
 
 it!("switches the lamp, and sends the browser back", {
     start(Panel::default());
-    fill_in("/lamp", "colour=green");
-    expect(LAMPS[the::<Panel>().lamp].0).to_be("green");
+    fill_in("/lamp", "color=green");
+    expect(LAMPS[current_scene::<Panel>().lamp].0).to_be("green");
     hear(ARRIVED);
     expect_in(&page(), "Location: /");
     expect_in(&open_page("/state"), "green");
 });
 
-it!("leaves the lamp alone for a colour that it does not have", {
+it!("leaves the lamp alone for a color that it does not have", {
     start(Panel::default());
-    fill_in("/lamp", "colour=plaid");
+    fill_in("/lamp", "color=plaid");
     fill_in("/lamp", "");
-    expect(the::<Panel>().lamp).to_be(0);
+    expect(current_scene::<Panel>().lamp).to_be(0);
     expect(count(LAMP)).to_be(1);
 });
 
@@ -69,8 +69,8 @@ it!("never lets a message become a part of the page", {
 it!("cuts a message that is too long, and keeps it in one line of the answer", {
     start(Panel::default());
     fill_in("/message", &format!("words=a%0Ab{}", "c".repeat(200)));
-    expect(the::<Panel>().message.len()).to_be(LONGEST_MESSAGE);
-    expect(the::<Panel>().message.starts_with("a bc")).to_be(true);
+    expect(current_scene::<Panel>().message.len()).to_be(LONGEST_MESSAGE);
+    expect(current_scene::<Panel>().message.starts_with("a bc")).to_be(true);
 });
 
 it!("sends the answer that the player chooses", {
@@ -94,8 +94,8 @@ it!("says when a page is not there", {
 it!("keeps the longest message inside its box", {
     start(Panel::default());
     fill_in("/message", &format!("words={}", "W".repeat(LONGEST_MESSAGE)));
-    let lines = TINY.lines(&the::<Panel>().message, 380.0).count();
-    expect(228 + lines as i32 * TINY.height as i32).to_be_below(310);
+    let lines = TINY.lines(&current_scene::<Panel>().message, 380.0).count();
+    expect(228 + lines as i32 * TINY.height as i32).to_be_less_than(310);
 });
 
 it!("says when there is no network", {

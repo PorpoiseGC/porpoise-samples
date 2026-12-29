@@ -27,7 +27,7 @@ impl Loudness {
             self.sum += part * part;
             self.count += 1;
             if self.count == BAR {
-                self.bars.push_back((self.sum / BAR as f32).root());
+                self.bars.push_back((self.sum / BAR as f32).sqrt());
                 self.sum = 0.0;
                 self.count = 0;
             }

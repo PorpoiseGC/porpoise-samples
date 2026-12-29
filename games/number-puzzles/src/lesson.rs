@@ -19,10 +19,10 @@ pub struct Lesson {
 
 impl Scene for Lesson {
     fn update(&mut self) {
-        if pressed(A) || pressed(START) {
+        if just_pressed(A) || just_pressed(START) {
             LESSON_SEEN.save(true);
             go(Play::new(self.then));
-        } else if pressed(B) {
+        } else if just_pressed(B) {
             go(Title::at(self.then));
         }
     }
@@ -31,28 +31,28 @@ impl Scene for Lesson {
         title!(30, "How to play");
         center!(106, "Numbers say how many squares in a line are filled.");
         self.draw_example();
-        ink(WHITE);
+        text_color(OFF_WHITE);
         center!(270, "2 1 means: 2 side by side, a gap, then 1.");
         center!(298, "Where they start is for you to find out.");
         center!(324, "The numbers above the board do the same for columns.");
-        ink(GREEN);
+        text_color(GREEN);
         center!(362, "Green: this line is right");
-        ink(RED);
+        text_color(RED);
         center!(388, "Red: this line cannot be right");
-        ink(GREY);
+        text_color(GRAY);
         center!(430, "A  play        B  back");
     }
 }
 
 impl Lesson {
     fn draw_example(&self) {
-        ink(WHITE);
+        text_color(OFF_WHITE);
         right!(LEFT - 14, TOP + 8, "2 1");
         for (number, square) in EXAMPLE.chars().enumerate() {
-            let colour = if square == '#' { GOLD } else { rgb(38, 44, 72) };
-            rectangle(LEFT + number as i32 * SQUARE, TOP, SQUARE - 3, SQUARE - 3, colour);
+            let color = if square == '#' { GOLD } else { rgb(38, 44, 72) };
+            rectangle(LEFT + number as i32 * SQUARE, TOP, SQUARE - 3, SQUARE - 3, color);
         }
-        ink(GOLD);
+        text_color(GOLD);
         for (first, long, words) in POINTERS {
             rectangle(LEFT + first * SQUARE, TOP + SQUARE + 4, long * SQUARE - 3, 3, GOLD);
             center_at!(LEFT + first * SQUARE + long * SQUARE / 2, TOP + SQUARE + 14, "{words}");

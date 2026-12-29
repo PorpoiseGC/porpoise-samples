@@ -17,7 +17,7 @@ const FASTEST: f32 = 13.0; // metres in a second
 const BUMPER_KICK: f32 = 4.6;
 const SLING_KICK: f32 = 4.2;
 const SAVING_KICK: f32 = 9.0;
-const HARBOUR_KICK: Point = Point { x: 1.6, y: 2.4 };
+const HARBOUR_KICK: Vec2 = Vec2 { x: 1.6, y: 2.4 };
 const STAYS_IN_HARBOUR: u32 = 70; // updates
 const REACH: f32 = 11.0; // how near the ball must come to a letter, the spinner or the harbour
 const MOUTH: f32 = 17.0; // the same for the bridge, which is as wide as its walls
@@ -37,9 +37,9 @@ pub struct Physics {
 pub struct Ball {
     body: RigidBodyHandle,
     shape: ColliderHandle,
-    pub at: Point,
+    pub at: Vec2,
     /// Dots in one update.
-    pub speed: Point,
+    pub speed: Vec2,
     state: State,
     /// What it is over right now, so that this counts once.
     over: Option<Part>,
@@ -83,7 +83,7 @@ impl Physics {
         let body = RigidBodyBuilder::dynamic().translation(metres(at)).ccd_enabled(true).can_sleep(false);
         let shape = ColliderBuilder::ball(BALL_RADIUS / PIXELS).restitution(0.4).friction(0.1);
         let (body, shape) = self.world.insert(body, shape);
-        self.balls.push(Ball { body, shape, at, speed: Point::default(), state: State::Rolls, over: None });
+        self.balls.push(Ball { body, shape, at, speed: Vec2::default(), state: State::Rolls, over: None });
     }
 
     /// Takes lost balls off the table, and says how many there were.
@@ -118,12 +118,12 @@ impl Physics {
     /// Shoots the ball that waits. `speed` is in metres a second.
     pub fn launch(&mut self, speed: f32) {
         if let Some(number) = self.balls.iter().position(|ball| self.waits_there(ball)) {
-            self.give_speed(number, point(0, -speed));
+            self.give_speed(number, vec2(0, -speed));
         }
     }
 
     /// Pushes the whole table, which every ball feels.
-    pub fn nudge(&mut self, push: Point) {
+    pub fn nudge(&mut self, push: Vec2) {
         for number in 0..self.balls.len() {
             let speed = self.balls[number].speed * (UPDATES / PIXELS);
             self.give_speed(number, speed + push);
@@ -133,24 +133,24 @@ impl Physics {
     /// Throws a ball back up that rolls to the drain at the side.
     pub fn save_at_side(&mut self) {
         if let Some(number) = self.balls.iter().position(|ball| matches!(ball.over, Some(Part::Outside(_)))) {
-            self.give_speed(number, point(0, -SAVING_KICK));
+            self.give_speed(number, vec2(0, -SAVING_KICK));
         }
     }
 
     #[cfg(test)]
-    pub fn put_ball(&mut self, at: Point) {
+    pub fn put_ball(&mut self, at: Vec2) {
         self.world.bodies[self.balls[0].body].set_translation(metres(at), true);
         self.balls[0].at = at;
-        self.give_speed(0, Point::default());
+        self.give_speed(0, Vec2::default());
     }
 
     /// In metres a second.
-    pub fn give_speed(&mut self, number: usize, speed: Point) {
+    pub fn give_speed(&mut self, number: usize, speed: Vec2) {
         self.world.bodies[self.balls[number].body].set_linvel(Vector::new(speed.x, speed.y), true);
     }
 
     /// One update of the game. Calls `touch` for each part that a ball touches, with the place of the ball.
-    pub fn update(&mut self, lifted: [bool; 2], mut touch: impl FnMut(Part, Point)) {
+    pub fn update(&mut self, lifted: [bool; 2], mut touch: impl FnMut(Part, Vec2)) {
         for _ in 0..STEPS {
             self.move_flippers(lifted);
             self.world.step();
@@ -171,7 +171,7 @@ impl Physics {
     fn move_flippers(&mut self, lifted: [bool; 2]) {
         for (side, up) in lifted.into_iter().enumerate() {
             let goal = if up { FLIPPER_REST * 2.0 } else { 0.0 };
-            self.lift[side] = self.lift[side].towards(goal, FLIP);
+            self.lift[side] = self.lift[side].move_towards(goal, FLIP);
             let rotation = Rotation::new(self.angle(side) * RADIANS);
             self.world.bodies[self.flippers[side]].set_next_kinematic_rotation(rotation);
         }
@@ -185,16 +185,16 @@ impl Physics {
         }
         let body = &mut self.world.bodies[ball.body];
         let speed = body.linvel();
-        let length = point(speed.x, speed.y).length();
+        let length = vec2(speed.x, speed.y).length();
         if length > FASTEST {
             body.set_linvel(speed * (FASTEST / length), true);
         }
         let (at, speed) = (body.translation(), body.linvel());
-        ball.at = point(at.x, at.y) * PIXELS;
-        ball.speed = point(speed.x, speed.y) * (PIXELS / UPDATES);
+        ball.at = vec2(at.x, at.y) * PIXELS;
+        ball.speed = vec2(speed.x, speed.y) * (PIXELS / UPDATES);
     }
 
-    fn find_touches(&mut self, number: usize, touch: &mut impl FnMut(Part, Point)) {
+    fn find_touches(&mut self, number: usize, touch: &mut impl FnMut(Part, Vec2)) {
         let ball = &self.balls[number];
         let mut kick = None;
         for pair in self.world.contact_pairs_with(ball.shape).filter(|pair| pair.has_any_active_contact()) {
@@ -209,13 +209,13 @@ impl Physics {
     }
 
     /// The speed that bumpers and slings give to the ball: straight away from them.
-    fn kick(&self, part: Part, ball: Point) -> Option<Point> {
+    fn kick(&self, part: Part, ball: Vec2) -> Option<Vec2> {
         match part {
             Part::Bumper(number) => Some((ball - self.table.bumpers[number]).direction() * BUMPER_KICK),
             Part::Sling(side) => {
                 let [top, bottom, _] = self.table.slings[side][..] else { return None };
                 let along = (bottom - top).direction();
-                let away = if side == 0 { point(along.y, -along.x) } else { point(-along.y, along.x) };
+                let away = if side == 0 { vec2(along.y, -along.x) } else { vec2(-along.y, along.x) };
                 ((ball - top).dot(away) > 0.0).then(|| away * SLING_KICK)
             }
             _ => None,
@@ -223,7 +223,7 @@ impl Physics {
     }
 
     /// Places that a ball rolls over and does not bounce off.
-    fn find_places(&mut self, number: usize, touch: &mut impl FnMut(Part, Point)) {
+    fn find_places(&mut self, number: usize, touch: &mut impl FnMut(Part, Vec2)) {
         let ball = &self.balls[number];
         if !matches!(ball.state, State::Rolls) {
             return;
@@ -248,7 +248,7 @@ impl Physics {
 
     fn place_under(&self, ball: &Ball) -> Option<Part> {
         let table = &self.table;
-        let near = |place: Point| ball.at.near(place, REACH);
+        let near = |place: Vec2| ball.at.near(place, REACH);
         if let Some(number) = table.letters.iter().position(|letter| near(*letter)) {
             return Some(Part::Letter(number));
         }
@@ -278,7 +278,7 @@ impl Physics {
         self.world.bodies[self.balls[number].body].set_enabled(false);
     }
 
-    fn put_down(&mut self, number: usize, speed: Point) {
+    fn put_down(&mut self, number: usize, speed: Vec2) {
         let ball = &mut self.balls[number];
         ball.state = State::Rolls;
         let body = &mut self.world.bodies[ball.body];
@@ -287,7 +287,7 @@ impl Physics {
         self.give_speed(number, speed);
     }
 
-    fn move_by_hand(&mut self, number: usize, touch: &mut impl FnMut(Part, Point)) {
+    fn move_by_hand(&mut self, number: usize, touch: &mut impl FnMut(Part, Vec2)) {
         let ball = &mut self.balls[number];
         match &mut ball.state {
             State::Rolls => {}
@@ -314,18 +314,18 @@ impl Physics {
 
 const RADIANS: f32 = core::f32::consts::PI / 180.0;
 
-fn metres(at: Point) -> Vector {
+fn metres(at: Vec2) -> Vector {
     Vector::new(at.x / PIXELS, at.y / PIXELS)
 }
 
 /// A wall with round ends.
-fn bar(from: Point, to: Point) -> ColliderBuilder {
+fn bar(from: Vec2, to: Vec2) -> ColliderBuilder {
     ColliderBuilder::capsule_from_endpoints(metres(from), metres(to), WALL_HALF / PIXELS)
         .restitution(0.45)
         .friction(0.1)
 }
 
-fn add_flipper(world: &mut PhysicsWorld, pivot: Point, parts: &mut Vec<(ColliderHandle, Part)>) -> RigidBodyHandle {
+fn add_flipper(world: &mut PhysicsWorld, pivot: Vec2, parts: &mut Vec<(ColliderHandle, Part)>) -> RigidBodyHandle {
     let body = RigidBodyBuilder::kinematic_position_based().translation(metres(pivot));
     let tip = Vector::new(FLIPPER_LONG / PIXELS, 0.0);
     let shape = ColliderBuilder::capsule_from_endpoints(Vector::new(0.0, 0.0), tip, FLIPPER_HALF / PIXELS);

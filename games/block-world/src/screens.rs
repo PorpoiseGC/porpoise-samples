@@ -22,8 +22,8 @@ impl Scene for Title {
     fn draw(&self) {
         background(NIGHT);
         title!(60, "BLOCK WORLD");
-        draw(LOGO, point(320, 180));
-        ink(GREY);
+        draw(LOGO, vec2(320, 180));
+        text_color(GRAY);
         center!(346, "Stick: walk      C-stick: look      A: jump");
         center!(374, "R: dig      L: put a block      D-pad: which block");
         center!(402, "START: save and pause");
@@ -34,7 +34,7 @@ impl Scene for Title {
 pub struct Pause;
 
 impl Scene for Pause {
-    fn see_through(&self) -> bool {
+    fn is_overlay(&self) -> bool {
         true
     }
 

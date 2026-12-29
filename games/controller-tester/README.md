@@ -39,10 +39,10 @@ self.left |= stick.x < -NEARLY_ALL;
 self.right |= stick.x > NEARLY_ALL;
 ```
 
-**One white disc is every button.** The program draws it in different sizes and colours. There is no picture for each button.
+**One white disc is every button.** The program draws it in different sizes and colors. There is no picture for each button.
 
 ```rust
-draw(DISC.scale(width / DISC_SIZE).tint(colour), at + point(x, y));
+draw(DISC.scale(width / DISC_SIZE).tint(color), at + vec2(x, y));
 ```
 
 **The order of drawing matters for speed.** All boxes come first, then all round things, then all words. The graphics chip then gets three large pieces and not dozens of small ones.
@@ -56,7 +56,7 @@ Tests press a button on one controller and look at the others, pull one out, and
 ## Try this
 
 - Change `NEARLY_ALL` in `src/seen.rs`: how far must a stick go to count?
-- Give a part that works a colour of your own: `WORKED` in `src/panel.rs`.
+- Give a part that works a color of your own: `WORKED` in `src/panel.rs`.
 - Read the small numbers under a stick. They come straight from the controller, so they show a worn one.
 
 ## What is not checked

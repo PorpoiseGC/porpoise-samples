@@ -1,6 +1,6 @@
 //! Web panel: a page from the console, with a lamp to switch and words to send to the TV. The player can answer.
 use porpoise::{
-    net::{Site, Visit},
+    net::{Request, WebServer},
     prelude::*,
 };
 
@@ -14,15 +14,15 @@ scenes!(Panel);
 const PORT: u16 = 8080; // also in Cargo.toml, for Dolphin. With 80 the address would need no number, but a Mac often uses that itself
 const LONGEST_MESSAGE: usize = 60; // letters
 
-/// The colours of the lamp, by the names that the page uses.
-const LAMPS: [(&str, Colour); 5] =
+/// The colors of the lamp, by the names that the page uses.
+const LAMPS: [(&str, Color); 5] =
     [("off", rgb(48, 54, 80)), ("red", RED), ("gold", GOLD), ("green", GREEN), ("blue", BLUE)];
 
 /// What the player can answer.
 const REPLIES: [&str; 5] = ["Hello!", "Yes", "No", "Five more minutes", "Come and play"];
 
 struct Panel {
-    site: Site,
+    site: WebServer,
     lamp: usize,
     message: String,
     /// The answer that the page shows, and the one that the player looks at.
@@ -32,7 +32,7 @@ struct Panel {
 
 impl Default for Panel {
     fn default() -> Self {
-        Panel { site: Site::open(PORT), lamp: 0, message: String::new(), reply: 0, chosen: 0 }
+        Panel { site: WebServer::open(PORT), lamp: 0, message: String::new(), reply: 0, chosen: 0 }
     }
 }
 
@@ -42,8 +42,8 @@ impl Scene for Panel {
     }
 
     fn update(&mut self) {
-        if let Some(visit) = self.site.visit() {
-            self.answer(visit);
+        if let Some(request) = self.site.next_request() {
+            self.answer(request);
         }
 
         let step = menu_x();
@@ -51,7 +51,7 @@ impl Scene for Panel {
             self.chosen = (self.chosen as i32 + step).rem_euclid(REPLIES.len() as i32) as usize;
             play(STEP);
         }
-        if pressed(A) {
+        if just_pressed(A) {
             self.reply = self.chosen;
             play(SENT);
         }
@@ -67,19 +67,19 @@ impl Scene for Panel {
 
 impl Panel {
     /// Sends the page that was asked for. The buttons on the page ask for `/lamp` and `/message`.
-    fn answer(&mut self, visit: Visit) {
-        match visit.path.as_str() {
-            "/" => visit.show(&page::main_page(self)),
-            "/state" => visit.answer("text/plain", page::state(self).as_bytes()),
+    fn answer(&mut self, request: Request) {
+        match request.path.as_str() {
+            "/" => request.send_html(&page::main_page(self)),
+            "/state" => request.respond("text/plain", page::state(self).as_bytes()),
             "/lamp" => {
-                self.switch_lamp(&visit.field("colour").unwrap_or_default());
-                visit.go_to("/");
+                self.switch_lamp(&request.field("color").unwrap_or_default());
+                request.redirect("/");
             }
             "/message" => {
-                self.take_message(&visit.field("words").unwrap_or_default());
-                visit.go_to("/");
+                self.take_message(&request.field("words").unwrap_or_default());
+                request.redirect("/");
             }
-            _ => visit.not_found(),
+            _ => request.not_found(),
         }
     }
 
@@ -103,31 +103,31 @@ impl Panel {
         match self.site.address() {
             Ok(address) => {
                 center!(104, "Open this on a phone in the same network:");
-                ink(SKY);
+                text_color(SKY);
                 center!(134, "{address}");
             }
             Err(why) => {
-                ink(ORANGE);
+                text_color(ORANGE);
                 center!(118, "{why}");
             }
         }
     }
 
     fn draw_lamp(&self) {
-        let (_, colour) = LAMPS[self.lamp];
-        draw(LAMP.tint(colour), point(100, 250));
-        draw(SHINE, point(100, 250));
+        let (_, color) = LAMPS[self.lamp];
+        draw(LAMP.tint(color), vec2(100, 250));
+        draw(SHINE, vec2(100, 250));
     }
 
     fn draw_message(&self) {
         rectangle(180, 190, 420, 120, rgb(24, 28, 48));
-        ink(GREY);
+        text_color(GRAY);
         if self.message.is_empty() {
             text!(200, 200, "No message yet");
             return;
         }
         text!(200, 200, "Somebody says:");
-        ink(WHITE);
+        text_color(OFF_WHITE);
         if SMALL.lines(&self.message, 380.0).count() > 3 {
             font(&TINY); // so that a long message stays inside the box
         }
@@ -135,11 +135,11 @@ impl Panel {
     }
 
     fn draw_replies(&self) {
-        ink(GREY);
+        text_color(GRAY);
         center!(334, "Your answer: left and right to choose, A to send");
-        ink(ACCENT);
+        text_color(ACCENT);
         center!(366, "<  {}  >", REPLIES[self.chosen]);
-        ink(GREY);
+        text_color(GRAY);
         center!(410, "The page shows: {}", REPLIES[self.reply]);
     }
 }

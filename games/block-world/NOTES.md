@@ -28,13 +28,13 @@ Making a world takes one row of ground or trees, or one chunk, in each update: 2
 
 ## Pleasant
 
-- `Mesh`, `Solid` and `draw(&shape, at)` are the right size. A chunk is one `Option<Solid>`, and dropping it is safe.
+- `MeshBuilder`, `Mesh` and `draw(&shape, at)` are the right size. A chunk is one `Option<Mesh>`, and dropping it is safe.
 - What is not in the picture is left out by itself: up to 51 of the 72 chunks.
 - The save was three lines, and the message for a missing card came for free.
 
 ## Awkward, with the line I wish for
 
-This program asked for eight things that Porpoise has since: meshes that meet without gaps, `tint` on a mesh with a picture, `memory_left()`, `face_shaded`, `floor` and `round`, saving maps with any key, `pull_triggers` in tests, and `PLAIN` for pure white. The changes are still packed into numbers and the corners have no soft shadows, because it works as it is.
+This program asked for eight things that Porpoise has since: meshes that meet without gaps, `tint` on a mesh with a picture, `memory_left()`, `face_with_colors`, `floor` and `round`, saving maps with any key, `pull_triggers` in tests, and `WHITE` for pure white. The changes are still packed into numbers and the corners have no soft shadows, because it works as it is.
 
 - **Every scene needs `Default`.** A world that takes 264 updates has no sensible default, so `Play` is both the loading screen and the game.
 

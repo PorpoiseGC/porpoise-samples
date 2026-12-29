@@ -23,9 +23,9 @@ porpoise dev star-catcher
 
 ```rust
 struct Play {
-    ship: Point,
-    stars: Vec<Point>,
-    rocks: Vec<Point>,
+    ship: Vec2,
+    stars: Vec<Vec2>,
+    rocks: Vec<Vec2>,
     score: i32,
     lives: i32,
 }
@@ -60,7 +60,7 @@ it!("takes a life for a rock", {
     a_game_with(|play| play.rocks = vec![play.ship]);
 
     wait(1);
-    expect(the::<Play>().lives).to_be(2);
+    expect(current_scene::<Play>().lives).to_be(2);
     expect(count(HEART)).to_be(2);
     hear(CRASH);
 });

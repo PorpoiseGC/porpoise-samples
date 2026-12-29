@@ -4,5 +4,5 @@ build = "true"
 
 [budget.default]
 draws = 8
-corners = 1200
+all_vertices = 1200
 overdraw = 1.0

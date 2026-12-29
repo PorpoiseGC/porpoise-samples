@@ -5,12 +5,12 @@ use crate::{
     *,
 };
 
-const SHADE: Colour = rgb(24, 28, 48);
+const SHADE: Color = rgb(24, 28, 48);
 
 /// One slot, and what is known about its card.
 #[derive(Default)]
 struct Side {
-    reading: Reading<CardList>,
+    reading: Pending<CardList>,
     answer: Option<Answer>,
 }
 
@@ -101,13 +101,13 @@ impl Scene for Browse {
 
     fn update(&mut self) {
         self.take_answers();
-        if menu_x() != 0 || pressed(L) || pressed(R) {
+        if menu_x() != 0 || just_pressed(L) || just_pressed(R) {
             self.change_slot();
         }
         if menu_y() != 0 {
             self.notice = Notice::Nothing;
         }
-        if pressed(X) {
+        if just_pressed(X) {
             self.notice = Notice::Nothing;
             self.read_both_cards();
         }
@@ -151,7 +151,7 @@ impl Details<'_> {
 fn log_answer(slot: Slot, answer: &Answer) {
     match answer {
         Ok(card) => log!("card {slot:?} {}", card.files.len()),
-        Err(NoFile::NoCard) => log!("card {slot:?} none"),
+        Err(FileError::NoCard) => log!("card {slot:?} none"),
         Err(problem) => log!("card {slot:?} {problem:?}"),
     }
 }

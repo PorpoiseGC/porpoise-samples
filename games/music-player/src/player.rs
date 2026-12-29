@@ -41,39 +41,39 @@ impl Player {
     }
 
     fn listen_to_buttons(&mut self) {
-        if pressed(A) {
+        if just_pressed(A) {
             self.song.pause(!self.song.paused);
         }
         if menu_x() != 0 {
             self.song.jump(menu_x() * JUMP);
             log!("jump to {}", self.song.seconds_heard());
         }
-        if pressed(R) && self.has_next() {
+        if just_pressed(R) && self.has_next() {
             self.start(self.number + 1);
         }
-        if pressed(L) {
+        if just_pressed(L) {
             self.go_back();
         }
-        if pressed(B) {
+        if just_pressed(B) {
             close();
         }
     }
 
     /// The newest bar is at the right.
-    fn draw_loudness(&self, area: Area) {
+    fn draw_loudness(&self, area: Rect) {
         let step = area.width / BARS as f32;
         for bar in 0..BARS {
             let loud = self.song.loudness.before(self.song.heard(), BARS - bar);
             let height = 2.0 + (area.height - 2.0) * (loud * 1.8).min(1.0);
-            let colour = BLUE.mix(PINK, loud * 2.0);
-            rectangle(area.x + bar as f32 * step, area.y + area.height - height, step - 2.0, height, colour);
+            let color = BLUE.mix(PINK, loud * 2.0);
+            rectangle(area.x + bar as f32 * step, area.y + area.height - height, step - 2.0, height, color);
         }
     }
 
-    fn draw_progress(&self, area: Area) {
+    fn draw_progress(&self, area: Rect) {
         let done = self.song.share() * area.width;
         rectangle(area.x, area.y, done, area.height, ACCENT);
-        draw(KNOB, point(area.x + done, area.y + area.height / 2.0));
+        draw(KNOB, vec2(area.x + done, area.y + area.height / 2.0));
     }
 
     fn name(&self) -> &str {
@@ -99,7 +99,7 @@ impl Scene for Player {
     fn view(&mut self, ui: &mut Ui) {
         let song = &self.song;
         let button_a = if song.paused { "play" } else { "pause" };
-        view!(ui, <column class="px-20 py-8 text-center text-grey">
+        view!(ui, <column class="px-20 py-8 text-center text-gray">
             "Song {self.number + 1} of {self.songs.len()}"
             <title class="truncate">"{self.name()}"</title>
             "{song.describe()}"
@@ -108,7 +108,7 @@ impl Scene for Player {
             } else {
                 <space name="loudness" class="h-32" />
                 <space class="h-8" />
-                <space name="progress" class="h-2 bg-grey/40" />
+                <space name="progress" class="h-2 bg-gray/40" />
                 <row class="pt-2 text-white">
                     <text class="flex-1 text-left">"{minutes(song.seconds_heard())}"</text>
                     if song.paused { "Paused" }
@@ -123,8 +123,8 @@ impl Scene for Player {
 
     fn draw(&self) {
         if self.song.problem.is_none() {
-            self.draw_loudness(area("loudness"));
-            self.draw_progress(area("progress"));
+            self.draw_loudness(element_rect("loudness"));
+            self.draw_progress(element_rect("progress"));
         }
     }
 }

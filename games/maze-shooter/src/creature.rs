@@ -17,7 +17,7 @@ pub enum Kind {
 
 pub struct Creature {
     pub kind: Kind,
-    pub at: Point,
+    pub at: Vec2,
     pub lives: i32,
     pub awake: bool,
     /// Counts down after a hit, and it is red as long.
@@ -25,7 +25,7 @@ pub struct Creature {
 }
 
 impl Creature {
-    pub fn new(kind: Kind, at: Point) -> Creature {
+    pub fn new(kind: Kind, at: Vec2) -> Creature {
         let lives = match kind {
             Kind::Slime => 3,
             Kind::Bat => 1,
@@ -41,7 +41,7 @@ impl Creature {
     }
 
     /// Comes closer to the player. True on the update in which it wakes up.
-    pub fn update(&mut self, level: &Level, player: Point) -> bool {
+    pub fn update(&mut self, level: &Level, player: Vec2) -> bool {
         self.sore = self.sore.saturating_sub(1);
         if !self.awake {
             self.awake = self.at.near(player, FAR) && level.can_see(self.at, player);
@@ -58,42 +58,42 @@ impl Creature {
         match self.kind {
             Kind::Slime => 0.045,
             // A bat comes in rushes.
-            Kind::Bat => 0.05 + 0.05 * (time() as f32 * 6.0).sine(),
+            Kind::Bat => 0.05 + 0.05 * (update_count() as f32 * 6.0).sin_degrees(),
         }
     }
 
-    pub fn can_bite(&self, player: Point) -> bool {
+    pub fn can_bite(&self, player: Vec2) -> bool {
         self.at.near(player, CLOSE)
     }
 
     /// Takes one life and throws it back.
-    pub fn hit(&mut self, level: &Level, direction: Point) {
+    pub fn hit(&mut self, level: &Level, direction: Vec2) {
         self.lives -= 1;
         self.sore = 14;
         self.awake = true;
         level.walk(&mut self.at, direction * PUSH, HALF);
     }
 
-    pub fn foot(&self) -> Place {
+    pub fn foot(&self) -> Vec3 {
         let height = match self.kind {
             Kind::Slime => 0.0,
-            Kind::Bat => 1.2 + 0.25 * (time() as f32 * 5.0).sine(),
+            Kind::Bat => 1.2 + 0.25 * (update_count() as f32 * 5.0).sin_degrees(),
         };
-        place(self.at.x, height, self.at.y)
+        vec3(self.at.x, height, self.at.y)
     }
 
     pub fn draw(&self) {
         let picture = match self.kind {
-            Kind::Slime => SLIME.frame(time() / 16 % 2, 2, 1),
-            Kind::Bat => BAT.frame(time() / 7 % 2, 2, 1),
+            Kind::Slime => SLIME.frame(update_count() / 16 % 2, 2, 1),
+            Kind::Bat => BAT.frame(update_count() / 7 % 2, 2, 1),
         };
-        let colour = if self.sore > 0 { RED } else { WHITE };
-        draw(picture.tint(colour).standing(2.0), self.foot());
+        let color = if self.sore > 0 { RED } else { OFF_WHITE };
+        draw(picture.tint(color).billboard(2.0), self.foot());
     }
 }
 
 /// The first creature that a shot meets, unless a wall comes before it.
-pub fn in_front(creatures: &[Creature], level: &Level, from: Point, direction: Point) -> Option<usize> {
+pub fn in_front(creatures: &[Creature], level: &Level, from: Vec2, direction: Vec2) -> Option<usize> {
     let mut nearest = level.distance_to_wall(from, direction);
     let mut found = None;
     for (number, creature) in creatures.iter().enumerate() {

@@ -16,11 +16,11 @@ def tile(name, square):
     png(ASSETS / f'{name}.png', SIDE, SIDE, dots)
 
 
-def rough(colour, spread, seed):
-    """One colour that is a little lighter or darker in each square."""
+def rough(color, spread, seed):
+    """One color that is a little lighter or darker in each square."""
     dice = random.Random(seed)
     shades = [dice.choice((-1, -.5, 0, 0, .5, 1)) * spread for _ in range(SMALL * SMALL)]
-    return lambda x, y: tuple(max(0, min(255, round(part + shades[y * SMALL + x]))) for part in colour)
+    return lambda x, y: tuple(max(0, min(255, round(part + shades[y * SMALL + x]))) for part in color)
 
 
 def blocks():

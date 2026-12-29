@@ -31,7 +31,7 @@
 
     @match (&self.notice)
         @case (Notice::Nothing)
-            <text class="text-center text-grey">A  choose    L R  other slot    X  read again</text>
+            <text class="text-center text-gray">A  choose    L R  other slot    X  read again</text>
         @case (Notice::Good(words))
             <text class="text-center text-green">{{ words }}</text>
         @case (Notice::Bad(words))

@@ -49,7 +49,7 @@ fn jumps_after_leaving(updates: u32) -> bool {
 it!("stands on the ground", {
     let (_, hero) = room(TALL);
     expect(hero.on_ground).to_be(true);
-    expect(hero.at.y + HALF.y).to_be_near(8 * SIDE);
+    expect(hero.at.y + HALF.y).to_be_close_to(8 * SIDE);
 });
 
 it!("runs, and stops at a wall", {
@@ -57,12 +57,12 @@ it!("runs, and stops at a wall", {
     for _ in 0..120 {
         hero.step(RUN, &level);
     }
-    expect(hero.at.x + HALF.x).to_be_near(4 * SIDE);
+    expect(hero.at.x + HALF.x).to_be_close_to(4 * SIDE);
 });
 
 it!("jumps higher when A is held", {
-    expect(height_of_jump(2)).to_be_below(40);
-    expect(height_of_jump(30)).to_be_above(3 * SIDE); // three squares, which the level needs
+    expect(height_of_jump(2)).to_be_less_than(40);
+    expect(height_of_jump(30)).to_be_greater_than(3 * SIDE); // three squares, which the level needs
 });
 
 it!("does not jump again in the air", {
@@ -113,19 +113,19 @@ it!("takes a coin once", {
     wait(30);
     see("1 of 1");
     hear(DING);
-    expect(the::<Play>().coins).to_be(1);
+    expect(current_scene::<Play>().coins).to_be(1);
 });
 
 it!("loses a heart on spikes and comes back to the start", {
     start(Play::in_level("\n\n@ ^\n####"));
-    let home = the::<Play>().home;
+    let home = current_scene::<Play>().home;
     push_stick(1, 0);
     wait(40);
     push_stick(0, 0);
     expect(count(HEART)).to_be(2);
     hear(OUCH);
     wait(60);
-    expect(the::<Play>().hero.at.x).to_be(home.x);
+    expect(current_scene::<Play>().hero.at.x).to_be(home.x);
 });
 
 it!("loses a heart in a pit", {
@@ -141,8 +141,8 @@ it!("comes back at the last flag", {
     wait(70);
     push_stick(0, 0);
     wait(60);
-    expect(the::<Play>().hearts).to_be(2);
-    expect(the::<Play>().hero.at.x).to_be((2 * SIDE + SIDE / 2) as f32);
+    expect(current_scene::<Play>().hearts).to_be(2);
+    expect(current_scene::<Play>().hero.at.x).to_be((2 * SIDE + SIDE / 2) as f32);
 });
 
 it!("ends without hearts", {
@@ -154,7 +154,7 @@ it!("ends without hearts", {
     see("NO HEARTS LEFT");
     push_stick(0, 0);
     press(A);
-    expect(scene()).to_be("Play");
+    expect(scene_name()).to_be("Play");
 });
 
 it!("wins at the golden flag and keeps the best time", {
@@ -186,7 +186,7 @@ it!("pauses and goes on", {
     wait(100);
     press(A);
     dont_see("Paused");
-    expect(the::<Play>().updates).to_be_below(10); // the clock stood still meanwhile
+    expect(current_scene::<Play>().updates).to_be_less_than(10); // the clock stood still meanwhile
 });
 
 it!("moves the view, but not past the ends", {
@@ -210,10 +210,10 @@ it!("has a level that can be finished", {
     let level = Grid::from_text(LEVEL);
     let is_one_of = |x: i32, y: i32, what: &str| level.get(x, y).is_some_and(|square| what.contains(*square));
     for _ in 0..60 * 60 {
-        if scene() != "Play" {
+        if scene_name() != "Play" {
             break;
         }
-        let hero = &the::<Play>().hero;
+        let hero = &current_scene::<Play>().hero;
         let (x, y) = ((hero.at.x as i32 + 28) / SIDE, (hero.at.y + HALF.y - 1.0) as i32 / SIDE);
         let must_jump = !is_one_of(x, y + 1, "#=") || is_one_of(x, y, "#=^");
         if hero.on_ground && must_jump {

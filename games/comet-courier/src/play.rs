@@ -6,7 +6,7 @@ use crate::{
 
 #[derive(Default)]
 pub struct Loading {
-    file: Option<Reading>,
+    file: Option<Pending>,
     shown: u32,
 }
 
@@ -18,7 +18,7 @@ impl Scene for Loading {
     fn update(&mut self) {
         self.shown += 1;
         let Some(answer) = self.file.as_mut().and_then(|file| file.take()) else { return };
-        let sky = answer.ok().and_then(|bytes| Picture::from_blocks(512, 512, &bytes));
+        let sky = answer.ok().and_then(|bytes| Canvas::from_blocks(512, 512, &bytes));
         if sky.is_some() {
             log!("COMET backdrop ok {} {}", self.shown * 1000 / 60, self.shown);
         } else {
@@ -27,24 +27,24 @@ impl Scene for Loading {
         fade_to(Play::new(sky));
     }
     fn draw(&self) {
-        draw(SPINNER.turn(self.shown as f32 * 6.0), point(320, 220));
+        draw(SPINNER.rotate(self.shown as f32 * 6.0), vec2(320, 220));
         center!(280, "Loading");
     }
 }
 
 pub struct Play {
     game: Game,
-    sky: Option<Picture>,
-    sparks: Sparks,
-    eye: Place,
+    sky: Option<Canvas>,
+    sparks: Particles,
+    eye: Vec3,
 }
 
 impl Play {
-    pub fn new(sky: Option<Picture>) -> Play {
-        Play { game: Game::new(LEVEL.load()), sky, sparks: Sparks::new(SPARK), eye: place(0, 0, 0) }
+    pub fn new(sky: Option<Canvas>) -> Play {
+        Play { game: Game::new(LEVEL.load()), sky, sparks: Particles::new(SPARK), eye: vec3(0, 0, 0) }
     }
     fn view(&self) -> Camera {
-        Camera::new(self.eye + place(0, 11, 13), self.eye)
+        Camera::new(self.eye + vec3(0, 11, 13), self.eye)
     }
 
     /// What the rules said, and what the player sees and hears of it.
@@ -53,7 +53,7 @@ impl Play {
             Event::Collected(at) => {
                 play(COLLECT);
                 log!("COMET crystal {} {}", self.game.crystals, self.game.score);
-                if let Some(at) = on_screen(at) {
+                if let Some(at) = world_to_screen(at) {
                     self.sparks.burst(24, at, SKY);
                 }
             }
@@ -88,7 +88,7 @@ impl Scene for Play {
     }
 
     fn update(&mut self) {
-        if pressed(START) {
+        if just_pressed(START) {
             open(Pause::default());
             return;
         }
@@ -96,10 +96,10 @@ impl Scene for Play {
         let event = self.game.step(Controls {
             steer: stick(),
             safe,
-            take_crystal: safe && pressed(Z),
-            drop_rock: safe && pressed(Y),
+            take_crystal: safe && just_pressed(Z),
+            drop_rock: safe && just_pressed(Y),
         });
-        self.eye = self.eye.mix(self.game.ship, 0.08);
+        self.eye = self.eye.lerp(self.game.ship, 0.08);
         self.sparks.update();
         if every(30) {
             log!("COMET pos {:.2} {:.2}", self.game.ship.x, self.game.ship.z);
@@ -111,28 +111,28 @@ impl Scene for Play {
 
     fn draw(&self) {
         let game = &self.game;
-        let turn = time() as f32;
+        let turn = update_count() as f32;
         if let Some(sky) = &self.sky {
-            draw(sky.image().size(640.0, 480.0), point(320, 240));
+            draw(sky.image().size(640.0, 480.0), vec2(320, 240));
         }
 
         camera(self.view());
-        draw(GROUND, place(0, 0, 0));
-        draw(CRYSTAL.turn(turn * 3.0), game.crystal + place(0, 0.9, 0));
+        draw(GROUND, vec3(0, 0, 0));
+        draw(CRYSTAL.rotate(turn * 3.0), game.crystal + vec3(0, 0.9, 0));
         for (i, rock) in game.rocks.iter().enumerate() {
-            draw(ROCK.turn(turn + i as f32 * 40.0).tilt(turn), rock.at + place(0, 0.8, 0));
+            draw(ROCK.rotate(turn + i as f32 * 40.0).tilt(turn), rock.at + vec3(0, 0.8, 0));
         }
         if game.ship_is_visible() {
-            draw(SHIP.turn(game.heading), game.ship + place(0, 0.7, 0));
+            draw(SHIP.rotate(game.heading), game.ship + vec3(0, 0.7, 0));
         }
 
         self.sparks.draw();
-        draw(GEM, point(44, 42));
+        draw(GEM, vec2(44, 42));
         text!(66, 28, "{} / {CRYSTALS}", game.crystals);
         center!(28, "{}", game.seconds_left());
         right!(600, 28, "{}", game.score);
         for i in 0..game.lives {
-            draw(HEART, point(44 + i * 34, 440));
+            draw(HEART, vec2(44 + i * 34, 440));
         }
     }
 }
@@ -143,21 +143,21 @@ pub struct Pause {
 }
 
 impl Scene for Pause {
-    fn see_through(&self) -> bool {
+    fn is_overlay(&self) -> bool {
         true
     }
     fn enter(&mut self) {
         log!("COMET scene pause\nCOMET paused");
     }
     fn update(&mut self) {
-        if pressed(START) || pressed(B) {
-            self.resume();
+        if just_pressed(START) || just_pressed(B) {
+            self.unpause();
         }
     }
     fn menu(&mut self, menu: &mut Menu) {
         menu.sounds(SELECT, SELECT);
         if menu.button("Resume") {
-            self.resume();
+            self.unpause();
         }
         if menu.button("Restart") {
             fade_to(Loading::default());
@@ -173,7 +173,7 @@ impl Scene for Pause {
     }
 }
 impl Pause {
-    fn resume(&self) {
+    fn unpause(&self) {
         log!("COMET resumed");
         close();
     }
@@ -205,7 +205,7 @@ impl Scene for Results {
             say_card();
             log!("COMET scene results");
         }
-        if self.ready && pressed(A) {
+        if self.ready && just_pressed(A) {
             fade_to(Title::default());
         }
     }
@@ -214,12 +214,12 @@ impl Scene for Results {
         center!(220, "Score {}", self.score);
         center!(254, "Best score {}", self.best.max(self.score));
         if self.score > self.best {
-            let size = pop(self.shown as f32 / 30.0);
-            draw(GEM.scale(size * 1.5), point(220, 330));
-            draw(GEM.scale(size * 1.5), point(420, 330));
-            ink(GOLD);
+            let size = ease_out_back(self.shown as f32 / 30.0);
+            draw(GEM.scale(size * 1.5), vec2(220, 330));
+            draw(GEM.scale(size * 1.5), vec2(420, 330));
+            text_color(GOLD);
             center!(318, "New best!");
-            ink(WHITE);
+            text_color(OFF_WHITE);
         }
         center!(420, "Press A");
     }

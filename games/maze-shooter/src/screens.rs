@@ -20,15 +20,15 @@ impl Scene for Title {
         background(NIGHT);
         title!(70, "MAZE SHOOTER");
         center!(140, "Find the key, and get out of the cellar");
-        draw(SLIME.frame(time() / 16 % 2, 2, 1).scale(1.5), point(75, 220));
-        draw(BAT.frame(time() / 7 % 2, 2, 1).scale(1.5), point(565, 215));
-        ink(GREY);
+        draw(SLIME.frame(update_count() / 16 % 2, 2, 1).scale(1.5), vec2(75, 220));
+        draw(BAT.frame(update_count() / 7 % 2, 2, 1).scale(1.5), vec2(565, 215));
+        text_color(GRAY);
         center!(280, "Stick: walk        C-stick: look around");
         center!(308, "D-pad left and right: turn a quarter");
         center!(336, "A: shoot        START: pause");
         let best = BEST.load();
         if best != NO_TIME {
-            ink(GOLD);
+            text_color(GOLD);
             center!(396, "Fastest way out: {}", clock(best));
         }
     }
@@ -38,7 +38,7 @@ impl Scene for Title {
 pub struct Pause;
 
 impl Scene for Pause {
-    fn see_through(&self) -> bool {
+    fn is_overlay(&self) -> bool {
         true
     }
 
@@ -73,7 +73,7 @@ impl Scene for Won {
     }
 
     fn update(&mut self) {
-        if pressed(A) {
+        if just_pressed(A) {
             go(Title);
         }
     }
@@ -81,10 +81,10 @@ impl Scene for Won {
     fn draw(&self) {
         background(NIGHT);
         title!(100, "FRESH AIR!");
-        draw(KEY.scale(2.0), point(320, 225));
+        draw(KEY.scale(2.0), vec2(320, 225));
         center!(280, "You were out in {}", clock(self.seconds));
         center!(310, "Fastest way out: {}", clock(load("best", self.seconds)));
-        ink(GREY);
+        text_color(GRAY);
         center!(390, "Press A");
     }
 }

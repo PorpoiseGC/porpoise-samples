@@ -19,13 +19,13 @@ This is Dolphin's sound chip, not a real one, and its SD card answers at once. N
 
 ## Pleasant
 
-- `read_part` with `Reading` made a player that never waits, in few lines. Dropping a `Reading` in the middle of a jump just works.
+- `read_part` with `Pending` made a player that never waits, in few lines. Dropping a `Pending` in the middle of a jump just works.
 - Every folder is a scene on top of the last one, so going back to the same row cost nothing.
 - Tests get every sample that went to the stream, so "all samples, in order" is one line.
 
 ## Awkward, with the line we wished for
 
-In Porpoise since: `stream.heard()`, `stream.finish()` and `stream.is_over()`, left and right apart with `push_stereo`, menus that scroll (this list keeps its own, for its little pictures), `cut` for long names, and files before `start` in tests.
+In Porpoise since: `stream.samples_played()`, `stream.finish()` and `stream.is_finished()`, left and right apart with `push_stereo`, menus that scroll (this list keeps its own, for its little pictures), `truncate` for long names, and files before `start` in tests.
 
 - **A new scene is drawn once before `enter` runs.** The folder flashed "There are no WAV files here" for one picture. It now asks for the names when it is made.
 - **A row with a picture and words costs two draws**, because they come from different textures. Drawing all pictures first and then all words went from 23 draws to 3. The docs could say it.

@@ -37,7 +37,7 @@ it!("shows the name of the program while it loads", {
 });
 
 it!("chooses the program that ran last", {
-    came_back_from("programs/pinball/program.dol");
+    with_last_program("programs/pinball/program.dol");
     a_disc_with(LIST);
     see("One table");
 });

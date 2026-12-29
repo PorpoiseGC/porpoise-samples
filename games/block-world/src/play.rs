@@ -10,7 +10,7 @@ use crate::{
 };
 use porpoise::prelude::*;
 
-const SKY_COLOUR: Colour = rgb(150, 200, 240);
+const SKY_COLOR: Color = rgb(150, 200, 240);
 const FOG: (f32, f32) = (26.0, 46.0); // from here on things fade, and there they are gone
 const AGAIN: u32 = 14; // updates until the next block, as long as the button is held
 const MOST_CHANGES: usize = 1500; // so that a save stays small
@@ -28,7 +28,7 @@ pub struct Play {
     pub ready: bool,
     /// Counts down until the shoulder buttons do something again.
     rest: u32,
-    frame: Solid,
+    frame: Mesh,
     words: (&'static str, u32),
 }
 
@@ -44,7 +44,7 @@ impl Play {
             seed,
             world: World::empty(),
             chunks: Chunks::new(),
-            walker: Walker::at(place(0, 0, 0)),
+            walker: Walker::at(vec3(0, 0, 0)),
             target: None,
             chosen: 0,
             rows: 0,
@@ -120,7 +120,7 @@ impl Play {
     }
 
     fn choose(&mut self) {
-        let step = pressed(RIGHT) as usize + pressed(LEFT) as usize * (FOR_BUILDING.len() - 1);
+        let step = just_pressed(RIGHT) as usize + just_pressed(LEFT) as usize * (FOR_BUILDING.len() - 1);
         if step > 0 {
             self.chosen = (self.chosen + step) % FOR_BUILDING.len();
             play(PICK);
@@ -136,8 +136,8 @@ impl Play {
 
     fn draw_world(&self) {
         let eye = self.walker.eye();
-        let view = Camera::new(eye, eye + self.walker.ahead()).angle(60.0).range(0.1, FOG.1 + 2.0);
-        camera(view.fog(FOG.0, FOG.1, SKY_COLOUR));
+        let view = Camera::new(eye, eye + self.walker.ahead()).fov(60.0).range(0.1, FOG.1 + 2.0);
+        camera(view.fog(FOG.0, FOG.1, SKY_COLOR));
         self.chunks.draw();
         if let Some(target) = self.target {
             draw(&self.frame, target.block.corner());
@@ -149,7 +149,7 @@ impl Play {
         let left = 320 - STEP * FOR_BUILDING.len() as i32 / 2;
         rectangle(left - 4, 404, STEP * FOR_BUILDING.len() as i32 + 8, 48, BLACK.fade(0.45));
         for (i, block) in FOR_BUILDING.iter().enumerate() {
-            let middle = point(left + STEP * i as i32 + STEP / 2, 428);
+            let middle = vec2(left + STEP * i as i32 + STEP / 2, 428);
             if i == self.chosen {
                 rectangle(middle.x - 21.0, middle.y - 21.0, 42, 42, GOLD);
             }
@@ -160,7 +160,7 @@ impl Play {
     fn draw_progress(&self) {
         background(NIGHT);
         title!(150, "Making the world");
-        rectangle(160, 250, 320, 16, GREY.fade(0.4));
+        rectangle(160, 250, 320, 16, GRAY.fade(0.4));
         rectangle(160, 250, 320.0 * self.progress(), 16, GREEN);
     }
 }
@@ -176,7 +176,7 @@ impl Scene for Play {
             self.make_some();
             return;
         }
-        if pressed(START) {
+        if just_pressed(START) {
             save("seed", self.seed);
             save("changes", self.world.packed_changes());
             open(Pause);
@@ -193,10 +193,10 @@ impl Scene for Play {
             self.draw_progress();
             return;
         }
-        background(SKY_COLOUR);
+        background(SKY_COLOR);
         self.draw_world();
-        rectangle(311, 239, 18, 2, WHITE.fade(0.8));
-        rectangle(319, 231, 2, 18, WHITE.fade(0.8));
+        rectangle(311, 239, 18, 2, OFF_WHITE.fade(0.8));
+        rectangle(319, 231, 2, 18, OFF_WHITE.fade(0.8));
         self.draw_bar();
         if self.words.1 > 0 {
             center!(370, "{}", self.words.0);

@@ -8,8 +8,8 @@ pub struct Sample {
     folder: String,
     pub title: String,
     about: String,
-    reading: Reading,
-    picture: Option<Picture>,
+    reading: Pending,
+    picture: Option<Canvas>,
 }
 
 impl Sample {
@@ -27,15 +27,15 @@ impl Sample {
 
     pub fn receive_picture(&mut self) {
         if let Some(Ok(dots)) = self.reading.take() {
-            self.picture = Picture::from_blocks(WIDTH, HEIGHT, &dots);
+            self.picture = Canvas::from_blocks(WIDTH, HEIGHT, &dots);
         }
     }
 
     pub fn draw(&self, x: i32, y: i32) {
-        rectangle(x - 2, y - 2, WIDTH + 4, HEIGHT + 4, WHITE.fade(0.25));
+        rectangle(x - 2, y - 2, WIDTH + 4, HEIGHT + 4, OFF_WHITE.fade(0.25));
         rectangle(x, y, WIDTH, HEIGHT, BLACK);
         if let Some(picture) = &self.picture {
-            draw(picture.image().corner(), point(x, y));
+            draw(picture.image().anchor_top_left(), vec2(x, y));
         }
         paragraph(x, y + HEIGHT as i32 + 14, WIDTH, &self.about);
     }

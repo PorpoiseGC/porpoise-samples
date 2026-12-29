@@ -11,15 +11,15 @@ SIDE = 64       # dots along one side of a wall
 
 
 def speckled(red, green, blue, spread, seed):
-    """A colour that is a little different in each dot, so that stone looks rough."""
+    """A color that is a little different in each dot, so that stone looks rough."""
     dice = random.Random(seed)
     shades = [dice.uniform(-spread, spread) for _ in range(SIDE * SIDE)]
 
-    def colour(x, y):
+    def color(x, y):
         shade = shades[y * SIDE + x]
         return tuple(max(0, min(255, round(part + shade))) for part in (red, green, blue)) + (255,)
 
-    return colour
+    return color
 
 
 def everywhere(x, y):
@@ -34,9 +34,9 @@ def brick_wall(stone, gap, seed):
             left = column * 32 + (16 if row % 2 else 0)
             top = row * 16
             shade = random.Random(seed * 100 + row * 10 + column % 2).randint(-12, 12)
-            colour = [part + shade for part in stone]
-            canvas.box(left + 1, top + 1, 30, 14, speckled(*colour, 9, seed + row), round=2)
-            canvas.box(left + 2, top + 1.5, 28, 2, speckled(*[part + 22 for part in colour], 6, seed), round=1)
+            color = [part + shade for part in stone]
+            canvas.box(left + 1, top + 1, 30, 14, speckled(*color, 9, seed + row), round=2)
+            canvas.box(left + 2, top + 1.5, 28, 2, speckled(*[part + 22 for part in color], 6, seed), round=1)
     return canvas
 
 

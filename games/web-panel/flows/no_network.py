@@ -2,5 +2,5 @@
 
 
 def flow(gc):
-    gc.play_for(3)
+    gc.wait_seconds(3)
     gc.shot('no network')

@@ -31,7 +31,7 @@ if let Some(answer) = side.reading.take() {
 }
 ```
 
-**It says why something is not possible.** The program looks for a reason before it offers a copy. When there is one, the row is grey and the reason stands below it.
+**It says why something is not possible.** The program looks for a reason before it offers a copy. When there is one, the row is gray and the reason stands below it.
 
 ```rust
 if card.files.iter().any(|there| is_same_file(there, file)) {

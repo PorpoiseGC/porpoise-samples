@@ -6,9 +6,9 @@ Lists the saves on both memory cards, and copies and deletes them. Each copy and
 
 **A fault it found.** Porpoise once copied only the first block of a larger save and said it had worked, because libogc2 counts the length in an open file down while it reads. Porpoise is repaired, and `flows/two_cards.py` compares all 8 blocks of a copy.
 
-**Pleasant.** `Reading` in a scene is easy. `menu.button_if` suits a copy that is not possible. `go` with a new list after the work makes "read again" one line.
+**Pleasant.** `Pending` in a scene is easy. `menu.button_if` suits a copy that is not possible. `go` with a new list after the work makes "read again" one line.
 
-**In Porpoise since.** The reason why a copy failed, menus that scroll, `fn back(&mut self)`, pretend cards that change and can fail, `gc.see('Paper Kites')` in flows, and the docs say that not every scene must be in `scenes!`.
+**In Porpoise since.** The reason why a copy failed, menus that scroll, `fn resume(&mut self)`, pretend cards that change and can fail, `gc.see('Paper Kites')` in flows, and the docs say that not every scene must be in `scenes!`.
 
 **Awkward.**
 

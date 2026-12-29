@@ -7,7 +7,7 @@ from art import Canvas, tone
 ASSETS = HERE / 'assets'
 WHITE = '#ffffff'
 
-# White, because the program gives them their colour.
+# White, because the program gives them their color.
 Canvas(36).circle(18, 18, 17, WHITE).save(ASSETS / 'disc.png')
 Canvas(64).fill(lambda x, y: 28 ** 2 <= (x - 32) ** 2 + (y - 32) ** 2 <= 31 ** 2, WHITE).save(ASSETS / 'ring.png')
 

@@ -52,10 +52,10 @@ impl Scene for Elements {
     }
 
     fn update(&mut self) {
-        if pressed(L) {
+        if just_pressed(L) {
             self.turn_page(-1);
         }
-        if pressed(R) {
+        if just_pressed(R) {
             self.turn_page(1);
         }
     }
@@ -69,10 +69,10 @@ impl Scene for Elements {
     /// The view keeps a place free, and this draws in it.
     fn draw(&self) {
         if self.page == Page::Layout {
-            let place = area("own drawing");
-            for (number, colour) in [RED, GOLD, GREEN, SKY].into_iter().enumerate() {
+            let place = element_rect("own drawing");
+            for (number, color) in [RED, GOLD, GREEN, SKY].into_iter().enumerate() {
                 let height = place.height * (0.4 + 0.2 * number as f32);
-                rectangle(place.x + number as f32 * 36.0, place.y + place.height - height, 30, height, colour);
+                rectangle(place.x + number as f32 * 36.0, place.y + place.height - height, 30, height, color);
             }
         }
     }
@@ -85,7 +85,7 @@ struct Tab {
 }
 impl Tab {
     fn view(self, ui: &mut Ui) {
-        view!(ui, <text class="pb-1 text-grey border-accent" @class(["text-accent border-b-3" => self.shown])>
+        view!(ui, <text class="pb-1 text-gray border-accent" @class(["text-accent border-b-3" => self.shown])>
             "{self.page:?}"
         </text>);
     }

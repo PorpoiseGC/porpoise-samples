@@ -5,7 +5,7 @@ pub const DRAIN: f32 = 474.0; // a ball below this is lost
 pub const BALL_RADIUS: f32 = 8.0; // half as wide as it is
 pub const WALL_HALF: f32 = 3.0;
 pub const BUMPER_RADIUS: f32 = 23.0;
-pub const BUOY_HALF: Point = Point { x: 6.0, y: 13.0 }; // half its size
+pub const BUOY_HALF: Vec2 = Vec2 { x: 6.0, y: 13.0 }; // half its size
 pub const FLIPPER_LONG: f32 = 50.0; // from the pivot to the middle of its round tip
 pub const FLIPPER_HALF: f32 = 6.5;
 pub const FLIPPER_REST: f32 = 28.0; // degrees down from level, and as far up when it is lifted
@@ -30,20 +30,20 @@ pub enum Part {
 #[derive(Default, Clone)]
 pub struct Table {
     /// Lines that the ball bounces off, each from point to point.
-    pub walls: Vec<Vec<Point>>,
+    pub walls: Vec<Vec<Vec2>>,
     /// Closes the lane as soon as the ball has left it.
-    pub gate: Vec<Point>,
-    pub ball: Point,
+    pub gate: Vec<Vec2>,
+    pub ball: Vec2,
     /// Left and right.
-    pub flippers: Vec<Point>,
+    pub flippers: Vec<Vec2>,
     /// Corners of the triangles above the flippers. The first two are the side that kicks.
-    pub slings: Vec<Vec<Point>>,
-    pub letters: Vec<Point>,
-    pub bumpers: Vec<Point>,
-    pub buoys: Vec<Point>,
-    pub spinner: Point,
-    pub harbour: Point,
-    pub bridge: Vec<Point>,
+    pub slings: Vec<Vec<Vec2>>,
+    pub letters: Vec<Vec2>,
+    pub bumpers: Vec<Vec2>,
+    pub buoys: Vec<Vec2>,
+    pub spinner: Vec2,
+    pub harbour: Vec2,
+    pub bridge: Vec<Vec2>,
 }
 
 impl Table {
@@ -61,7 +61,7 @@ impl Table {
 
     fn add(&mut self, line: &str) -> Option<()> {
         let (kind, places) = line.split_once(' ')?;
-        let points: Vec<Point> = places.split_whitespace().map(read_point).collect::<Option<_>>()?;
+        let points: Vec<Vec2> = places.split_whitespace().map(read_point).collect::<Option<_>>()?;
         let first = *points.first()?;
         match kind {
             "wall" => self.walls.push(points),
@@ -108,7 +108,7 @@ impl Table {
     }
 }
 
-fn read_point(text: &str) -> Option<Point> {
+fn read_point(text: &str) -> Option<Vec2> {
     let (x, y) = text.split_once(',')?;
-    Some(point(x.parse::<f32>().ok()?, y.parse::<f32>().ok()?))
+    Some(vec2(x.parse::<f32>().ok()?, y.parse::<f32>().ok()?))
 }

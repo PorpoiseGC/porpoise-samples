@@ -29,7 +29,7 @@ pub struct Sides {
 impl Seen {
     pub fn look_at(&mut self, pad: &Port) {
         for (seen, button) in self.buttons.iter_mut().zip(BUTTONS) {
-            *seen |= pad.pressed(button);
+            *seen |= pad.just_pressed(button);
         }
         self.stick.look_at(pad.stick);
         self.c_stick.look_at(pad.c_stick);
@@ -53,7 +53,7 @@ impl Seen {
 }
 
 impl Sides {
-    fn look_at(&mut self, stick: Point) {
+    fn look_at(&mut self, stick: Vec2) {
         self.left |= stick.x < -NEARLY_ALL;
         self.right |= stick.x > NEARLY_ALL;
         self.up |= stick.y < -NEARLY_ALL;

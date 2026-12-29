@@ -17,7 +17,7 @@ def flow(gc):
     gc.step('Both cards are read')
     gc.wait_log('card A 13', 30)
     gc.wait_log('card B 1', 30)
-    gc.play_for(.3)
+    gc.wait_seconds(.3)
     gc.shot('slot a')
 
     gc.step('A long list')
@@ -67,7 +67,7 @@ def flow(gc):
     gc.shot('delete question')
     gc.press('A')
     gc.press('B')
-    gc.play_for(1)
+    gc.wait_seconds(1)
     gc.expect(blocks_of(CARD_A, 'garden01'), 'the file is still there')
 
     gc.step('Deleted after a yes')

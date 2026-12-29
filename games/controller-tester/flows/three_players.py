@@ -4,7 +4,7 @@ ROUND = ('A', 'B', 'X', 'Y', 'START', 'Z', 'L', 'R', 'D_UP', 'D_DOWN', 'D_LEFT',
 
 
 def flow(gc):
-    gc.play_for(1)
+    gc.wait_seconds(1)
     gc.step('Three controllers, and nothing in port 4')
     gc.shot('start')
 
@@ -16,7 +16,7 @@ def flow(gc):
     gc.player(2).stick(0, 1)
     gc.player(3).hold('D_LEFT')
     gc.player(3).stick(-.7, -.7, 'C')
-    gc.frames_(20)
+    gc.wait_frames(20)
     gc.shot('three at once')
 
     gc.step('Let go: what worked stays green')
@@ -25,7 +25,7 @@ def flow(gc):
     gc.trigger('L', 0)
     gc.player(2).release('A')
     gc.player(2).stick(0, 0)
-    gc.frames_(20)
+    gc.wait_frames(20)
     gc.shot('let go')
 
     gc.step('Everything on port 1')
@@ -34,12 +34,12 @@ def flow(gc):
     for which in ('MAIN', 'C'):
         for x, y in ((1, 0), (-1, 0), (0, 1), (0, -1), (0, 0)):
             gc.stick(x, y, which)
-            gc.frames_(8)
+            gc.wait_frames(8)
     for which in ('L', 'R'):
         gc.trigger(which, 1)
-        gc.frames_(8)
+        gc.wait_frames(8)
         gc.trigger(which, 0)
-        gc.frames_(8)
+        gc.wait_frames(8)
     gc.see('22 of 22')
     gc.shot('complete')
 
@@ -47,5 +47,5 @@ def flow(gc):
     gc.hold('B')
     gc.press('START')
     gc.release('B')
-    gc.frames_(10)
+    gc.wait_frames(10)
     gc.shot('again')

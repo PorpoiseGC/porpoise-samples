@@ -17,8 +17,8 @@ impl Scene for Cube {
     }
 
     fn draw(&self) {
-        camera(Camera::new(place(0, 2, 6), place(0, 0, 0)));
-        draw(CUBE.turn(self.turn).tilt(self.tilt), place(0, 0, 0));
+        camera(Camera::new(vec3(0, 2, 6), vec3(0, 0, 0)));
+        draw(CUBE.rotate(self.turn).tilt(self.tilt), vec3(0, 0, 0));
         center!(430, "Turn the cube with the stick");
     }
 }
@@ -31,10 +31,10 @@ mod tests {
     it!("turns by itself, and faster with the stick", {
         start(Cube::default());
         wait(60);
-        expect(the::<Cube>().turn).to_be(60.0);
+        expect(current_scene::<Cube>().turn).to_be(60.0);
 
         push_stick(1, 0);
         wait(60);
-        expect(the::<Cube>().turn).to_be_above(300);
+        expect(current_scene::<Cube>().turn).to_be_greater_than(300);
     });
 }

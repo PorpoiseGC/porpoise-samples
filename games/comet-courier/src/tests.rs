@@ -40,7 +40,7 @@ it!("is lost when the time is over", {
 
 it!("starts no rock near the ship", {
     for rock in &Game::new(2).rocks {
-        expect(rock.at.length()).to_be_above(5.99);
+        expect(rock.at.length()).to_be_greater_than(5.99);
     }
 });
 
@@ -52,7 +52,7 @@ it!("keeps the options when the console is off", {
     see("Hard");
     press(B);
     wait(40);
-    expect(scene()).to_be("Title");
+    expect(scene_name()).to_be("Title");
 
     restart(Options::default);
     see("Hard");
@@ -73,5 +73,5 @@ it!("freezes the game while it is paused", {
 it!("plays without an SD card, and with one", {
     start(Loading::default());
     wait(40);
-    expect(scene()).to_be("Play");
+    expect(scene_name()).to_be("Play");
 });

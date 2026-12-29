@@ -1,6 +1,6 @@
 //! Controller tester: shows what all four controllers do, and remembers what already worked.
 use porpoise::{
-    input::{controller_trouble_is_mine, player, rumble_player},
+    input::{hide_controller_message, player, rumble_player},
     prelude::*,
 };
 
@@ -25,7 +25,7 @@ struct Tester {
 impl Scene for Tester {
     fn enter(&mut self) {
         accent(ORANGE);
-        controller_trouble_is_mine();
+        hide_controller_message();
     }
 
     fn update(&mut self) {
@@ -36,7 +36,7 @@ impl Scene for Tester {
 
     fn draw(&self) {
         center!(26, "Controller tester");
-        ink(GREY);
+        text_color(GRAY);
         center!(424, "{}", advice());
         panel::draw_all(&self.seen);
     }
@@ -59,7 +59,7 @@ impl Tester {
             play(COMPLETE);
         }
 
-        if pad.pressed(A) {
+        if pad.just_pressed(A) {
             play(CLICK);
         }
         if pad.held(A) {

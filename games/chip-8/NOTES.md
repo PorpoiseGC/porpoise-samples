@@ -12,19 +12,19 @@ A dot that goes off fades in a tenth of a second. CHIP-8 programs move things by
 
 ## The beep
 
-`Stream` is always some pieces of 1024 samples behind, so a beep would start about a tenth of a second late. So the beep is a short sound that goes round, started with `music` and stopped with `stop_music`. In Dolphin's sound dump, a beep of 4 updates (67 ms) was 64 ms long and had 500.4 Hz.
+`Stream` is always some pieces of 1024 samples behind, so a beep would start about a tenth of a second late. So the beep is a short sound that goes round, started with `play_music` and stopped with `stop_music`. In Dolphin's sound dump, a beep of 4 updates (67 ms) was 64 ms long and had 500.4 Hz.
 
 ## Pleasant
 
-- `Picture` with `sharp` and `set` is just right for this. 2048 dots, looked at 60 times a second, take 0.2 ms in Dolphin.
+- `Canvas` with `sharp` and `set` is just right for this. 2048 dots, looked at 60 times a second, take 0.2 ms in Dolphin.
 - Unknown files in `assets` become bytes, so the built-in programs were free.
-- `Menu` with `pick`, `note` and rows that come and go made two screens in few lines.
+- `Menu` with `select`, `text` and rows that come and go made two screens in few lines.
 
 ## Awkward, with the line we wished for
 
-In Porpoise since: menus that scroll, a choice that stays near its place when rows go away, and `hear_music(BEEP)`. A sound that can be stopped exists too: `Voice::start(BEEP, 1.0)` plays until it is dropped. This program still uses `music`.
+In Porpoise since: menus that scroll, a choice that stays near its place when rows go away, and `hear_music(BEEP)`. A sound that can be stopped exists too: `LoopingSound::start(BEEP, 1.0)` plays until it is dropped. This program still uses `play_music`.
 
-- **Every changed `Picture` waits for the graphics chip** before it is drawn, also when the chip has not used it in this picture. It did not matter here.
+- **Every changed `Canvas` waits for the graphics chip** before it is drawn, also when the chip has not used it in this picture. It did not matter here.
 - **Our `START` hid the button `START`** in the tests. The prelude has many short names in capitals.
 
 ## Not checked

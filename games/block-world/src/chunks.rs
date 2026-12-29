@@ -32,7 +32,7 @@ const SIDES: [Side; 6] = [
 ];
 
 pub struct Chunks {
-    shapes: Vec<Option<Solid>>,
+    shapes: Vec<Option<Mesh>>,
     /// How many faces each has.
     faces: Vec<u32>,
     /// The chunks that must be made again, the most urgent last.
@@ -118,14 +118,14 @@ fn first_of(chunk: usize) -> Spot {
 }
 
 /// Shapes are built around their middle, because Porpoise asks how far a shape reaches from there to see whether it is in the picture.
-fn middle() -> Place {
-    place(SIZE, SIZE, SIZE) / 2
+fn middle() -> Vec3 {
+    vec3(SIZE, SIZE, SIZE) / 2
 }
 
 /// The faces of a chunk that can be seen: those with air in front. Also says how many.
-pub fn build(world: &World, first: Spot) -> (Mesh, u32) {
-    let mut mesh = Mesh::with(Block::Dirt.side()).unlit();
-    mesh.face([place(ROUND_SIZE, 0, 0); 4], BLACK);
+pub fn build(world: &World, first: Spot) -> (MeshBuilder, u32) {
+    let mut mesh = MeshBuilder::with(Block::Dirt.side()).unlit();
+    mesh.face([vec3(ROUND_SIZE, 0, 0); 4], BLACK);
     let mut faces = 0;
     for y in 0..SIZE {
         for z in 0..SIZE {
@@ -139,7 +139,7 @@ pub fn build(world: &World, first: Spot) -> (Mesh, u32) {
 }
 
 /// `inside` counts from the corner of the chunk, and `at` from the corner of the world.
-fn add_block(mesh: &mut Mesh, world: &World, inside: Spot, at: Spot) -> u32 {
+fn add_block(mesh: &mut MeshBuilder, world: &World, inside: Spot, at: Spot) -> u32 {
     let Some(block) = world.get(at).filter(|block| *block != Block::Air) else { return 0 };
     let mut faces = 0;
     for side in &SIDES {
@@ -152,7 +152,7 @@ fn add_block(mesh: &mut Mesh, world: &World, inside: Spot, at: Spot) -> u32 {
             _ => block.side(),
         };
         let corners = side.corners.map(|[x, y, z]| inside.beside(spot(x, y, z)).corner() - middle());
-        mesh.face_with(corners, rgb(side.light, side.light, side.light), Some(picture));
+        mesh.face_with_image(corners, rgb(side.light, side.light, side.light), Some(picture));
         faces += 1;
     }
     faces

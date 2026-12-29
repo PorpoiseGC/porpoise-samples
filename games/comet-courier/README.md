@@ -2,7 +2,7 @@
 
 Fly a small ship over a blue grid and collect ten crystals in a minute. Rocks drift through the field, and each hit costs one of three lives.
 
-![A small orange ship between grey rocks, above a blue grid](flows/approved/looks/play.png)
+![A small orange ship between gray rocks, above a blue grid](flows/approved/looks/play.png)
 
 **Source code:** [the game](src), [its tests](src/tests.rs), [pictures and sounds](assets), [the scripts that play it](flows)
 
@@ -23,7 +23,7 @@ porpoise dev comet-courier
 
 ```rust
 pub enum Event {
-    Collected(Place),
+    Collected(Vec3),
     Hit,
     Won,
     Lost,
@@ -35,13 +35,13 @@ So the rules can be tested without a screen, and the game can look different wit
 **The camera is a little late.** In each update it goes 8 % of the way to the ship. That is one line, and the flight feels much softer.
 
 ```rust
-self.eye = self.eye.mix(self.game.ship, 0.08);
+self.eye = self.eye.lerp(self.game.ship, 0.08);
 ```
 
-**Sparks from the world to the screen.** The crystal is in the world, and the sparks are flat pictures. `on_screen` says where on the TV a place is, if it can be seen.
+**Sparks from the world to the screen.** The crystal is in the world, and the sparks are flat pictures. `world_to_screen` says where on the TV a place is, if it can be seen.
 
 ```rust
-if let Some(at) = on_screen(at) {
+if let Some(at) = world_to_screen(at) {
     self.sparks.burst(24, at, SKY);
 }
 ```
