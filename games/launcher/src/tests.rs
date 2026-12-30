@@ -28,6 +28,7 @@ it!("starts the program that was chosen", {
 
 it!("shows the name of the program while it loads", {
     a_disc_with(LIST);
+    see("Spinning Cube");
     press(DOWN);
     press(A);
     wait(25);
@@ -45,10 +46,13 @@ it!("chooses the program that ran last", {
 it!("scrolls through a long list", {
     let list: String = (1..=20).map(|n| format!("p{n}\tNumber {n}\tWords\n")).collect();
     a_disc_with(&list);
+    see("Number 9");
     dont_see("Number 12");
     press(UP);
+    see("Number 12");
     see("Number 20");
     see("20 of 20");
+    dont_see("Number 9");
     dont_see("Number 11");
 });
 

@@ -36,6 +36,7 @@ it!("shows the files, the room, and more about the chosen one", {
 
 it!("shows the other slot", {
     start_with_two_cards();
+    see("Paper Kites");
     press(R);
     see("56 of 59 blocks free");
     dont_see("Paper Kites");
@@ -68,6 +69,7 @@ it!("finds a card that was put in later", {
 
 it!("deletes only after a yes", {
     start_with_two_cards();
+    see("Paper Kites");
     choose_kites();
     press(DOWN);
     press(A);

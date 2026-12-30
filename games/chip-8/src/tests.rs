@@ -367,9 +367,11 @@ it!("scrolls through many files", {
     }
     start(Picker::default());
     wait(6);
+    see("Catch");
     see("game 5");
     dont_see("game 6");
     press(UP); // from the first row to the last one
+    see("game 6");
     see("game 7");
     dont_see("Catch");
 });

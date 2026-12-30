@@ -19,7 +19,19 @@ it!("shows a controller in port 1 and three empty ports", {
     see("Try everything");
 });
 
+/// A program that leaves the message about controllers to Porpoise.
+struct Ordinary;
+
+impl Scene for Ordinary {
+    fn draw(&self) {}
+}
+
 it!("goes on without any controller, and says what to do", {
+    start(Ordinary);
+    without_controller();
+    wait(60);
+    see("into port 1"); // what the tester must not say, because it takes any port
+
     start(Tester::default());
     without_controller();
     wait(60);
@@ -52,13 +64,13 @@ it!("keeps the controllers apart", {
 it!("shakes only the controller whose A is held", {
     start_tester();
     controller(2).hold(A);
-    wait(2);
+    wait(6);
     hear(CLICK);
     expect(controller(2).is_rumbling()).to_be(true);
     expect(controller(1).is_rumbling()).to_be(false);
 
     controller(2).release(A);
-    wait(4);
+    wait(6);
     expect(controller(2).is_rumbling()).to_be(false);
 });
 
