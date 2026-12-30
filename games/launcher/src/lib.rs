@@ -1,7 +1,7 @@
 //! The launcher: shows the programs on the disc, starts one, and is there again when that one ends.
 use porpoise::{
     prelude::*,
-    programs::{last_program, start_program},
+    programs::{last_program, start_program_with_back_buttons},
 };
 
 mod sample;
@@ -103,7 +103,7 @@ impl Scene for Leaving {
     fn update(&mut self) {
         self.updates += 1;
         if self.updates > UNTIL_BRIGHT {
-            start_program(&self.program);
+            start_program_with_back_buttons(&self.program);
             go(Launcher::default()); // it was not there
         }
     }
