@@ -46,6 +46,18 @@ fn jumps_after_leaving(updates: u32) -> bool {
     hero.step(JUMP_NOW, &level)
 }
 
+/// Presses A so many pixels above the ground, holds it, and falls. Says whether a jump began after that.
+fn jumps_after_falling(pixels: i32) -> bool {
+    let (level, mut hero) = room(TALL);
+    hero.at.y -= pixels as f32;
+    hero.on_ground = false;
+    hero.step(JUMP_NOW, &level);
+    while !hero.on_ground {
+        hero.step(HOLD, &level);
+    }
+    (0..10).any(|_| hero.step(HOLD, &level))
+}
+
 it!("stands on the ground", {
     let (_, hero) = room(TALL);
     expect(hero.on_ground).to_be(true);
@@ -81,18 +93,11 @@ it!("still jumps just after a ledge, but not later", {
 });
 
 it!("remembers a press just before the ground", {
-    let (level, mut hero) = room(TALL);
-    hero.at.y -= 20.0;
-    hero.on_ground = false;
-    let mut jumped = hero.step(JUMP_NOW, &level);
-    for _ in 0..5 {
-        jumped |= hero.step(HOLD, &level);
-    }
-    expect(jumped).to_be(false);
-    hero.at.y = (8 * SIDE) as f32 - HALF.y - 1.0;
-    hero.speed.y = 5.0;
-    hero.step(JUMP_NOW, &level);
-    expect(hero.step(HOLD, &level)).to_be(true);
+    expect(jumps_after_falling(5)).to_be(true);
+});
+
+it!("forgets a press long before the ground", {
+    expect(jumps_after_falling(20)).to_be(false);
 });
 
 it!("walks with two pictures", {
@@ -158,35 +163,51 @@ it!("ends without hearts", {
 });
 
 it!("wins at the golden flag and keeps the best time", {
-    start(Play::in_level("\n\n@ G\n####"));
+    let mut play = Play::in_level("\n\n@ G\n####");
+    play.updates = 65 * 60; // the run to the flag takes 15 more
+    start(play);
     push_stick(1, 0);
     wait(30);
     see("YOU MADE IT");
     see("Your best time so far");
+    see("Time 1:05.2");
     push_stick(0, 0);
     press(A);
-    see("Best time 0:00.");
+    see("Best time 1:05.2");
+
     restart(|| Title);
-    see("Best time 0:00.");
+    see("Best time 1:05.2");
 });
 
 it!("keeps the old best time when it was better", {
-    start(Title);
-    screens::BEST_TIME.save(10);
-    go(Won::new(900, 1, 2));
+    start(Won::new(65 * 60, 1, 2));
+    see("Time 1:05.0");
+    see("Your best time so far");
+
+    go(Won::new(70 * 60, 1, 2));
     wait(2);
-    dont_see("Your best time");
-    expect(screens::BEST_TIME.load()).to_be(10);
+    see("Time 1:10.0");
+    dont_see("Your best time so far");
+
+    press(A);
+    see("Best time 1:05.0");
 });
 
 it!("pauses and goes on", {
     start(Play::default());
+    wait(30);
+    let before = current_scene::<Play>().updates;
+
     press(START);
     see("Paused");
     wait(100);
     press(A);
+
     dont_see("Paused");
-    expect(current_scene::<Play>().updates).to_be_less_than(10); // the clock stood still meanwhile
+    let after = current_scene::<Play>().updates;
+    expect(after).to_be_greater_than(before).to_be_less_than(before + 10); // the two presses take 8 updates, and the 100 between them do not count
+    wait(30);
+    expect(current_scene::<Play>().updates).to_be(after + 30);
 });
 
 it!("moves the view, but not past the ends", {
