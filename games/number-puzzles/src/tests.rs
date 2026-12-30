@@ -149,10 +149,20 @@ it!("starts on the list and opens the chosen puzzle", {
     start_on_list();
     see("NUMBER PUZZLES");
     see("1.  5 x 5   new");
-    dont_see("Heart");
     press(DOWN);
     press(A);
     see("Puzzle 2");
+});
+
+it!("keeps the name of a puzzle secret until it is solved", {
+    start_on_list();
+    see("1.  5 x 5   new");
+    dont_see("Heart");
+
+    press(A);
+    solve_heart();
+    press(A);
+    see("1.  5 x 5   Heart");
 });
 
 it!("fills a square with A, and empties it again", {
@@ -187,9 +197,16 @@ it!("marks every square on the way while a button is held", {
 
 it!("goes round at the edges", {
     start(Play::new(0));
+
     press(LEFT);
     press(UP);
-    expect((current_scene::<Play>().x, current_scene::<Play>().y)).to_be((4, 4));
+    press(A);
+    expect(board().get(4, 4)).to_be(Mark::Filled);
+
+    press(RIGHT);
+    press(DOWN);
+    press(A);
+    expect(board().get(0, 0)).to_be(Mark::Filled);
 });
 
 it!("knows which lines are done", {
