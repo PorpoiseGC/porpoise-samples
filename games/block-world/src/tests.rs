@@ -37,11 +37,21 @@ fn faces(world: &World) -> u32 {
     build(world, spot(0, 0, 0)).1
 }
 
-it!("starts on the title, and makes a world a little at a time", {
+it!("offers to go on only when there is a world", {
     start(Title);
-    see("BLOCK WORLD");
+    see("Make a new world");
     dont_see("Go on in your world");
 
+    press(A);
+    wait(world::WIDE as u32 * 2 + chunks::COUNT as u32);
+    press(START);
+    wait(5);
+    restart(|| Title);
+    see("Go on in your world");
+});
+
+it!("makes a new world a little at a time", {
+    start(Title);
     press(A);
     see("Making the world");
     expect(current_scene::<Play>().ready).to_be(false);
