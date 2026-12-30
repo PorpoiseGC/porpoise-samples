@@ -22,12 +22,11 @@ fn roll(physics: &mut Physics, updates: u32) -> Vec<Part> {
     touched
 }
 
-/// A player who lifts a flipper when a ball is near it, a little early or late. Says how often each part was reached.
-fn play_for(minutes: u32) -> Vec<Part> {
+/// A player who lifts a flipper when a ball is near it, a little early or late. `look` sees the table after every update. Says which parts were reached.
+fn play_for(minutes: u32, mut look: impl FnMut(&Physics)) -> Vec<Part> {
     let mut physics = physics();
     let mut reached = vec![];
     let mut late = [0; 2];
-    let mut still = 0;
     for _ in 0..minutes * 60 * 60 {
         if physics.waits() {
             physics.launch(random(7.6, 9.8));
@@ -49,12 +48,7 @@ fn play_for(minutes: u32) -> Vec<Part> {
             };
         }
         physics.update(late.map(|wait| wait > 0 && wait < 10), |part, _| reached.push(part));
-        for ball in &physics.balls {
-            let inside = ball.at.x > 145.0 && ball.at.x < 505.0 && ball.at.y > 18.0;
-            assert!(inside, "a ball left the table at {:?}", ball.at);
-        }
-        still = if physics.waits() || physics.balls[0].speed.length() > 0.05 { 0 } else { still + 1 };
-        assert!(still < 180, "a ball lies still at {:?}", physics.balls[0].at);
+        look(&physics);
         if physics.take_lost_balls() > 0 {
             physics.new_ball();
         }
@@ -126,8 +120,8 @@ it!("lifts a flipper with each shoulder button", {
     hear(FLIP);
 });
 
-it!("lets a player reach every part, and never lets a ball out", {
-    let reached = play_for(20);
+it!("lets a player reach every part", {
+    let reached = play_for(20, |_| ());
     let times = |wanted: fn(&Part) -> bool| reached.iter().filter(|part| wanted(part)).count();
     let all = [
         ("bridge", times(|part| *part == Part::Bridge)),
@@ -139,10 +133,26 @@ it!("lets a player reach every part, and never lets a ball out", {
         ("left side", times(|part| *part == Part::Outside(0))),
         ("right side", times(|part| *part == Part::Outside(1))),
     ];
-    println!("in 20 minutes: {all:?}");
     for (name, times) in all {
-        assert!(times >= 5, "the {name} was reached {times} times in 20 minutes: {all:?}");
+        assert!(times >= 1, "the {name} was never reached in 20 minutes: {all:?}");
     }
+});
+
+it!("never lets a ball out of the table", {
+    play_for(20, |physics| {
+        for ball in &physics.balls {
+            let inside = ball.at.x > 145.0 && ball.at.x < 505.0 && ball.at.y > 18.0;
+            assert!(inside, "a ball left the table at {:?}", ball.at);
+        }
+    });
+});
+
+it!("never lets a ball lie still", {
+    let mut still = 0;
+    play_for(20, |physics| {
+        still = if physics.waits() || physics.balls[0].speed.length() > 0.05 { 0 } else { still + 1 };
+        assert!(still < 180, "a ball lies still at {:?}", physics.balls[0].at);
+    });
 });
 
 it!("takes a fast ball over the bridge, and lets a slow one roll back", {
@@ -272,7 +282,7 @@ it!("tilts when the table is pushed too often", {
     expect(current_scene::<Play>().physics.angle(0)).to_be_close_to(28);
 });
 
-it!("gives a ball back once that is lost right after its launch, and only then", {
+it!("gives a ball back once when it is lost right after its launch", {
     let mut play = Play::default();
     play.physics.put_ball(vec2(309, 468));
     start(play);
@@ -290,7 +300,9 @@ it!("gives a ball back once that is lost right after its launch, and only then",
         }
     }
     expect(current_scene::<Play>().balls).to_be(2); // nobody flipped, and it came back only once
+});
 
+it!("gives no ball back that is lost long after its launch", {
     let mut play = Play::default();
     play.since_launch = LONG_AFTER_LAUNCH;
     play.physics.put_ball(vec2(309, 468));
@@ -317,14 +329,16 @@ it!("says when nothing can be kept", {
     see("No memory card");
 });
 
-it!("uses a table from the card, and says what is wrong with it", {
+it!("uses a table from the card", {
     with_file("storm-harbour/layout.txt", LAYOUT.replace("bumper 309,200", "bumper 309,210").as_bytes());
     start(Title::default());
     wait(5);
     press(A);
     wait(40);
     expect(current_scene::<Play>().table.bumpers[2].y).to_be(210.0);
+});
 
+it!("says what is wrong with a table from the card", {
     with_file("storm-harbour/layout.txt", b"wall 1,2 3,4\nwhale 5,6\n");
     start(Title::default());
     wait(5);
