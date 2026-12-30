@@ -2,10 +2,10 @@ name = "block-world"
 elf = "out/block-world.elf"
 build = "true"
 
-# What one picture may cost, measured with `porpoise perf block-world --flow view`. The world is in display lists, and `all_vertices` does not count what is in them: 14 bytes there are one corner.
+# What one picture may cost, measured with `porpoise perf block-world --flow view`.
 [budget.default]
 draws = 4
-all_vertices = 100
+all_vertices = 70000
 display_lists = 40
 display_list_bytes = 950000
 overdraw = 2.0

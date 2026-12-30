@@ -4,7 +4,7 @@ Walk through a cellar in first person, shoot slimes and bats, find the key, open
 
 **Size.** 619 lines of Rust without tests, 159 lines of tests. Release build 878 KB, 110 memory card blocks.
 
-**Checked.** 15 tests. `flows/play.py` plays the whole cellar in Dolphin, from the title to the end, in about 140 seconds. The release build also starts and walks in Dolphin. Budget: 16 draws, 504 flat corners, 2 display lists with 58 KB, overdraw 1.48.
+**Checked.** 15 tests. `flows/play.py` plays the whole cellar in Dolphin, from the title to the end, in about 140 seconds. The release build also starts and walks in Dolphin. Budget: 16 draws, 3,652 vertices, 2 display lists with 58 KB, overdraw 1.48.
 
 ## Pleasant
 
@@ -24,7 +24,6 @@ In Porpoise since: `level.raycast(…)` for looks and shots, `push_c_stick`, `Ve
 
 - The camera sees nothing nearer than 0.5. With squares one wide, you would look through walls. Standing pictures are placed in steps of 1/64 (`crates/porpoise/engine/gfx.c:292`), so in a small world they should visibly jump. I read that in the code and did not try it. Squares are 4 wide here for both reasons.
 - A picture on a wall cannot repeat, so each square has its own face.
-- `vertices` in the budget does not count what is in a display list. The walls are invisible to it. `display_list_bytes` works as a budget, but no page says so.
 
 ## Not checked
 
