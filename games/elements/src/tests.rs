@@ -19,16 +19,27 @@ it!("opens the door only with the key", {
     see("The door was pressed");
 });
 
-it!("changes values, and keeps the music", {
+it!("keeps the music off when the console is off", {
     start(Elements::default());
     press(R);
+    see("On");
     press(A);
     see("Off");
-    expect(MUSIC_ON.load()).to_be(false);
+
+    restart(Elements::default);
+    press(R);
+    see("Off");
+});
+
+it!("changes a number and a choice with left and right", {
+    start(Elements::default());
+    press(R);
     press(DOWN);
+    see("0");
     press(RIGHT);
     see("1");
     press(DOWN);
+    see("<  Easy  >");
     press(RIGHT);
     see("<  Normal  >");
 });
