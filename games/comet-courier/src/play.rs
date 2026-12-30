@@ -34,7 +34,7 @@ impl Scene for Loading {
 
 pub struct Play {
     game: Game,
-    sky: Option<Canvas>,
+    pub sky: Option<Canvas>,
     sparks: Particles,
     eye: Vec3,
 }

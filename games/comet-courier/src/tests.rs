@@ -39,8 +39,11 @@ it!("is lost when the time is over", {
 });
 
 it!("starts no rock near the ship", {
-    for rock in &Game::new(2).rocks {
-        expect(rock.at.length()).to_be_greater_than(5.99);
+    for seed in 0..100 {
+        for rock in &Game::from_seed(2, seed).rocks {
+            let gap = rock.at.length();
+            assert!(gap >= 6.0, "with seed {seed} a rock starts {gap} from the ship");
+        }
     }
 });
 
@@ -70,8 +73,22 @@ it!("freezes the game while it is paused", {
     dont_see("Paused");
 });
 
-it!("plays without an SD card, and with one", {
+it!("plays without an SD card", {
     start(Loading::default());
+
     wait(40);
+
     expect(scene_name()).to_be("Play");
+    expect(current_scene::<Play>().sky.is_none()).to_be(true);
+});
+
+it!("draws the sky from the SD card behind the game", {
+    with_file("backdrop.bin", &[0x55; 512 * 512 * 2]);
+    start(Loading::default());
+
+    wait(40);
+
+    expect(scene_name()).to_be("Play");
+    let sky = current_scene::<Play>().sky.as_ref().expect("the file on the card was not used");
+    expect(count(sky.image())).to_be(1);
 });

@@ -54,8 +54,12 @@ fn somewhere(size: f32, away_from: Vec3, gap: f32) -> Vec3 {
 }
 
 impl Game {
+    /// Everybody gets the same rocks and crystals, so that scores can be compared.
     pub fn new(difficulty: usize) -> Game {
-        set_random_seed(0x2F6E2B1);
+        Game::from_seed(difficulty, 0x2F6E2B1)
+    }
+    pub fn from_seed(difficulty: usize, seed: u32) -> Game {
+        set_random_seed(seed);
         let middle = Vec3::default();
         let pace = [2.0, 3.0, 4.0][difficulty] / 60.0;
         let rocks = (0..[24, 32, 40][difficulty])
