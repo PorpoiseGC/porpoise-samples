@@ -434,8 +434,7 @@ dependencies = [
 [[package]]
 name = "porpoise"
 version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1b97ed78f4f46e7476d815e3f3344ba22e4b65f4775521dce4daef0c558689ab"
+source = "git+https://github.com/PorpoiseGC/framework?rev=975b44a8a279e0296c76ac0779d1179e7ebdafed#975b44a8a279e0296c76ac0779d1179e7ebdafed"
 dependencies = [
  "porpoise-build",
  "porpoise-macros",
@@ -444,8 +443,7 @@ dependencies = [
 [[package]]
 name = "porpoise-build"
 version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5981e70c491073a266a50f7a7f482c72d8e971a70cdb6311b5697f2bd6ad45a5"
+source = "git+https://github.com/PorpoiseGC/framework?rev=975b44a8a279e0296c76ac0779d1179e7ebdafed#975b44a8a279e0296c76ac0779d1179e7ebdafed"
 dependencies = [
  "fontdue",
  "png",
@@ -454,8 +452,7 @@ dependencies = [
 [[package]]
 name = "porpoise-macros"
 version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8907f1aeb979e4922c8f70172b6d4469d983714a3d8f1bd6b464b878e1c95887"
+source = "git+https://github.com/PorpoiseGC/framework?rev=975b44a8a279e0296c76ac0779d1179e7ebdafed#975b44a8a279e0296c76ac0779d1179e7ebdafed"
 
 [[package]]
 name = "proc-macro2"
