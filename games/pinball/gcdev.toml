@@ -5,5 +5,5 @@ build = "true"
 # What one picture may cost, measured with `porpoise perf pinball --flow view`.
 [budget.default]
 draws = 12
-vertices = 900 # 700 with one ball, and the storm has three
+all_vertices = 900 # 700 with one ball, and the storm has three
 overdraw = 1.6

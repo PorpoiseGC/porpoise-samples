@@ -2,10 +2,10 @@ name = "maze-shooter"
 elf = "out/maze-shooter.elf"
 build = "true"
 
-# What one picture may cost, measured with `porpoise perf maze-shooter --flow view`. The walls are one display list, and `vertices` does not count what is in it.
+# What one picture may cost, measured with `porpoise perf maze-shooter --flow view`. The walls are one display list, and `all_vertices` does not count what is in it.
 [budget.default]
 draws = 20
-vertices = 900
+all_vertices = 900
 display_lists = 2
 display_list_bytes = 60000
 overdraw = 2.2
