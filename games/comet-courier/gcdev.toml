@@ -3,7 +3,9 @@ elf = "out/comet-courier.elf"
 build = "true"
 sd = "out/sd.img" # made from card.py; each run gets a copy
 
+# What one picture may cost, measured with `porpoise perf comet-courier --flow perf_play`.
 [budget.default]
 draws = 20
+all_vertices = 4000
 display_lists = 60
 overdraw = 3.0

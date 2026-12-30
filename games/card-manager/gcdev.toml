@@ -14,5 +14,5 @@ GCIFolderBPathOverride = ".gcdev/cards/perf_list/b"
 # What one picture may cost. `porpoise perf` fails above it.
 [budget.default]
 draws = 4
-vertices = 1500
+all_vertices = 1500
 overdraw = 1.2
