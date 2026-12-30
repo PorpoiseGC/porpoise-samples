@@ -39,7 +39,7 @@ fn draw(&self) {
 }
 ```
 
-`CUBE` comes with Porpoise. A model of your own is a file in the folder `assets`: `boulder.obj` becomes `BOULDER`. [Worlds with depth](https://gamecube.guide/porpoise/docs/worlds/) goes on from here.
+`CUBE` comes with Porpoise. A model of your own is a file in the folder `assets`: `boulder.obj` becomes `BOULDER`. [Worlds with depth](https://gamecube.guide/porpoise/docs/3d/) goes on from here.
 
 ## How it is tested
 
