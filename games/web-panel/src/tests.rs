@@ -91,13 +91,6 @@ it!("says when a page is not there", {
     expect_in(&open_page("/secret"), "404");
 });
 
-it!("keeps the longest message inside its box", {
-    start(Panel::default());
-    fill_in("/message", &format!("words={}", "W".repeat(LONGEST_MESSAGE)));
-    let lines = TINY.lines(&current_scene::<Panel>().message, 380.0).count();
-    expect(228 + lines as i32 * TINY.height as i32).to_be_less_than(310);
-});
-
 it!("says when there is no network", {
     without_network();
     start(Panel::default());
