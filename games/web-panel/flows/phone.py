@@ -8,6 +8,7 @@ from pathlib import Path
 from gcdev.lan import Lan
 
 WEB = 8080
+LONGEST = 60        # letters, as in src/lib.rs, and W is the widest
 CABLE = Path(__file__).resolve().parent.parent / '.gcdev/cable'      # a socket, in the folder of the runs
 
 CABLE.parent.mkdir(exist_ok=True)
@@ -54,12 +55,17 @@ def play(gc):
     gc.wait_frames(5)
     gc.shot('lamp and words')
 
+    gc.step('The longest message stays in its box')
+    ask('/message', 'words=' + 'W' * LONGEST)
+    gc.see('WWWW')
+    gc.match('the longest message')
+
     gc.step('The player answers')
     gc.press('D_RIGHT')
     gc.press('D_RIGHT')
     gc.press('D_RIGHT')
     gc.press('A')
-    gc.expect(ask('/state').startswith('green\nFive more minutes\nDinner'), 'the page hears the answer')
+    gc.expect(ask('/state').startswith('green\nFive more minutes\nWWWW'), 'the page hears the answer')
     gc.shot('answered')
 
     gc.step('A page that is not there')
