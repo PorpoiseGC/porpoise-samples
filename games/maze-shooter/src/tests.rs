@@ -168,12 +168,19 @@ it!("shows only what was seen on the map", {
 
 it!("waits in the pause menu", {
     start(hall("     s"));
+    wait(30);
+    let before = current_scene::<Play>().updates;
+
     press(START);
     see("Paused");
-    let before = 4;
     wait(60);
     press(A);
-    expect(current_scene::<Play>().updates).to_be_less_than(before + 6);
+
+    dont_see("Paused");
+    let after = current_scene::<Play>().updates;
+    expect(after).to_be_greater_than(before).to_be_less_than(before + 10); // the two presses take 8 updates, and the 60 between them do not count
+    wait(30);
+    expect(current_scene::<Play>().updates).to_be(after + 30);
 });
 
 it!("says when there is no controller", {
