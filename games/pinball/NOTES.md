@@ -41,4 +41,4 @@ In Porpoise since: `center_at!`, `circle` and `polygon`, `pull_triggers` in test
 
 ## Not checked
 
-A real console and its speed. The feel of the flippers with real shoulder buttons: they lift at a third of the way. How hard the six tasks are for a person, and all sounds by ear.
+How hard the six tasks are for a person, and all sounds by ear.

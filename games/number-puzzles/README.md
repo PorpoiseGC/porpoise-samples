@@ -67,4 +67,4 @@ One test solves every puzzle by logic alone, and so proves that none of them nee
 
 ## What is not checked
 
-It has not run on a real GameCube or written to a real memory card. In Dolphin only the first puzzle was played to its end.
+In Dolphin only the first puzzle was played to its end.

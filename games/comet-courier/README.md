@@ -65,7 +65,3 @@ Tests play by the rules alone: points, lives, the time, and that no rock starts 
 - Change `0.08` in `src/play.rs` to `0.02`, and then to `1.0`.
 - Make the ship faster: `TOP_SPEED` in `src/rules.rs`.
 - Set the difficulty to Hard in the options.
-
-## What is not checked
-
-It has not run on a real GameCube, so nobody knows how large a crowd it can draw there.

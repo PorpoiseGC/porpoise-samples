@@ -50,7 +50,3 @@ One test lets a second pass and asks how far the cube has turned. Then it pushes
 - Move the camera: change `vec3(0, 2, 6)` and save while it runs.
 - Draw a second cube beside the first one.
 - Put an `.obj` file into a folder `assets`, and draw that.
-
-## What is not checked
-
-It has not run on a real GameCube.

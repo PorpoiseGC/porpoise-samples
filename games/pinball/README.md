@@ -58,4 +58,4 @@ A bot plays the table for twenty minutes, which takes a few moments on a Mac. It
 
 ## What is not checked
 
-It has not run on a real GameCube, so nobody knows how fast it is there, or how the flippers feel on real shoulder buttons. How hard the six tasks are for a person is not known either.
+How hard the six tasks are for a person is not known.

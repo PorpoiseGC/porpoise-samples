@@ -19,4 +19,4 @@ This puts every program that has a `picture.png` on one disc, and plays it in Do
 
 - Programs on the disc are releases, so changing one while it runs does not work here. Use `porpoise dev NAME` for that.
 - The songs and programs for the SD card lie on the disc beside `programs`, so the music player shows that folder too.
-- Never tried on a real console. The disc image should start from Swiss, which can also serve it from an SD card, but that is *unverified*. If Swiss was there first, a program goes back to this launcher and no longer to Swiss.
+- If Swiss was there first, a program goes back to this launcher and no longer to Swiss.

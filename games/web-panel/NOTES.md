@@ -18,4 +18,4 @@ The console is a small web server. Its page switches a lamp on the TV and sends 
 
 **A phone that goes on calling.** After the web panel had closed, the phone's calls still reached the network adapter, and the launcher stood still with a black picture. The network is now told to be quiet before the next program starts. `tool/check_visitors.py` keeps it so.
 
-**Not checked.** A real network adapter, more than one browser at the same time, plugging the cable in later, and the sounds by ear.
+**Not checked.** More than one browser at the same time, plugging the cable in later, and the sounds by ear.

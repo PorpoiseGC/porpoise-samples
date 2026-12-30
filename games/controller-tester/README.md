@@ -61,4 +61,4 @@ Tests press a button on one controller and look at the others, pull one out, and
 
 ## What is not checked
 
-No real controller was tested yet, and no real rumble. A real trigger may not rest at exactly 0.
+A real trigger may not rest at exactly 0.

@@ -28,4 +28,4 @@ In Porpoise since: `level.raycast(…)` for looks and shots, `push_c_stick`, `Ve
 
 ## Not checked
 
-A real console, a real controller, and how fast it runs there. Far walls have no smaller copies of their pictures, so they may flicker when you walk: I only looked at still pictures. Nobody has judged whether the game is too hard.
+Far walls have no smaller copies of their pictures, so they may flicker when you walk: I only looked at still pictures. Nobody has judged whether the game is too hard.

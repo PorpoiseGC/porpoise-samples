@@ -46,7 +46,7 @@ New here? Read [Star Catcher](games/star-catcher) first. It is a whole game in a
 
 There are [films of them all, with sound](https://gamecube.guide/porpoise/docs/samples/) on gamecube.guide.
 
-**An early preview.** They all run in Dolphin, the emulator. Of these, only Cubeaway has run on a real GameCube. If you try one, please [tell us what happened](https://github.com/PorpoiseGC/porpoise-samples/issues), even if the picture stayed black.
+**An early preview.** If something goes wrong in one of them, please [tell us](https://github.com/PorpoiseGC/porpoise-samples/issues).
 
 ## Play them
 

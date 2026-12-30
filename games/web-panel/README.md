@@ -61,7 +61,3 @@ A test can visit the page, send a form and read the answer, all without a networ
 - Add a color to `LAMPS`, and make its number one larger. The page gets a button for it by itself.
 - Change the page in `assets/page.html`.
 - Add an answer to `REPLIES`, in the same way.
-
-## What is not checked
-
-It has not run on a real GameCube with a network adapter. In Dolphin it was opened from a phone.

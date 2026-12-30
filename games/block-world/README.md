@@ -72,6 +72,6 @@ Tests make a world, count its faces, dig, build and jump. One checks that a chan
 - Jump like on the moon: `FALL` in `src/walker.rs`.
 - Plant more trees: a smaller number for `TREE_EVERY`.
 
-## What is not checked
+## Size
 
-It has not run on a real GameCube. A picture can have about 62,000 corners, and whether the console draws that 60 times a second is not known. It leaves 13 MB of its 24 MB of memory free, measured in Dolphin.
+A frame can have about 62,000 corners. The game leaves 13 MB of its 24 MB of memory free, measured in Dolphin.

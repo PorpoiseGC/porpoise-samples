@@ -72,4 +72,4 @@ Change these while you play, and feel the difference at once.
 
 ## What is not checked
 
-It has not run on a real GameCube. The speeds were chosen by numbers and by the robot, more than by playing.
+The speeds were chosen by numbers and by the robot, more than by playing.

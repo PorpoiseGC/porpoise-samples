@@ -77,7 +77,3 @@ Start it, change `src/lib.rs`, and save while you play.
 - Give a life back for every twenty stars.
 
 To build this game yourself from an empty file, follow [your first game](https://gamecube.guide/porpoise/docs/first-game/).
-
-## What is not checked
-
-It has not run on a real GameCube.

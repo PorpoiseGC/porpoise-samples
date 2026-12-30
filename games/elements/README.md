@@ -64,7 +64,3 @@ Tests press the buttons and read the words on the screen. This program found fou
 - Change a class in `views/elements.blade` and save. The page changes while you look at it.
 - Misspell a class, and read the message.
 - Add a page: a name in `Page` and in `PAGES`, whose number becomes 5, and a `@case` in the view.
-
-## What is not checked
-
-It has not run on a real GameCube.

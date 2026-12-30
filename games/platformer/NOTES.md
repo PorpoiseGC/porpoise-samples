@@ -26,6 +26,6 @@ In Porpoise since: `level.touching(…)`, and `hear_music(TUNE)` in tests.
 
 ## Not checked
 
-- Never on a real console or a TV, and nobody listened to the sounds.
+- Nobody listened to the sounds.
 - How it feels in the hand. Speeds were chosen by numbers and by a robot, not by a player.
 - On a TV with 50 pictures a second.

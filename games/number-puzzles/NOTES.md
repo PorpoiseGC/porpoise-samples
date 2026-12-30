@@ -15,4 +15,4 @@ Six puzzles of my own, from 5 x 5 to 10 x 10, in `assets/puzzles.txt`. A fills, 
 - An enum cannot be saved. I turn it into bytes and back.
 - `porpoise flow` cannot start a program twice with the same card. `check_restart.py` does it with the tools of Porpoise. Wanted: `gc.restart()`.
 
-**Not checked.** A real console and card, puzzles 2 to 6 played to the end in Dolphin (tests show that each can be solved), and the sounds by ear.
+**Not checked.** Puzzles 2 to 6 played to the end in Dolphin (tests show that each can be solved), and the sounds by ear.

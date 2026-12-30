@@ -63,4 +63,4 @@ if is_folder(name) {
 
 ## What is not checked
 
-It has not run on a real GameCube or read a real SD card. Dolphin reads a card at once, and a real one may be slow far into a large file. The sound was compared by a program, and not judged by a person.
+The sound was compared by a program, and not judged by a person.

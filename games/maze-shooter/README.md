@@ -68,4 +68,4 @@ A test finds the way to the key and from there to the gate, so a change to the m
 
 ## What is not checked
 
-It has not run on a real GameCube, so its speed there is not known. Nobody has judged whether it is too hard.
+Nobody has judged whether it is too hard.

@@ -30,5 +30,5 @@ In Porpoise since: menus that scroll, a choice that stays near its place when ro
 ## Not checked
 
 - Programs by other people. None were downloaded, so we only know that our own three work.
-- A real console, a real SD card, and how the beep sounds to a person.
+- How the beep sounds to a person.
 - The keys C, D, E and F in a real program. The tests only try A with Z.

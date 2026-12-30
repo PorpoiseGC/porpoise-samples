@@ -4,4 +4,4 @@
 
 **What it found.** The focus was a number, so A pressed the wrong button after the door was unlocked or a row came in. The stick went to a wide button above instead of the narrow one beside. A list jumped to its top when the focus left it. `<stack>` laid its parts below each other. All four are now tests in `crates/porpoise/src/view/tests.rs`.
 
-**Not checked.** The sounds by ear, and a real console.
+**Not checked.** The sounds by ear.

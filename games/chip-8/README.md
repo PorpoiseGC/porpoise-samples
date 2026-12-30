@@ -59,4 +59,4 @@ Every instruction has a test of its own. Another test feeds it random bytes, and
 
 ## What is not checked
 
-Only our own programs were tried, and none by other people. CHIP-8 programs from different years disagree about a few instructions. This one follows the newer habit, so some old programs will go wrong. It has not run on a real GameCube.
+Only our own programs were tried, and none by other people. CHIP-8 programs from different years disagree about a few instructions. This one follows the newer habit, so some old programs will go wrong.

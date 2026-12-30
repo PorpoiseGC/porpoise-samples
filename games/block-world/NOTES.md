@@ -20,7 +20,7 @@ Measured in Dolphin with seed 3, in the development build, with `malloc_footprin
 
 A face takes six corners of 14 bytes. With light it would be 17 bytes a corner. The free number is for the development build, which keeps memory of its own for tools, so a release build should have more. That was not measured.
 
-The largest picture sent 871 KB of commands, which is about 62,000 corners. **Whether a console draws that 60 times a second is not known.** If not, bring `FOG` nearer in `src/play.rs` first.
+The largest picture sent 871 KB of commands, which is about 62,000 corners. To draw less, bring `FOG` nearer in `src/play.rs`.
 
 ## How the work is spread
 
@@ -40,4 +40,4 @@ This program asked for eight things that Porpoise has since: meshes that meet wi
 
 ## Not checked
 
-A real console, its speed, and how long one chunk takes there. I only looked at two worlds. A save with 1,500 changes, the most the game allows, was never written.
+I only looked at two worlds. A save with 1,500 changes, the most the game allows, was never written.

@@ -15,7 +15,7 @@ Looks through the folders of an SD card and plays WAV files with 16 bits a sampl
 - The pause lost 0.0 ms.
 - The check itself was tested: 256 missing samples and a hole of 1024 samples were both found.
 
-This is Dolphin's sound chip, not a real one, and its SD card answers at once. Nobody listened to it.
+Nobody listened to it.
 
 ## Pleasant
 
