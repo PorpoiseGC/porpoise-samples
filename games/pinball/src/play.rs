@@ -113,7 +113,7 @@ impl Play {
         }
         self.physics.nudge(push);
         self.lights.shake = push * 5.0;
-        rumble(0.4, 4);
+        rumble(1.0, 12);
         self.pushed += NUDGE_COSTS;
         if self.pushed > TOO_MUCH {
             self.tilted = true;
@@ -144,7 +144,7 @@ impl Play {
             Part::Bumper(number) => {
                 self.sparks.burst(10, at, GOLD);
                 play_with(POP, 1.0, 1.0 + number as f32 * 0.2);
-                rumble(0.5, 5);
+                rumble(1.0, 12);
             }
             Part::Sling(_) => play(SLING),
             Part::Buoy(_) | Part::Letter(_) => play(DING),

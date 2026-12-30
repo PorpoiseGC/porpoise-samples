@@ -98,7 +98,7 @@ impl Play {
         self.world.change(at, block);
         self.chunks.changed(at, block == Block::Air);
         play(if block == Block::Air { DIG } else { PUT });
-        rumble(0.4, 4);
+        rumble(1.0, 12);
     }
 
     fn use_hands(&mut self) {

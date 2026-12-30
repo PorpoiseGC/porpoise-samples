@@ -71,7 +71,7 @@ impl Play {
         self.hurt = HURT_TIME;
         self.hero.speed = vec2(0, -7);
         play(OUCH);
-        rumble(0.7, 15);
+        rumble(1.0, 20);
         log!("hurt, {} left", self.hearts);
     }
 
