@@ -13,6 +13,8 @@ pub const COUNT: usize = (ACROSS * UP * ACROSS) as usize;
 /// Porpoise stores corners as whole numbers, and fits their size to the furthest corner of each mesh. Then the same corner lands in slightly different places in two chunks, and the sky shines through between them. A face without any size, this far out, makes Porpoise use steps of exactly 1/2048 of a block in every chunk.
 const ROUND_SIZE: f32 = 8.0 * 1.9999;
 
+const ROCK_LIGHT: u8 = 90; // the ground below the world is dark
+
 /// One of the six sides of a block: which way it looks, how bright it is, and its corners from the bottom left, counter-clockwise.
 struct Side {
     towards: Spot,
@@ -138,9 +140,21 @@ pub fn build(world: &World, first: Spot) -> (MeshBuilder, u32) {
     (mesh, faces)
 }
 
+/// The ground below the world, for places where the lowest block is gone. Nobody can dig there, and without it the sky would show.
+fn add_rock_below(mesh: &mut MeshBuilder, inside: Spot) -> u32 {
+    let top = &SIDES[0];
+    let corners = top.corners.map(|[x, _, z]| inside.beside(spot(x, 0, z)).corner() - middle());
+    mesh.face_with_image(corners, rgb(ROCK_LIGHT, ROCK_LIGHT, ROCK_LIGHT), Some(Block::Stone.top()));
+    1
+}
+
 /// `inside` counts from the corner of the chunk, and `at` from the corner of the world.
 fn add_block(mesh: &mut MeshBuilder, world: &World, inside: Spot, at: Spot) -> u32 {
-    let Some(block) = world.get(at).filter(|block| *block != Block::Air) else { return 0 };
+    let block = match world.get(at) {
+        Some(Block::Air) if at.y == 0 => return add_rock_below(mesh, inside),
+        Some(Block::Air) | None => return 0,
+        Some(block) => block,
+    };
     let mut faces = 0;
     for side in &SIDES {
         if world.is_solid(at.beside(side.towards)) {

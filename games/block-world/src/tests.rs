@@ -78,12 +78,21 @@ it!("makes the same hills from the same number, and others from another", {
 });
 
 it!("only builds faces that can be seen", {
-    let mut world = World::empty();
+    let mut world = flat_world();
+    let floor = faces(&world);
     world.set(spot(5, 5, 5), Block::Stone);
-    expect(faces(&world)).to_be(6);
+    expect(faces(&world) - floor).to_be(6);
 
     world.set(spot(6, 5, 5), Block::Stone);
-    expect(faces(&world)).to_be(10);
+    expect(faces(&world) - floor).to_be(10);
+});
+
+it!("shows rock, and not the sky, where the lowest block is gone", {
+    let mut world = flat_world();
+    let floor = faces(&world);
+    world.set(spot(5, 0, 5), Block::Air);
+    // The top of the block is gone. The rock below it and the sides of its four neighbors are new.
+    expect(faces(&world) - floor).to_be(4);
 });
 
 it!("leaves out the bottom and the sides of the world", {
