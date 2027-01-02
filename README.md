@@ -23,7 +23,7 @@ New here? Read [Star Catcher](games/star-catcher) first. It is a whole game in a
 <td width="33%" valign="top"><a href="games/comet-courier"><img src="games/comet-courier/picture.png" width="100%" alt="Comet Courier"></a><br><b><a href="games/comet-courier">Comet Courier</a></b><br>Collect ten crystals in time, and mind the rocks.</td>
 </tr>
 <tr>
-<td width="33%" valign="top"><a href="games/number-puzzles"><img src="games/number-puzzles/picture.png" width="100%" alt="Number puzzles"></a><br><b><a href="games/number-puzzles">Number puzzles</a></b><br>Six pictures to find with numbers. Every board is kept while you are away.</td>
+<td width="33%" valign="top"><a href="games/number-puzzles"><img src="games/number-puzzles/picture.png" width="100%" alt="Number Puzzles"></a><br><b><a href="games/number-puzzles">Number Puzzles</a></b><br>Six pictures to find with numbers. Every board is kept while you are away.</td>
 <td width="33%" valign="top"><a href="games/spinning-cube"><img src="games/spinning-cube/picture.png" width="100%" alt="Spinning Cube"></a><br><b><a href="games/spinning-cube">Spinning Cube</a></b><br>The smallest 3D program. Turn the cube with the stick.</td>
 <td width="33%" valign="top"><a href="games/chip-8"><img src="games/chip-8/picture.png" width="100%" alt="CHIP-8"></a><br><b><a href="games/chip-8">CHIP-8</a></b><br>Runs programs for a small imaginary computer from the 1970s.</td>
 </tr>
@@ -70,7 +70,7 @@ There are [films of them all, with sound](https://gamecube.guide/porpoise/docs/s
 | `porpoise samples` | puts them all on one disc, with [a launcher](games/launcher) |
 | `porpoise test` | runs all their tests on the Mac |
 | `porpoise flow star-catcher` | plays it from a script in Dolphin, and compares the pictures |
-| `porpoise release star-catcher` | makes the program for the console |
+| `porpoise release star-catcher` | makes `games/star-catcher/out/star-catcher.iso`, one file with everything for [Swiss](https://gamecube.guide/porpoise/docs/console/) or Dolphin |
 
 `Cargo.toml` names the version of Porpoise that they are built with. [Cubeaway](https://github.com/PorpoiseGC/cubeaway/tree/main/console-rust) is not in these lists, because its code is in the Cubeaway repo: its page there says how to play it.
 

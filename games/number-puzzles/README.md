@@ -1,4 +1,4 @@
-# Number puzzles
+# Number Puzzles
 
 Numbers say how many squares in each line are filled. Find out which, and a picture appears. There are six puzzles, and every board is kept while you are away.
 
