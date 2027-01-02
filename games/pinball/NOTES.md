@@ -2,7 +2,7 @@
 
 A pinball table of our own, with a lighthouse. A ball in the harbour hole brings a ship, and each of the six ships has a task: bumpers, buoys, the spinner, the bridge, the letters S E A, and supplies. The lamp points at what the task wants. When all six are home, the storm brings two more balls and doubles everything. The first pinball here had only bumpers, kickers and targets.
 
-- **`assets/layout.txt`** says where everything is. A file `storm-harbour/layout.txt` on the SD card is used instead, so a table can be changed without building anything. A mistake in it is named on the title screen.
+- **`assets/layout.txt`** says where everything is. A file `pinball/storm-harbour/layout.txt` on the SD card, beside the program, is used instead, so a table can be changed without building anything. A mistake in it is named on the title screen.
 - **`rules.rs`** knows points and tasks and nothing about places. **`physics.rs`** is the only file that knows rapier. **`bridge.rs`** moves a ball along the bridge without rapier, because a ball up there touches nothing.
 - **A bot in the tests** plays 20 minutes. It must reach every part at least five times, no ball may leave the table, and none may lie still.
 

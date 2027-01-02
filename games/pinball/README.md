@@ -32,7 +32,16 @@ bumper 309,200
 harbour 218,244
 ```
 
-A file `storm-harbour/layout.txt` on an SD card is used instead of it. So you can build a table of your own without building the program. A mistake in it is named on the title screen.
+You can also build a table of your own without building the program. Change a copy of this file, and put it on the SD card, in a folder `pinball` beside the `.iso` or `.dol` file:
+
+```text
+pinball.iso
+pinball/
+└── storm-harbour/
+    └── layout.txt
+```
+
+The title screen names a mistake in it.
 
 **A task is a sentence, what counts, and how often.** All six are in one list, and these are the first three:
 
