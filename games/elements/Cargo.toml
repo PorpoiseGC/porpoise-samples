@@ -2,11 +2,13 @@
 name = "elements"
 description = "Every element that a view can have, on four pages."
 version.workspace = true
+authors.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
 
 [package.metadata]
+title = "Elements"
 id = "Z06EPP"
 
 [dependencies]

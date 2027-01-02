@@ -2,11 +2,13 @@
 name = "maze-shooter"
 description = "Find the key in a dark cellar full of slimes, and get out."
 version.workspace = true
+authors.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
 
 [package.metadata]
+title = "Maze Shooter"
 id = "Z07EPP"
 
 [dependencies]

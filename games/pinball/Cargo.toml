@@ -1,10 +1,15 @@
 [package]
 name = "pinball"
-description = "Storm Harbour: a pinball table where six ships want to come home."
+description = "A pinball table where six ships want to come home."
 version.workspace = true
+authors.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
+
+[package.metadata]
+title = "Storm Harbour"
+id = "Z10EPP"
 
 [dependencies]
 porpoise.workspace = true
@@ -12,10 +17,6 @@ rapier2d = { version = "0.36", default-features = false, features = ["dim2", "f3
 
 [build-dependencies]
 porpoise-build.workspace = true
-
-[package.metadata]
-id = "Z10EPP"
-title = "Storm Harbour"
 
 [lints]
 workspace = true

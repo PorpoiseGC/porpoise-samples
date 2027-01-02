@@ -2,11 +2,13 @@
 name = "platformer"
 description = "Run, jump, take coins and reach the golden flag."
 version.workspace = true
+authors.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
 
 [package.metadata]
+title = "Coin Run"
 id = "Z11EPP"
 
 [dependencies]
