@@ -1,6 +1,6 @@
 """An SD card with a list of twelve made-up programs, for the scripts of the launcher. The real ones are on a disc that `porpoise samples` makes, and `tool/check_samples.py` of Porpoise starts them from there.
 
-Porpoise looks on the card first and then on the disc, so the launcher finds the list. The card has no programs on it, because they only start from a disc."""
+Without a disc, the launcher finds the list on the card. The card has no programs on it, because they only start from a disc."""
 import struct
 from pathlib import Path
 
@@ -24,17 +24,18 @@ def card_with_programs(name):
 
 
 def content():
-    """The pictures lie beside `programs`, because Card makes no folders in folders."""
     programs = [
-        ('../sea', SEA, 'A small boat, a large sea, and a sun at the top left'),
-        ('../desert', DESERT, 'Sand as far as you can see'),
+        ('sea', SEA, 'A small boat, a large sea, and a sun at the top left'),
+        ('desert', DESERT, 'Sand as far as you can see'),
         *(('nowhere', title, 'It has no picture') for title in OTHERS),
         ('nowhere', LAST, 'The end of the list'),
     ]
     return {
-        'programs': {'list.txt': ''.join('\t'.join(program) + '\n' for program in programs).encode()},
-        'sea': {'picture.bin': picture((110, 180, 240), (20, 70, 150))},
-        'desert': {'picture.bin': picture((250, 190, 120), (200, 130, 60))},
+        'programs': {
+            'list.txt': ''.join('\t'.join(program) + '\n' for program in programs).encode(),
+            'sea': {'picture.bin': picture((110, 180, 240), (20, 70, 150))},
+            'desert': {'picture.bin': picture((250, 190, 120), (200, 130, 60))},
+        },
     }
 
 

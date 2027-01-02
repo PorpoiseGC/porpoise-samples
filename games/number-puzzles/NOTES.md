@@ -2,7 +2,7 @@
 
 Six puzzles of my own, from 5 x 5 to 10 x 10, in `assets/puzzles.txt`. A fills, B crosses, and holding a button marks more squares. Numbers go green when their line is right, and red when it cannot become right any more. Beside the board, words say what the row and the column of the cursor ask for. Before the first puzzle comes a page that explains the game: the first player did not understand it without one. Every board is kept: two seconds after the last change, when the menu opens, and when it is solved. A test proves that no puzzle needs a guess.
 
-**Size.** 440 lines without tests. The release program is 547 KB, 69 memory card blocks.
+**Size.** 440 lines without tests. The release program is 787 KB, 99 memory card blocks.
 
 **Pleasant.** `Grid::from_text`, `save` and `load` with a list of bytes, `menu_x` and `menu_y` that repeat while held, and everything on the screen in one draw.
 

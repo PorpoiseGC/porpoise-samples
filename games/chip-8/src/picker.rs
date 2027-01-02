@@ -1,4 +1,4 @@
-//! Chooses a program: our own ones, or files in the folder `chip8` of an SD card.
+//! Chooses a program: our own ones, or files in the folder `chip8`, which is in the disc image or in the game's own folder on an SD card.
 use crate::{runner::refuse, *};
 
 const FOLDER: &str = "chip8/";
@@ -35,7 +35,7 @@ impl Picker {
         self.note = match answer {
             Err(FileError::NoCard) => "No SD card. More programs can come from one".to_owned(),
             Err(FileError::Failed) => "The SD card cannot be read".to_owned(),
-            _ if self.files.is_empty() => format!("Put files that end in .ch8 in the folder {FOLDER} of the card"),
+            _ if self.files.is_empty() => "Put .ch8 files in chip-8/chip8, beside this program".to_owned(),
             _ => format!("From the SD card: {} programs", self.files.len()),
         };
         log!("files {}", self.files.len());

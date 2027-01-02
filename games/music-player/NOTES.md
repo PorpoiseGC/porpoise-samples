@@ -2,8 +2,8 @@
 
 Looks through the folders of an SD card and plays WAV files with 16 bits a sample. Pause, jump ten seconds, next and last song, a progress bar, and bars that show how loud it is. The next song starts by itself.
 
-- **Size:** about 660 lines without tests, 263 lines of tests. Release: 677 KB, 85 memory card blocks.
-- **Files:** `wav.rs` finds the samples in a file, `song.rs` reads ahead and fills the stream, `loudness.rs` measures, `folder.rs` and `player.rs` are the two screens. `card.py` says which songs are on the SD card, and `check_sound.py` proves the sound.
+- **Size:** about 660 lines without tests, 263 lines of tests. Release: 772 KB, 97 memory card blocks.
+- **Files:** `wav.rs` finds the samples in a file, `song.rs` reads ahead and fills the stream, `loudness.rs` measures, `folder.rs` and `player.rs` are the two screens. `card.py` makes the songs for the disc image and for the SD card of the scripts, and `check_sound.py` proves the sound.
 - **Costs:** at most 3 draws and 636 vertices in a picture, and 0.13 screens of overdraw.
 
 ## What is proven about the sound

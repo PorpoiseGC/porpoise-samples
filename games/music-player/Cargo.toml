@@ -1,10 +1,15 @@
 [package]
 name = "music-player"
-description = "Plays WAV files from folders. The songs here are on the disc."
+description = "Plays WAV files from the folders of an SD card."
 version.workspace = true
+authors.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
+
+[package.metadata]
+title = "Music Player"
+id = "Z08EPP"
 
 [dependencies]
 porpoise.workspace = true

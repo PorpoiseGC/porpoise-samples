@@ -2,18 +2,21 @@
 name = "web-panel"
 description = "A web page on the console. Open it on your phone or Mac."
 version.workspace = true
+authors.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
+
+[package.metadata]
+title = "Web Panel"
+id = "Z14EPP"
+visitors = 8080 # Dolphin lets others on the network in at this port; it is PORT in src/lib.rs
 
 [dependencies]
 porpoise.workspace = true
 
 [build-dependencies]
 porpoise-build.workspace = true
-
-[package.metadata]
-visitors = 8080 # Dolphin lets others on the network in at this port; it is PORT in src/lib.rs
 
 [lints]
 workspace = true

@@ -1,9 +1,9 @@
 # CHIP-8 (`chip-8`)
 
-Runs programs for CHIP-8, a small imaginary computer from the 1970s. Two programs of our own are built in, and others come from the folder `chip8` of an SD card, in files that end in `.ch8`.
+Runs programs for CHIP-8, a small imaginary computer from the 1970s. Two programs of our own are built in, and others come from the folder `chip-8/chip8` beside the program on the SD card, in files that end in `.ch8`.
 
-- **Size:** about 610 lines without tests, 377 lines of tests. Release: 680 KB, 85 memory card blocks.
-- **Files:** `chip.rs` is the computer and knows nothing about the console. `keys.rs`, `screen.rs` and `runner.rs` join it to the controller, the TV and the sound. `picker.rs` is the list of programs. `make_programs.py` is a very small assembler with our own programs in it. `card.py` says what is on the SD card.
+- **Size:** about 610 lines without tests, 377 lines of tests. Release: 763 KB, 96 memory card blocks.
+- **Files:** `chip.rs` is the computer and knows nothing about the console. `keys.rs`, `screen.rs` and `runner.rs` join it to the controller, the TV and the sound. `picker.rs` is the list of programs. `make_programs.py` is a very small assembler with our own programs in it. `card.py` says what is in the disc image, and on the SD card of the scripts.
 - **Costs:** 3 draws and 228 vertices in a picture, and 1.2 screens of overdraw.
 
 Every instruction has a test. Old and new CHIP-8 programs disagree about a few of them. This one follows the newer habit: shifts work on Vx alone, storing and loading leave I alone, and pictures are cut off at the edges. A program that needs the old way will go wrong. We did not make a switch, because we have no such program of our own.

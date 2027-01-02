@@ -434,7 +434,7 @@ dependencies = [
 [[package]]
 name = "porpoise"
 version = "0.1.0"
-source = "git+https://github.com/PorpoiseGC/framework?rev=975b44a8a279e0296c76ac0779d1179e7ebdafed#975b44a8a279e0296c76ac0779d1179e7ebdafed"
+source = "git+https://github.com/PorpoiseGC/framework?rev=98813cb71d2023b0fc2ca88e9bf2abfe3d7d10ad#98813cb71d2023b0fc2ca88e9bf2abfe3d7d10ad"
 dependencies = [
  "porpoise-build",
  "porpoise-macros",
@@ -443,7 +443,7 @@ dependencies = [
 [[package]]
 name = "porpoise-build"
 version = "0.1.0"
-source = "git+https://github.com/PorpoiseGC/framework?rev=975b44a8a279e0296c76ac0779d1179e7ebdafed#975b44a8a279e0296c76ac0779d1179e7ebdafed"
+source = "git+https://github.com/PorpoiseGC/framework?rev=98813cb71d2023b0fc2ca88e9bf2abfe3d7d10ad#98813cb71d2023b0fc2ca88e9bf2abfe3d7d10ad"
 dependencies = [
  "fontdue",
  "png",
@@ -452,7 +452,7 @@ dependencies = [
 [[package]]
 name = "porpoise-macros"
 version = "0.1.0"
-source = "git+https://github.com/PorpoiseGC/framework?rev=975b44a8a279e0296c76ac0779d1179e7ebdafed#975b44a8a279e0296c76ac0779d1179e7ebdafed"
+source = "git+https://github.com/PorpoiseGC/framework?rev=98813cb71d2023b0fc2ca88e9bf2abfe3d7d10ad#98813cb71d2023b0fc2ca88e9bf2abfe3d7d10ad"
 
 [[package]]
 name = "proc-macro2"

@@ -1,9 +1,15 @@
 [package]
 name = "launcher"
+description = "Lists the programs on a disc and starts them. Hold START and Z to come back."
 version.workspace = true
+authors.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
+
+[package.metadata]
+title = "Launcher"
+id = "Z00EPP"
 
 [dependencies]
 porpoise.workspace = true

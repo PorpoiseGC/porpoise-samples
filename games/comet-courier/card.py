@@ -1,4 +1,4 @@
-"""The sky of Comet Courier, which the game reads from the SD card. It plays without one too."""
+"""The sky of Comet Courier, which the game reads from the disc image or the SD card. It plays without one too."""
 import random
 import struct
 
