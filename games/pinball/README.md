@@ -41,7 +41,7 @@ pinball/
     └── layout.txt
 ```
 
-The title screen names a mistake in it.
+If the program is already in a folder `pinball`, put the folder `storm-harbour` directly beside it. The title screen names a mistake in the table.
 
 **A task is a sentence, what counts, and how often.** All six are in one list, and these are the first three:
 

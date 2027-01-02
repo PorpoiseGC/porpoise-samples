@@ -32,6 +32,8 @@ music-player/
     └── Another.wav
 ```
 
+If the program is already in a folder `music-player`, put the songs directly beside it.
+
 Plain WAV files with 16 bits can be played, and no MP3. Without this folder, the disc image plays songs of our own, which `card.py` makes.
 
 ## How it works

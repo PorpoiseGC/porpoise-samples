@@ -31,6 +31,8 @@ chip-8/
     └── my-program.ch8
 ```
 
+If the program is already in a folder `chip-8`, put the folder `chip8` directly beside it.
+
 The list then shows your programs in place of the ones in the disc image. The two built-in programs stay.
 
 ## How it works

@@ -19,7 +19,7 @@ porpoise dev comet-courier
 
 ## The sky is a file
 
-`card.py` makes the picture of the stars, `backdrop.bin`, and `porpoise release` puts it into the disc image. The `.dol` file alone plays without it. To use another picture, put a `backdrop.bin` on the SD card, in a folder `comet-courier` beside the `.iso` or `.dol` file. It has 512 × 512 pixels in RGB565 with the high byte first, in blocks of 4 × 4.
+`card.py` makes the picture of the stars, `backdrop.bin`, and `porpoise release` puts it into the disc image. The `.dol` file alone plays without it. To use another picture, put a `backdrop.bin` on the SD card, in a folder `comet-courier` beside the `.iso` or `.dol` file. It has 512 × 512 pixels in RGB565 with the high byte first, in blocks of 4 × 4. If the program is already in a folder `comet-courier`, put the file directly beside it.
 
 ## How it works
 
