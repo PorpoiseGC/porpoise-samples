@@ -72,6 +72,8 @@ There are [films of them all, with sound](https://gamecube.guide/porpoise/docs/s
 | `porpoise flow star-catcher` | plays it from a script in Dolphin, and compares the pictures |
 | `porpoise release star-catcher` | makes `games/star-catcher/out/star-catcher.iso`, one file with everything for [Swiss](https://gamecube.guide/porpoise/docs/console/) or Dolphin |
 
+To play a disc image in your own Dolphin, open Config > Audio and choose an LLE engine. With the default one, the samples are silent and Music Player does not play.
+
 `Cargo.toml` names the version of Porpoise that they are built with. [Cubeaway](https://github.com/PorpoiseGC/cubeaway/tree/main/console-rust) is not in these lists, because its code is in the Cubeaway repo: its page there says how to play it.
 
 ## Where the art comes from
