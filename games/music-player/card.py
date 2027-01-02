@@ -1,4 +1,4 @@
-"""The songs on the SD card of the music player. All of them are our own."""
+"""The songs in the disc image of the music player, and on the SD card of its scripts. All of them are our own."""
 import array
 import io
 import math

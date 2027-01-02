@@ -20,7 +20,19 @@ porpoise dev music-player
 | L and R | the last and the next song |
 | B | back to the folder |
 
-Plain WAV files with 16 bits can be played, and no MP3. In Dolphin there is an SD card with songs of our own.
+## Play your own songs
+
+Put them on the SD card, in a folder `music-player` beside the `.iso` or `.dol` file. Folders in it are fine:
+
+```text
+music-player.iso
+music-player/
+├── One song.wav
+└── More songs/
+    └── Another.wav
+```
+
+Plain WAV files with 16 bits can be played, and no MP3. Without this folder, the disc image plays songs of our own, which `card.py` makes.
 
 ## How it works
 

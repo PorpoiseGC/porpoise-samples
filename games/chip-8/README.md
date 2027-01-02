@@ -20,6 +20,19 @@ porpoise dev chip-8
 | Z with A, B, X, Y, L, R | A to F |
 | START | menu, with the speed |
 
+## Add programs
+
+Put files that end in `.ch8` on the SD card, in a folder `chip-8/chip8` beside the `.iso` or `.dol` file:
+
+```text
+chip-8.iso
+chip-8/
+└── chip8/
+    └── my-program.ch8
+```
+
+The list then shows your programs in place of the ones in the disc image. The two built-in programs stay.
+
 ## How it works
 
 **A whole computer in one file.** `chip.rs` has 4096 bytes of memory, sixteen numbers, sixteen keys and a screen of 64 by 32 dots. It knows nothing about the GameCube. An instruction is two bytes, and its first digit says what kind it is:
@@ -55,7 +68,7 @@ Every instruction has a test of its own. Another test feeds it random bytes, and
 
 - Set `FADE` in `src/screen.rs` to 255, and see how it flickers.
 - Change `DARK` and `BRIGHT` there.
-- Put a `.ch8` file into the folder `chip8` of an SD card.
+- Write a program of your own in `make_programs.py`, and add it in `card.py`.
 
 ## What is not checked
 
