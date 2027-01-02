@@ -13,6 +13,7 @@ porpoise.workspace = true
 porpoise-build.workspace = true
 
 [package.metadata]
+id = "Z14EPP"
 visitors = 8080 # Dolphin lets others on the network in at this port; it is PORT in src/lib.rs
 
 [lints]

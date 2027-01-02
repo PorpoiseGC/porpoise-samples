@@ -6,6 +6,9 @@ edition.workspace = true
 license.workspace = true
 publish = false
 
+[package.metadata]
+id = "Z07EPP"
+
 [dependencies]
 porpoise.workspace = true
 

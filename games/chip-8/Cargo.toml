@@ -16,4 +16,5 @@ porpoise-build.workspace = true
 workspace = true
 
 [package.metadata]
+id = "Z03EPP"
 title = "CHIP-8"

@@ -14,6 +14,7 @@ rapier2d = { version = "0.36", default-features = false, features = ["dim2", "f3
 porpoise-build.workspace = true
 
 [package.metadata]
+id = "Z10EPP"
 title = "Storm Harbour"
 
 [lints]
